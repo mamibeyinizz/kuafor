@@ -91,6 +91,13 @@ final class BookingService {
 	private NotificationManager $notifications;
 
 	/**
+	 * Sepet servisi.
+	 *
+	 * @var CartService
+	 */
+	private CartService $cart;
+
+	/**
 	 * Kurucu.
 	 *
 	 * @param AppointmentRepository $appointments  Randevu deposu.
@@ -100,6 +107,7 @@ final class BookingService {
 	 * @param CustomerService       $customers     Müşteri servisi.
 	 * @param SettingsService       $settings      Ayarlar.
 	 * @param NotificationManager   $notifications Bildirim yöneticisi.
+	 * @param CartService           $cart          Sepet servisi.
 	 */
 	public function __construct(
 		AppointmentRepository $appointments,
@@ -108,7 +116,8 @@ final class BookingService {
 		AvailabilityService $availability,
 		CustomerService $customers,
 		SettingsService $settings,
-		NotificationManager $notifications
+		NotificationManager $notifications,
+		CartService $cart
 	) {
 		$this->appointments  = $appointments;
 		$this->services      = $services;
@@ -117,6 +126,7 @@ final class BookingService {
 		$this->customers     = $customers;
 		$this->settings      = $settings;
 		$this->notifications = $notifications;
+		$this->cart          = $cart;
 	}
 
 	/**
@@ -365,6 +375,344 @@ final class BookingService {
 			'message'     => __( 'Randevu talebiniz alındı.', 'kuafor-randevu' ),
 			'errors'      => array(),
 			'appointment' => $appointment,
+		);
+	}
+
+	/**
+	 * Çoklu hizmet (sepet) randevusu oluşturur.
+	 *
+	 * Her hizmet için ayrı bir randevu satırı yazılır; satırlar arka
+	 * arkaya zamanlanır ve ortak takip kodu önekiyle gruplanır
+	 * (KFR-A1B2C3, KFR-A1B2C3.2, KFR-A1B2C3.3 …). Böylece her hizmetin
+	 * kendi personeli kendi takviminde doğru şekilde bloke olur ve
+	 * mevcut çakışma/rapor sorguları değişmeden çalışmaya devam eder.
+	 *
+	 * @param array<string, mixed>             $data    Müşteri ve tarih bilgileri.
+	 * @param array<int, array<string, mixed>> $items   Doğrulanmış sepet kalemleri.
+	 * @param array<int, int>                  $assign  Kalem indeksi => personel kimliği.
+	 * @param string                           $context "frontend" veya "admin".
+	 * @return array{success: bool, code: string, message: string, errors: array<string, string>, appointment: ?Appointment, group: array<int, Appointment>}
+	 */
+	public function create_cart( array $data, array $items, array $assign, string $context = 'frontend' ): array {
+		global $wpdb;
+
+		/** @see kfr_before_booking_create */
+		do_action( 'kfr_before_booking_create', $data, $context );
+
+		$branch_id = $this->settings->branch_id();
+		$date      = (string) ( $data['date'] ?? '' );
+		$time      = (string) ( $data['time'] ?? '' );
+
+		// 1) Ortak alan doğrulaması (hizmet kimliği sepette olduğu için atlanır).
+		$validator = $this->validate_payload(
+			array_merge( $data, array( 'service_id' => (int) ( $items[0]['service_id'] ?? 0 ) ) ),
+			$context
+		);
+
+		if ( $validator->fails() ) {
+			return $this->cart_error( 'validation_failed', $validator->first_error(), $validator->errors() );
+		}
+
+		if ( empty( $items ) ) {
+			return $this->cart_error( 'empty_cart', __( 'Lütfen en az bir hizmet seçiniz.', 'kuafor-randevu' ) );
+		}
+
+		$date_check = $this->availability->check_date_rules( $date );
+
+		if ( ! $date_check['allowed'] ) {
+			return $this->cart_error( 'date_not_allowed', $date_check['reason'] );
+		}
+
+		// 2) Hız sınırı (yalnızca frontend).
+		$phone = (string) ( $data['phone'] ?? '' );
+
+		if ( 'frontend' === $context && ! $this->customers->check_rate_limit( $phone ) ) {
+			return $this->cart_error(
+				'rate_limited',
+				__( 'Çok fazla randevu talebi gönderdiniz. Lütfen bir süre sonra tekrar deneyiniz.', 'kuafor-randevu' )
+			);
+		}
+
+		// 3) Personel ataması: istemciden gelen atama güvenilmezdir, sunucuda yeniden hesaplanır.
+		$slots    = $this->availability->get_cart_time_slots( $items, $date );
+		$resolved = null;
+
+		foreach ( $slots as $slot ) {
+			if ( $slot['time'] === $time && ! empty( $slot['available'] ) ) {
+				$resolved = $slot['assignment'];
+				break;
+			}
+		}
+
+		if ( null === $resolved ) {
+			return $this->cart_error(
+				'slot_taken',
+				__( 'Seçtiğiniz saat maalesef dolmuş. Lütfen başka bir saat seçiniz.', 'kuafor-randevu' )
+			);
+		}
+
+		unset( $assign );
+
+		// 4) Kalemleri zamanla.
+		$start_minutes = DateTimeHelper::time_to_minutes( $time );
+		$scheduled     = $this->cart->schedule( $items, $start_minutes );
+
+		$wpdb->query( 'START TRANSACTION' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+		$created = array();
+
+		try {
+			// 4a) Müşteriyi bul / oluştur.
+			$customer = $this->customers->find_or_create(
+				array(
+					'branch_id'    => $branch_id,
+					'first_name'   => (string) ( $data['first_name'] ?? '' ),
+					'last_name'    => (string) ( $data['last_name'] ?? '' ),
+					'phone'        => $phone,
+					'email'        => (string) ( $data['email'] ?? '' ),
+					'kvkk_consent' => ! empty( $data['kvkk_consent'] ),
+				)
+			);
+
+			if ( ! $customer instanceof Customer ) {
+				throw new \RuntimeException( 'customer_failed' );
+			}
+
+			$eligibility = $this->customers->check_booking_eligibility( $customer );
+
+			if ( ! $eligibility['allowed'] ) {
+				throw new \RuntimeException( 'customer_blocked|' . $eligibility['reason'] );
+			}
+
+			$pending_limit = $this->settings->get_int( 'booking.max_pending_per_customer', 2 );
+
+			if ( 'frontend' === $context && $pending_limit > 0 ) {
+				$pending = $this->appointments->count_pending_for_customer( $customer->id() );
+
+				if ( $pending >= $pending_limit ) {
+					throw new \RuntimeException(
+						'pending_limit|' . sprintf(
+							/* translators: %d: bekleyen randevu limiti */
+							__( 'Onay bekleyen en fazla %d randevunuz olabilir.', 'kuafor-randevu' ),
+							$pending_limit
+						)
+					);
+				}
+			}
+
+			$base_code = $this->generate_unique_reference();
+			$status    = $this->settings->get_bool( 'booking.require_admin_approval', true )
+				? Appointment::STATUS_PENDING
+				: Appointment::STATUS_CONFIRMED;
+
+			$now = current_time( 'mysql' );
+
+			foreach ( $scheduled as $index => $item ) {
+				$staff_id     = (int) $resolved[ $index ];
+				$staff_member = $this->staff->find( $staff_id );
+
+				if ( ! $staff_member instanceof Staff ) {
+					throw new \RuntimeException( 'staff_not_found' );
+				}
+
+				$item_start = $date . ' ' . DateTimeHelper::minutes_to_time( (int) $item['start_minutes'] ) . ':00';
+				$item_end   = $date . ' ' . DateTimeHelper::minutes_to_time( (int) $item['end_minutes'] ) . ':00';
+
+				$block_start = $date . ' ' . DateTimeHelper::minutes_to_time( (int) $item['block_start'] ) . ':00';
+				$block_end   = $date . ' ' . DateTimeHelper::minutes_to_time( (int) $item['block_end'] ) . ':00';
+
+				// Satır kilidiyle son çakışma kontrolü.
+				if ( $this->appointments->has_conflict_for_update( $staff_id, $block_start, $block_end, 0 ) ) {
+					throw new \RuntimeException( 'slot_taken' );
+				}
+
+				// Grup üyeleri ortak önekle bağlanır; ilk satır çıplak kodu alır.
+				$reference = 0 === $index ? $base_code : $base_code . '.' . ( $index + 1 );
+
+				$appointment_id = $this->appointments->insert(
+					array(
+						'reference_code'   => $reference,
+						'branch_id'        => $branch_id,
+						'customer_id'      => $customer->id(),
+						'staff_id'         => $staff_id,
+						'service_id'       => (int) $item['service_id'],
+						'category_id'      => (int) $item['service']->get( 'category_id', 0 ),
+						'appointment_date' => $date,
+						'start_time'       => DateTimeHelper::minutes_to_time( (int) $item['start_minutes'] ) . ':00',
+						'end_time'         => DateTimeHelper::minutes_to_time( (int) $item['end_minutes'] ) . ':00',
+						'start_datetime'   => $item_start,
+						'end_datetime'     => $item_end,
+						'duration'         => (int) $item['duration'],
+						'price'            => (float) $item['price'],
+						'service_name'     => (string) $item['service_name'],
+						'staff_name'       => $staff_member->full_name(),
+						'status'           => $status,
+						'slot_hash'        => Security::slot_hash( $branch_id, $staff_id, $item_start ),
+						'customer_note'    => 0 === $index ? (string) ( $data['note'] ?? '' ) : '',
+						'admin_note'       => 0 === $index ? (string) ( $data['admin_note'] ?? '' ) : '',
+						'source'           => 'admin' === $context ? 'admin' : 'frontend',
+						'kvkk_consent'     => ! empty( $data['kvkk_consent'] ) ? 1 : 0,
+						'kvkk_consent_at'  => ! empty( $data['kvkk_consent'] ) ? $now : null,
+						'ip_address'       => Security::get_ip(),
+						'created_by'       => get_current_user_id(),
+						'approved_by'      => Appointment::STATUS_CONFIRMED === $status ? get_current_user_id() : 0,
+						'approved_at'      => Appointment::STATUS_CONFIRMED === $status ? $now : null,
+					)
+				);
+
+				/*
+				 * INSERT başarısızsa neredeyse kesinlikle slot_hash UNIQUE
+				 * ihlalidir: aynı anda başka bir istek slotu kapmış.
+				 */
+				if ( $appointment_id <= 0 ) {
+					throw new \RuntimeException( 'slot_taken' );
+				}
+
+				$wpdb->insert(
+					Installer::table( 'appointment_items' ),
+					array(
+						'appointment_id' => $appointment_id,
+						'service_id'     => (int) $item['service_id'],
+						'staff_id'       => $staff_id,
+						'service_name'   => (string) $item['service_name'],
+						'duration'       => (int) $item['duration'],
+						'price'          => (float) $item['price'],
+						'sort_order'     => (int) $index,
+					),
+					array( '%d', '%d', '%d', '%s', '%d', '%f', '%d' )
+				);
+
+				$created[] = $appointment_id;
+			}
+
+			$wpdb->query( 'COMMIT' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+		} catch ( \Throwable $e ) {
+			$wpdb->query( 'ROLLBACK' ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+
+			$failure = $this->handle_create_exception( $e );
+
+			return $this->cart_error( $failure['code'], $failure['message'], $failure['errors'] );
+		}
+
+		// 5) Transaction dışı işler.
+		$group = array();
+
+		foreach ( $created as $appointment_id ) {
+			$appointment = $this->appointments->find( $appointment_id );
+
+			if ( ! $appointment instanceof Appointment ) {
+				continue;
+			}
+
+			$group[] = $appointment;
+
+			Logger::appointment( $appointment_id, 'created', '', (string) $appointment->get( 'status' ) );
+
+			/** @see kfr_appointment_created */
+			do_action( 'kfr_appointment_created', $appointment, $context );
+		}
+
+		if ( empty( $group ) ) {
+			return $this->cart_error( 'unknown_error', __( 'Randevu oluşturuldu ancak okunamadı.', 'kuafor-randevu' ) );
+		}
+
+		$this->customers->refresh_stats( (int) $group[0]->get( 'customer_id' ) );
+
+		/**
+		 * Çoklu hizmet randevusu oluşturulduğunda tetiklenir.
+		 *
+		 * @param Appointment[] $group   Gruptaki randevular.
+		 * @param string        $context Bağlam.
+		 */
+		do_action( 'kfr_appointment_group_created', $group, $context );
+
+		// Bildirim grup başına tek sefer gönderilir (ilk randevu temsilcidir).
+		$this->notifications->dispatch(
+			new NotificationEvent(
+				NotificationEvent::APPOINTMENT_CREATED,
+				$group[0],
+				array( 'group_size' => count( $group ) )
+			)
+		);
+
+		return array(
+			'success'     => true,
+			'code'        => 'created',
+			'message'     => __( 'Randevu talebiniz alındı.', 'kuafor-randevu' ),
+			'errors'      => array(),
+			'appointment' => $group[0],
+			'group'       => $group,
+		);
+	}
+
+	/**
+	 * Sepet akışı için standart hata yanıtı.
+	 *
+	 * @param string                $code    Hata kodu.
+	 * @param string                $message Mesaj.
+	 * @param array<string, string> $errors  Alan hataları.
+	 * @return array{success: bool, code: string, message: string, errors: array<string, string>, appointment: null, group: array}
+	 */
+	private function cart_error( string $code, string $message, array $errors = array() ): array {
+		return array(
+			'success'     => false,
+			'code'        => $code,
+			'message'     => $message,
+			'errors'      => $errors,
+			'appointment' => null,
+			'group'       => array(),
+		);
+	}
+
+	/**
+	 * Bir randevu grubunun özetini üretir.
+	 *
+	 * @param Appointment[] $group Grup.
+	 * @return array<string, mixed>
+	 */
+	public function build_group_summary( array $group ): array {
+		if ( empty( $group ) ) {
+			return array();
+		}
+
+		$first    = $group[0];
+		$lines    = array();
+		$total    = 0.0;
+		$minutes  = 0;
+		$end_time = substr( (string) $first->get( 'end_time' ), 0, 5 );
+
+		foreach ( $group as $appointment ) {
+			$lines[] = array(
+				'service'  => (string) $appointment->get( 'service_name' ),
+				'staff'    => (string) $appointment->get( 'staff_name' ),
+				'start'    => substr( (string) $appointment->get( 'start_time' ), 0, 5 ),
+				'end'      => substr( (string) $appointment->get( 'end_time' ), 0, 5 ),
+				'duration' => $appointment->formatted_duration(),
+				'price'    => $appointment->formatted_price(),
+			);
+
+			$total   += (float) $appointment->get( 'price', 0 );
+			$minutes += (int) $appointment->get( 'duration', 0 );
+
+			$candidate = substr( (string) $appointment->get( 'end_time' ), 0, 5 );
+
+			if ( $candidate > $end_time ) {
+				$end_time = $candidate;
+			}
+		}
+
+		return array(
+			'reference_code' => (string) $first->get( 'reference_code' ),
+			'date'           => (string) $first->get( 'appointment_date' ),
+			'date_label'     => \KuaforRandevu\Support\Formatter::date( (string) $first->get( 'appointment_date' ) ),
+			'time'           => substr( (string) $first->get( 'start_time' ), 0, 5 ),
+			'end_time'       => $end_time,
+			'status'         => (string) $first->get( 'status' ),
+			'status_label'   => $first->status_label(),
+			'items'          => $lines,
+			'count'          => count( $lines ),
+			'duration'       => \KuaforRandevu\Support\Formatter::duration( $minutes ),
+			'price'          => \KuaforRandevu\Support\Formatter::price( $total ),
 		);
 	}
 

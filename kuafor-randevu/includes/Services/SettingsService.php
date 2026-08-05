@@ -100,6 +100,39 @@ final class SettingsService {
 				'terms_required'   => true,
 			),
 
+			/*
+			 * [krs_services] hizmet vitrini modülü.
+			 * Tüm görünüm seçenekleri panelden açılıp kapatılabilir;
+			 * kısa kod parametreleri bu değerleri geçersiz kılar.
+			 */
+			'services_module' => array(
+				'template'         => 1,          // 1 = Premium Card, 2 = Minimal Grid, 3 = Luxury Beauty.
+				'title'            => '',
+				'subtitle'         => '',
+				'description'      => '',
+				'show_header'      => true,
+				'show_image'       => true,
+				'show_category'    => true,
+				'show_price'       => true,
+				'show_duration'    => true,
+				'show_staff'       => false,
+				'show_description' => true,
+				'show_button'      => true,
+				'button_text'      => '',
+				'button_link'      => '',
+				'hover_effect'     => 'lift',     // none | lift | zoom | glow.
+				'animation'        => 'fade-up',  // none | fade | fade-up | scale.
+				'card_radius'      => 18,
+				'card_shadow'      => 'soft',     // none | soft | medium | strong.
+				'columns'          => 3,
+				'columns_mobile'   => 1,
+				'padding'          => 24,
+				'margin'           => 0,
+				'limit'            => 0,          // 0 = sınırsız.
+				'orderby'          => 'sort_order',
+				'order'            => 'ASC',
+			),
+
 			'notify' => array(
 				'admin_panel' => true,
 				'email'       => false,

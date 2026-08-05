@@ -2,31 +2,31 @@
 /**
  * Randevu sihirbazı kabuğu.
  *
- * Bu şablon tema tarafından geçersiz kılınabilir:
+ * Tema tarafından geçersiz kılınabilir:
  *   {tema}/kuafor-randevu/frontend/wizard.php
+ *
+ * Not: Bu şablonda inline CSS bulunmaz. Marka renkleri Assets sınıfı
+ * tarafından stil dosyasına CSS değişkeni olarak eklenir.
  *
  * @package KuaforRandevu
  *
- * @var string                                   $instance_id   Benzersiz örnek kimliği.
- * @var \KuaforRandevu\Models\Branch             $branch        Şube.
- * @var int                                      $branch_id     Şube kimliği.
- * @var array<string, int>                       $preselect     Ön seçimler.
- * @var array<int, array{key: string, label: string}> $steps     Adımlar.
- * @var bool                                     $show_prices   Fiyat gösterilsin mi?
- * @var bool                                     $show_staff    Personel adımı var mı?
- * @var bool                                     $show_title    Başlık gösterilsin mi?
- * @var string                                   $heading       Başlık metni.
- * @var string                                   $theme         light|dark.
- * @var string                                   $accent        Vurgu rengi.
- * @var string                                   $accent_dark   Koyu vurgu.
- * @var string                                   $secondary     İkincil renk.
- * @var int                                      $radius        Köşe yarıçapı.
- * @var string                                   $kvkk_text     KVKK metni.
- * @var bool                                     $require_email E-posta zorunlu mu?
- * @var bool                                     $require_kvkk  KVKK zorunlu mu?
- * @var string                                   $min_date      En erken tarih.
- * @var string                                   $max_date      En geç tarih.
- * @var array<string, mixed>                     $bootstrap     Ön yüklenen veri.
+ * @var string                                        $instance_id   Benzersiz örnek kimliği.
+ * @var \KuaforRandevu\Models\Branch                  $branch        Şube.
+ * @var int                                           $branch_id     Şube kimliği.
+ * @var array<string, int>                            $preselect     Ön seçimler.
+ * @var array<int, array{key: string, label: string}> $steps         Adımlar.
+ * @var bool                                          $show_prices   Fiyat gösterilsin mi?
+ * @var bool                                          $show_staff    Personel adımı var mı?
+ * @var bool                                          $show_title    Başlık gösterilsin mi?
+ * @var string                                        $heading       Başlık metni.
+ * @var string                                        $theme         light | dark | auto.
+ * @var string                                        $kvkk_text     KVKK metni.
+ * @var bool                                          $require_email E-posta zorunlu mu?
+ * @var bool                                          $require_kvkk  KVKK zorunlu mu?
+ * @var string                                        $min_date      En erken tarih.
+ * @var string                                        $max_date      En geç tarih.
+ * @var int                                           $max_items     Azami hizmet sayısı.
+ * @var array<string, mixed>                          $bootstrap     Ön yüklenen veri.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
@@ -34,10 +34,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 
 $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-randevu' );
+
+$kfr_root_classes = array( 'kfr-scope', 'kfr-wizard' );
+
+if ( 'dark' === $theme ) {
+	$kfr_root_classes[] = 'kfr-scope--dark';
+} elseif ( 'auto' === $theme ) {
+	$kfr_root_classes[] = 'kfr-scope--auto';
+}
 ?>
 <div
 	id="<?php echo esc_attr( $instance_id ); ?>"
-	class="kfr-wizard kfr-theme-<?php echo esc_attr( $theme ); ?>"
+	class="<?php echo esc_attr( implode( ' ', $kfr_root_classes ) ); ?>"
 	data-kfr-wizard
 	data-branch="<?php echo esc_attr( (string) $branch_id ); ?>"
 	data-preselect-category="<?php echo esc_attr( (string) $preselect['category'] ); ?>"
@@ -49,18 +57,12 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 	data-require-kvkk="<?php echo $require_kvkk ? '1' : '0'; ?>"
 	data-min-date="<?php echo esc_attr( $min_date ); ?>"
 	data-max-date="<?php echo esc_attr( $max_date ); ?>"
-	style="
-		--kfr-primary: <?php echo esc_attr( $accent ); ?>;
-		--kfr-primary-dark: <?php echo esc_attr( $accent_dark ); ?>;
-		--kfr-secondary: <?php echo esc_attr( $secondary ); ?>;
-		--kfr-radius: <?php echo esc_attr( (string) $radius ); ?>px;
-	"
+	data-max-items="<?php echo esc_attr( (string) $max_items ); ?>"
 >
 	<?php
 	/*
 	 * Ön yüklenen veri. JSON_HEX_* bayrakları, veride bulunabilecek
-	 * "</script>" gibi dizilerin script bloğunu kapatmasını engeller
-	 * (derinlemesine savunma).
+	 * "</script>" gibi dizilerin script bloğunu kapatmasını engeller.
 	 */
 	?>
 	<script type="application/json" data-kfr-bootstrap>
@@ -68,59 +70,94 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 	</script>
 
 	<?php if ( $show_title ) : ?>
-		<header class="kfr-header">
-			<h2 class="kfr-header__title"><?php echo esc_html( $kfr_title ); ?></h2>
-			<p class="kfr-header__subtitle">
-				<?php esc_html_e( 'Birkaç adımda randevunuzu oluşturun.', 'kuafor-randevu' ); ?>
+		<header class="kfr-wizard__header">
+			<h2 class="kfr-wizard__title"><?php echo esc_html( $kfr_title ); ?></h2>
+			<p class="kfr-wizard__subtitle">
+				<?php esc_html_e( 'Dilediğiniz kadar hizmet seçin, tek randevuda tamamlayın.', 'kuafor-randevu' ); ?>
 			</p>
 		</header>
 	<?php endif; ?>
 
-	<!-- İlerleme çubuğu ve adım göstergesi -->
 	<div class="kfr-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
 		<div class="kfr-progress__bar" data-kfr-progress-bar></div>
 	</div>
 
 	<nav class="kfr-steps" aria-label="<?php esc_attr_e( 'Randevu adımları', 'kuafor-randevu' ); ?>">
 		<ol class="kfr-steps__list">
-			<?php foreach ( $steps as $index => $step ) : ?>
+			<?php foreach ( $steps as $kfr_index => $kfr_step ) : ?>
 				<li
-					class="kfr-steps__item<?php echo 0 === $index ? ' is-active' : ''; ?>"
-					data-kfr-step-indicator="<?php echo esc_attr( $step['key'] ); ?>"
+					class="kfr-steps__item<?php echo 0 === $kfr_index ? ' kfr-steps__item--active' : ''; ?>"
+					data-kfr-step-indicator="<?php echo esc_attr( $kfr_step['key'] ); ?>"
 				>
-					<span class="kfr-steps__badge"><?php echo esc_html( (string) ( $index + 1 ) ); ?></span>
-					<span class="kfr-steps__label"><?php echo esc_html( $step['label'] ); ?></span>
+					<span class="kfr-steps__badge"><?php echo esc_html( (string) ( $kfr_index + 1 ) ); ?></span>
+					<span class="kfr-steps__label"><?php echo esc_html( $kfr_step['label'] ); ?></span>
 				</li>
 			<?php endforeach; ?>
 		</ol>
 	</nav>
 
-	<!-- Hata / bilgi mesajı alanı -->
 	<div class="kfr-alert" data-kfr-alert role="alert" hidden></div>
 
-	<div class="kfr-body">
+	<div class="kfr-wizard__body">
 
 		<!-- ADIM: KATEGORİ -->
 		<section class="kfr-step" data-kfr-step="category" hidden>
-			<h3 class="kfr-step__title"><?php esc_html_e( 'Hangi hizmet kategorisini istersiniz?', 'kuafor-randevu' ); ?></h3>
-			<div class="kfr-grid kfr-grid--cards" data-kfr-categories></div>
+			<h3 class="kfr-step__title"><?php esc_html_e( 'Hangi kategoriden hizmet almak istersiniz?', 'kuafor-randevu' ); ?></h3>
+			<p class="kfr-step__hint"><?php esc_html_e( 'Bir kategori seçin, ardından istediğiniz kadar hizmet ekleyebilirsiniz.', 'kuafor-randevu' ); ?></p>
+			<div class="kfr-grid kfr-grid--categories" data-kfr-categories></div>
 		</section>
 
-		<!-- ADIM: HİZMET -->
-		<section class="kfr-step" data-kfr-step="service" hidden>
-			<h3 class="kfr-step__title"><?php esc_html_e( 'Hizmet seçiniz', 'kuafor-randevu' ); ?></h3>
+		<!-- ADIM: HİZMETLER (ÇOKLU SEÇİM) -->
+		<section class="kfr-step" data-kfr-step="services" hidden>
+			<h3 class="kfr-step__title"><?php esc_html_e( 'Hizmetlerinizi seçin', 'kuafor-randevu' ); ?></h3>
+			<p class="kfr-step__hint">
+				<?php
+				printf(
+					/* translators: %d: azami hizmet sayısı */
+					esc_html__( 'Birden fazla hizmet seçebilirsiniz. Tek randevuda en fazla %d hizmet alınabilir.', 'kuafor-randevu' ),
+					(int) $max_items
+				);
+				?>
+			</p>
+
 			<div class="kfr-grid kfr-grid--services" data-kfr-services></div>
+
+			<div class="kfr-mt">
+				<button type="button" class="kfr-btn kfr-btn--ghost" data-kfr-change-category hidden>
+					<?php esc_html_e( 'Başka kategoriden de ekle', 'kuafor-randevu' ); ?>
+				</button>
+			</div>
+
+			<!-- Sepet -->
+			<div class="kfr-cart" data-kfr-cart>
+				<div class="kfr-cart__header">
+					<span class="kfr-cart__title"><?php esc_html_e( 'Seçilen Hizmetler', 'kuafor-randevu' ); ?></span>
+					<span class="kfr-cart__count" data-kfr-cart-count>0</span>
+				</div>
+
+				<div class="kfr-cart__list" data-kfr-cart-list></div>
+
+				<div class="kfr-cart__footer" data-kfr-cart-footer hidden>
+					<div class="kfr-cart__totals">
+						<span class="kfr-cart__total-label"><?php esc_html_e( 'Toplam', 'kuafor-randevu' ); ?></span>
+						<span class="kfr-cart__total-duration" data-kfr-cart-duration></span>
+					</div>
+					<span class="kfr-cart__total-price" data-kfr-cart-price></span>
+				</div>
+			</div>
 		</section>
 
-		<!-- ADIM: PERSONEL -->
+		<!-- ADIM: PERSONEL ATAMASI -->
 		<section class="kfr-step" data-kfr-step="staff" hidden>
-			<h3 class="kfr-step__title"><?php esc_html_e( 'Personel seçiniz', 'kuafor-randevu' ); ?></h3>
-			<div class="kfr-grid kfr-grid--staff" data-kfr-staff></div>
+			<h3 class="kfr-step__title"><?php esc_html_e( 'Personel tercihiniz', 'kuafor-randevu' ); ?></h3>
+			<p class="kfr-step__hint"><?php esc_html_e( 'Her hizmet için ayrı personel seçebilir veya bize bırakabilirsiniz.', 'kuafor-randevu' ); ?></p>
+			<div data-kfr-assignments></div>
 		</section>
 
 		<!-- ADIM: TARİH -->
 		<section class="kfr-step" data-kfr-step="date" hidden>
-			<h3 class="kfr-step__title"><?php esc_html_e( 'Tarih seçiniz', 'kuafor-randevu' ); ?></h3>
+			<h3 class="kfr-step__title"><?php esc_html_e( 'Tarih seçin', 'kuafor-randevu' ); ?></h3>
+			<p class="kfr-step__hint" data-kfr-date-hint></p>
 
 			<div class="kfr-calendar" data-kfr-calendar>
 				<div class="kfr-calendar__head">
@@ -148,13 +185,18 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 
 		<!-- ADIM: SAAT -->
 		<section class="kfr-step" data-kfr-step="time" hidden>
-			<h3 class="kfr-step__title"><?php esc_html_e( 'Saat seçiniz', 'kuafor-randevu' ); ?></h3>
+			<h3 class="kfr-step__title"><?php esc_html_e( 'Başlangıç saatini seçin', 'kuafor-randevu' ); ?></h3>
+			<p class="kfr-step__hint" data-kfr-time-hint></p>
 
 			<div class="kfr-legend">
-				<span class="kfr-legend__item"><i class="kfr-legend__dot kfr-legend__dot--free"></i>
-					<?php esc_html_e( 'Müsait', 'kuafor-randevu' ); ?></span>
-				<span class="kfr-legend__item"><i class="kfr-legend__dot kfr-legend__dot--busy"></i>
-					<?php esc_html_e( 'Dolu', 'kuafor-randevu' ); ?></span>
+				<span class="kfr-legend__item">
+					<i class="kfr-legend__dot kfr-legend__dot--free"></i>
+					<?php esc_html_e( 'Müsait', 'kuafor-randevu' ); ?>
+				</span>
+				<span class="kfr-legend__item">
+					<i class="kfr-legend__dot kfr-legend__dot--busy"></i>
+					<?php esc_html_e( 'Dolu', 'kuafor-randevu' ); ?>
+				</span>
 			</div>
 
 			<div data-kfr-slots></div>
@@ -163,12 +205,14 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 		<!-- ADIM: BİLGİLER -->
 		<section class="kfr-step" data-kfr-step="details" hidden>
 			<h3 class="kfr-step__title"><?php esc_html_e( 'İletişim bilgileriniz', 'kuafor-randevu' ); ?></h3>
+			<p class="kfr-step__hint"><?php esc_html_e( 'Randevunuzu onaylayabilmemiz için size ulaşmamız gerekiyor.', 'kuafor-randevu' ); ?></p>
 
 			<form class="kfr-form" data-kfr-form novalidate>
 				<div class="kfr-form__row">
 					<div class="kfr-field">
 						<label class="kfr-field__label" for="<?php echo esc_attr( $instance_id ); ?>-first">
-							<?php esc_html_e( 'Ad', 'kuafor-randevu' ); ?> <span class="kfr-req">*</span>
+							<?php esc_html_e( 'Ad', 'kuafor-randevu' ); ?>
+							<span class="kfr-field__required">*</span>
 						</label>
 						<input type="text" class="kfr-input" id="<?php echo esc_attr( $instance_id ); ?>-first"
 							name="first_name" autocomplete="given-name" required
@@ -178,7 +222,8 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 
 					<div class="kfr-field">
 						<label class="kfr-field__label" for="<?php echo esc_attr( $instance_id ); ?>-last">
-							<?php esc_html_e( 'Soyad', 'kuafor-randevu' ); ?> <span class="kfr-req">*</span>
+							<?php esc_html_e( 'Soyad', 'kuafor-randevu' ); ?>
+							<span class="kfr-field__required">*</span>
 						</label>
 						<input type="text" class="kfr-input" id="<?php echo esc_attr( $instance_id ); ?>-last"
 							name="last_name" autocomplete="family-name" required
@@ -190,7 +235,8 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 				<div class="kfr-form__row">
 					<div class="kfr-field">
 						<label class="kfr-field__label" for="<?php echo esc_attr( $instance_id ); ?>-phone">
-							<?php esc_html_e( 'Telefon', 'kuafor-randevu' ); ?> <span class="kfr-req">*</span>
+							<?php esc_html_e( 'Telefon', 'kuafor-randevu' ); ?>
+							<span class="kfr-field__required">*</span>
 						</label>
 						<input type="tel" class="kfr-input" id="<?php echo esc_attr( $instance_id ); ?>-phone"
 							name="phone" inputmode="tel" autocomplete="tel" required
@@ -202,9 +248,9 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 						<label class="kfr-field__label" for="<?php echo esc_attr( $instance_id ); ?>-email">
 							<?php esc_html_e( 'E-Posta', 'kuafor-randevu' ); ?>
 							<?php if ( $require_email ) : ?>
-								<span class="kfr-req">*</span>
+								<span class="kfr-field__required">*</span>
 							<?php else : ?>
-								<span class="kfr-optional"><?php esc_html_e( '(isteğe bağlı)', 'kuafor-randevu' ); ?></span>
+								<span class="kfr-field__optional"><?php esc_html_e( '(isteğe bağlı)', 'kuafor-randevu' ); ?></span>
 							<?php endif; ?>
 						</label>
 						<input type="email" class="kfr-input" id="<?php echo esc_attr( $instance_id ); ?>-email"
@@ -217,17 +263,17 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 				<div class="kfr-field">
 					<label class="kfr-field__label" for="<?php echo esc_attr( $instance_id ); ?>-note">
 						<?php esc_html_e( 'Notunuz', 'kuafor-randevu' ); ?>
-						<span class="kfr-optional"><?php esc_html_e( '(isteğe bağlı)', 'kuafor-randevu' ); ?></span>
+						<span class="kfr-field__optional"><?php esc_html_e( '(isteğe bağlı)', 'kuafor-randevu' ); ?></span>
 					</label>
-					<textarea class="kfr-input kfr-textarea" id="<?php echo esc_attr( $instance_id ); ?>-note"
+					<textarea class="kfr-input kfr-input--textarea" id="<?php echo esc_attr( $instance_id ); ?>-note"
 						name="note" rows="3" maxlength="500"
 						placeholder="<?php esc_attr_e( 'Belirtmek istediğiniz bir konu varsa yazabilirsiniz.', 'kuafor-randevu' ); ?>"></textarea>
 				</div>
 
 				<?php if ( $require_kvkk ) : ?>
-					<div class="kfr-field kfr-field--consent">
+					<div class="kfr-field kfr-consent">
 						<label class="kfr-checkbox">
-							<input type="checkbox" name="kvkk_consent" value="1" data-kfr-kvkk required>
+							<input type="checkbox" class="kfr-checkbox__input" name="kvkk_consent" value="1" data-kfr-kvkk required>
 							<span class="kfr-checkbox__box" aria-hidden="true"></span>
 							<span class="kfr-checkbox__text"><?php echo wp_kses_post( $kvkk_text ); ?></span>
 						</label>
@@ -240,6 +286,7 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 		<!-- ADIM: ONAY -->
 		<section class="kfr-step" data-kfr-step="confirm" hidden>
 			<h3 class="kfr-step__title"><?php esc_html_e( 'Randevu özeti', 'kuafor-randevu' ); ?></h3>
+			<p class="kfr-step__hint"><?php esc_html_e( 'Bilgileri kontrol edip randevunuzu oluşturun.', 'kuafor-randevu' ); ?></p>
 			<div class="kfr-summary" data-kfr-summary></div>
 		</section>
 
@@ -257,20 +304,18 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 			<div class="kfr-success__contact" data-kfr-success-contact></div>
 		</section>
 
-		<!-- Yükleniyor katmanı -->
 		<div class="kfr-loader" data-kfr-loader hidden>
 			<span class="kfr-loader__spinner" aria-hidden="true"></span>
 			<span class="kfr-loader__text"><?php esc_html_e( 'Yükleniyor…', 'kuafor-randevu' ); ?></span>
 		</div>
 	</div>
 
-	<!-- Alt gezinme -->
-	<footer class="kfr-footer" data-kfr-footer>
+	<footer class="kfr-wizard__footer" data-kfr-footer>
 		<button type="button" class="kfr-btn kfr-btn--ghost" data-kfr-prev>
 			<span aria-hidden="true">&#8592;</span> <?php esc_html_e( 'Geri', 'kuafor-randevu' ); ?>
 		</button>
 
-		<div class="kfr-footer__summary" data-kfr-mini-summary></div>
+		<div class="kfr-wizard__mini" data-kfr-mini-summary></div>
 
 		<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-next>
 			<span data-kfr-next-label><?php esc_html_e( 'Devam Et', 'kuafor-randevu' ); ?></span>

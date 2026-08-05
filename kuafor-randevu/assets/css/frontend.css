@@ -1,0 +1,275 @@
+/**
+ * Kuaför Randevu — Frontend tasarım sistemi (ortak katman)
+ *
+ * Bu dosya yalnızca tasarım belirteçlerini (design tokens), tipografi
+ * temelini ve dark mode altyapısını tanımlar. Bileşen stilleri
+ * wizard.css ve services.css dosyalarındadır.
+ *
+ * Metodoloji : BEM (blok__eleman--değiştirici)
+ * Önek       : kfr- (sihirbaz) · krs- (hizmet vitrini)
+ * Kapsam     : Tüm değişkenler .kfr-scope kökünde tanımlanır; tema
+ *              stilleriyle çakışma olmaz ve global :root kirletilmez.
+ */
+
+/* ==========================================================================
+   1. Tasarım belirteçleri — Premium Beauty Salon paleti
+   ========================================================================== */
+
+.kfr-scope {
+	/* --- Marka renkleri --- */
+	--kfr-primary: #c2185b;
+	--kfr-primary-600: #ad1457;
+	--kfr-primary-700: #931244;
+	--kfr-primary-tint: #fdf2f6;
+	--kfr-primary-tint-strong: #fbe4ed;
+
+	--kfr-secondary: #f8f5f2;
+	--kfr-secondary-deep: #f1ebe5;
+
+	--kfr-accent: #d4af37;
+	--kfr-accent-soft: #f6edd2;
+	--kfr-accent-deep: #b8952c;
+
+	/* --- Nötrler --- */
+	--kfr-text: #1f2937;
+	--kfr-text-muted: #6b7280;
+	--kfr-text-subtle: #9ca3af;
+	--kfr-border: #e5e7eb;
+	--kfr-border-strong: #d1d5db;
+
+	--kfr-surface: #ffffff;
+	--kfr-surface-alt: #f8f5f2;
+	--kfr-canvas: #ffffff;
+
+	/* --- Durum renkleri --- */
+	--kfr-success: #16a34a;
+	--kfr-success-tint: #f0fdf4;
+	--kfr-warning: #f59e0b;
+	--kfr-warning-tint: #fffbeb;
+	--kfr-danger: #dc2626;
+	--kfr-danger-tint: #fef2f2;
+
+	/* --- Tipografi --- */
+	--kfr-font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto,
+		"Helvetica Neue", Arial, sans-serif;
+	--kfr-font-display: "Cormorant Garamond", "Playfair Display", Georgia, "Times New Roman", serif;
+
+	--kfr-size-xs: 0.75rem;    /* 12px */
+	--kfr-size-sm: 0.8125rem;  /* 13px */
+	--kfr-size-base: 0.9375rem;/* 15px */
+	--kfr-size-md: 1rem;       /* 16px */
+	--kfr-size-lg: 1.125rem;   /* 18px */
+	--kfr-size-xl: 1.375rem;   /* 22px */
+	--kfr-size-2xl: 1.75rem;   /* 28px */
+	--kfr-size-3xl: 2.25rem;   /* 36px */
+
+	--kfr-leading-tight: 1.25;
+	--kfr-leading: 1.55;
+	--kfr-tracking-tight: -0.02em;
+	--kfr-tracking-wide: 0.08em;
+
+	--kfr-weight-medium: 500;
+	--kfr-weight-semibold: 600;
+	--kfr-weight-bold: 700;
+
+	/* --- 4px tabanlı boşluk ölçeği --- */
+	--kfr-space-1: 4px;
+	--kfr-space-2: 8px;
+	--kfr-space-3: 12px;
+	--kfr-space-4: 16px;
+	--kfr-space-5: 20px;
+	--kfr-space-6: 24px;
+	--kfr-space-8: 32px;
+	--kfr-space-10: 40px;
+	--kfr-space-12: 48px;
+	--kfr-space-16: 64px;
+
+	/* --- Geometri --- */
+	--kfr-radius-sm: 8px;
+	--kfr-radius: 14px;
+	--kfr-radius-lg: 20px;
+	--kfr-radius-pill: 999px;
+
+	/* --- Gölgeler: yumuşak, katmanlı, düşük opaklık --- */
+	--kfr-shadow-xs: 0 1px 2px rgba(31, 41, 55, 0.04);
+	--kfr-shadow-sm: 0 1px 3px rgba(31, 41, 55, 0.06), 0 1px 2px rgba(31, 41, 55, 0.04);
+	--kfr-shadow-md: 0 4px 12px rgba(31, 41, 55, 0.07), 0 2px 4px rgba(31, 41, 55, 0.04);
+	--kfr-shadow-lg: 0 12px 28px rgba(31, 41, 55, 0.10), 0 4px 10px rgba(31, 41, 55, 0.05);
+	--kfr-shadow-xl: 0 24px 48px rgba(31, 41, 55, 0.14), 0 8px 16px rgba(31, 41, 55, 0.06);
+	--kfr-shadow-focus: 0 0 0 3px rgba(194, 24, 91, 0.16);
+
+	/* --- Hareket --- */
+	--kfr-ease: cubic-bezier(0.4, 0, 0.2, 1);
+	--kfr-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+	--kfr-fast: 150ms;
+	--kfr-normal: 240ms;
+	--kfr-slow: 420ms;
+}
+
+/* ==========================================================================
+   2. Dark mode altyapısı
+   ========================================================================== */
+
+/*
+ * İki yolla etkinleşir:
+ *   1. Kök öğeye .kfr-scope--dark sınıfı verilerek (açık tercih).
+ *   2. .kfr-scope--auto sınıfı ile sistem tercihine uyarak.
+ * Varsayılan davranış değişmez; mevcut açık tema korunur.
+ */
+
+.kfr-scope--dark {
+	--kfr-primary-tint: #2a1520;
+	--kfr-primary-tint-strong: #3d1c2c;
+
+	--kfr-secondary: #1b1e24;
+	--kfr-secondary-deep: #151820;
+
+	--kfr-accent-soft: #3a3018;
+
+	--kfr-text: #f3f4f6;
+	--kfr-text-muted: #b6bcc7;
+	--kfr-text-subtle: #8b93a1;
+	--kfr-border: #333944;
+	--kfr-border-strong: #454d5a;
+
+	--kfr-surface: #21252d;
+	--kfr-surface-alt: #1b1e24;
+	--kfr-canvas: #15181e;
+
+	--kfr-success-tint: rgba(22, 163, 74, 0.14);
+	--kfr-warning-tint: rgba(245, 158, 11, 0.14);
+	--kfr-danger-tint: rgba(220, 38, 38, 0.14);
+
+	--kfr-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+	--kfr-shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.36);
+	--kfr-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.42);
+	--kfr-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
+	--kfr-shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.58);
+	--kfr-shadow-focus: 0 0 0 3px rgba(194, 24, 91, 0.34);
+}
+
+@media (prefers-color-scheme: dark) {
+	.kfr-scope--auto {
+		--kfr-primary-tint: #2a1520;
+		--kfr-primary-tint-strong: #3d1c2c;
+		--kfr-secondary: #1b1e24;
+		--kfr-secondary-deep: #151820;
+		--kfr-accent-soft: #3a3018;
+		--kfr-text: #f3f4f6;
+		--kfr-text-muted: #b6bcc7;
+		--kfr-text-subtle: #8b93a1;
+		--kfr-border: #333944;
+		--kfr-border-strong: #454d5a;
+		--kfr-surface: #21252d;
+		--kfr-surface-alt: #1b1e24;
+		--kfr-canvas: #15181e;
+		--kfr-success-tint: rgba(22, 163, 74, 0.14);
+		--kfr-warning-tint: rgba(245, 158, 11, 0.14);
+		--kfr-danger-tint: rgba(220, 38, 38, 0.14);
+		--kfr-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.42);
+		--kfr-shadow-lg: 0 12px 28px rgba(0, 0, 0, 0.5);
+		--kfr-shadow-xl: 0 24px 48px rgba(0, 0, 0, 0.58);
+		--kfr-shadow-focus: 0 0 0 3px rgba(194, 24, 91, 0.34);
+	}
+}
+
+/* ==========================================================================
+   3. Kapsam sıfırlaması — tema stillerinin sızmasını engeller
+   ========================================================================== */
+
+.kfr-scope {
+	box-sizing: border-box;
+	color: var(--kfr-text);
+	font-family: var(--kfr-font);
+	font-size: var(--kfr-size-md);
+	line-height: var(--kfr-leading);
+	text-align: left;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	font-variant-numeric: tabular-nums;
+}
+
+.kfr-scope *,
+.kfr-scope *::before,
+.kfr-scope *::after {
+	box-sizing: inherit;
+}
+
+.kfr-scope h1,
+.kfr-scope h2,
+.kfr-scope h3,
+.kfr-scope h4,
+.kfr-scope p {
+	margin: 0;
+	color: inherit;
+	font-family: inherit;
+}
+
+.kfr-scope ul,
+.kfr-scope ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kfr-scope img {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+.kfr-scope button,
+.kfr-scope input,
+.kfr-scope select,
+.kfr-scope textarea {
+	margin: 0;
+	font: inherit;
+	color: inherit;
+	letter-spacing: inherit;
+}
+
+.kfr-scope button {
+	cursor: pointer;
+	background: none;
+	border: none;
+	padding: 0;
+}
+
+.kfr-scope [hidden] {
+	display: none !important;
+}
+
+/* Görünür odak halkası — klavye erişilebilirliği */
+.kfr-scope :focus-visible {
+	outline: 2px solid var(--kfr-primary);
+	outline-offset: 2px;
+	border-radius: var(--kfr-radius-sm);
+}
+
+/* Ekran okuyucuya özel metin */
+.kfr-scope .kfr-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* ==========================================================================
+   4. Hareket azaltma tercihi
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+	.kfr-scope *,
+	.kfr-scope *::before,
+	.kfr-scope *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		scroll-behavior: auto !important;
+	}
+}

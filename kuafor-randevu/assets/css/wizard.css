@@ -1,180 +1,77 @@
 /**
- * Kuaför Randevu — Frontend sihirbaz stilleri
+ * Kuaför Randevu — Randevu sihirbazı
  *
- * İZOLASYON: Tüm seçiciler .kfr-wizard kökü altında scope'lanmıştır ve
- * her sınıf "kfr-" önekiyle başlar. Tema stillerinin sızmasını önlemek
- * için kritik özellikler kök seviyesinde sıfırlanır.
+ * Metodoloji: BEM. Blok: .kfr-wizard
+ * Bağımlılık: frontend.css (tasarım belirteçleri, sıfırlama, dark mode)
  *
- * Mobil öncelikli: temel stiller mobil içindir, min-width sorguları
- * büyük ekranları geliştirir.
+ * Bu dosyada renk/ölçü sabiti yoktur; tüm değerler belirteçlerden gelir.
+ * Şablonda inline CSS kullanılmaz.
  */
 
 /* ==========================================================================
-   1. Tasarım belirteçleri (design tokens)
+   1. Kabuk
    ========================================================================== */
 
 .kfr-wizard {
-	/* Renkler (PHP tarafından satır içi geçersiz kılınır) */
-	--kfr-primary: #c2185b;
-	--kfr-primary-dark: #a01549;
-	--kfr-secondary: #7c3aed;
-	--kfr-primary-soft: rgba(194, 24, 91, 0.08);
-
-	--kfr-bg: #ffffff;
-	--kfr-surface: #ffffff;
-	--kfr-surface-alt: #f8fafc;
-	--kfr-border: #e5e7eb;
-	--kfr-border-strong: #d1d5db;
-
-	--kfr-text: #111827;
-	--kfr-text-soft: #6b7280;
-	--kfr-text-mute: #9ca3af;
-
-	--kfr-success: #059669;
-	--kfr-success-soft: #ecfdf5;
-	--kfr-danger: #dc2626;
-	--kfr-danger-soft: #fef2f2;
-	--kfr-warning: #d97706;
-
-	/* Geometri */
-	--kfr-radius: 16px;
-	--kfr-radius-sm: 10px;
-	--kfr-radius-pill: 999px;
-
-	/* Gölgeler — katmanlı ve yumuşak */
-	--kfr-shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
-	--kfr-shadow: 0 4px 6px -1px rgba(16, 24, 40, 0.07), 0 2px 4px -2px rgba(16, 24, 40, 0.05);
-	--kfr-shadow-lg: 0 12px 24px -8px rgba(16, 24, 40, 0.14), 0 4px 8px -4px rgba(16, 24, 40, 0.06);
-	--kfr-shadow-ring: 0 0 0 3px var(--kfr-primary-soft);
-
-	/* Hareket */
-	--kfr-ease: cubic-bezier(0.4, 0, 0.2, 1);
-	--kfr-speed: 220ms;
-
-	/* Aralık */
-	--kfr-gap: 16px;
-}
-
-/* Koyu tema */
-.kfr-wizard.kfr-theme-dark {
-	--kfr-bg: #0f172a;
-	--kfr-surface: #1e293b;
-	--kfr-surface-alt: #172032;
-	--kfr-border: #334155;
-	--kfr-border-strong: #475569;
-	--kfr-text: #f1f5f9;
-	--kfr-text-soft: #cbd5e1;
-	--kfr-text-mute: #94a3b8;
-	--kfr-success-soft: rgba(5, 150, 105, 0.15);
-	--kfr-danger-soft: rgba(220, 38, 38, 0.15);
-	--kfr-shadow-lg: 0 12px 24px -8px rgba(0, 0, 0, 0.5);
-}
-
-/* ==========================================================================
-   2. Kök kapsayıcı ve sıfırlama
-   ========================================================================== */
-
-.kfr-wizard {
-	box-sizing: border-box;
-	max-width: 900px;
+	max-width: 920px;
 	margin: 0 auto;
-	padding: 20px;
-	background: var(--kfr-bg);
-	border-radius: var(--kfr-radius);
+	padding: var(--kfr-space-6);
+	background: var(--kfr-canvas);
+	border: 1px solid var(--kfr-border);
+	border-radius: var(--kfr-radius-lg);
 	box-shadow: var(--kfr-shadow-lg);
-	color: var(--kfr-text);
-	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-	font-size: 16px;
-	line-height: 1.5;
-	text-align: left;
 	position: relative;
 }
 
-.kfr-wizard *,
-.kfr-wizard *::before,
-.kfr-wizard *::after {
-	box-sizing: border-box;
-}
-
-/* Tema sızıntısına karşı sıfırlama */
-.kfr-wizard button,
-.kfr-wizard input,
-.kfr-wizard textarea,
-.kfr-wizard select {
-	font-family: inherit;
-	font-size: inherit;
-	line-height: inherit;
-	margin: 0;
-	color: inherit;
-}
-
-.kfr-wizard ol,
-.kfr-wizard ul {
-	list-style: none;
-	margin: 0;
-	padding: 0;
-}
-
-.kfr-wizard h2,
-.kfr-wizard h3,
-.kfr-wizard p {
-	margin: 0;
-	color: inherit;
-}
-
-.kfr-wizard [hidden] {
-	display: none !important;
-}
-
-/* Klavye erişilebilirliği — görünür odak halkası */
-.kfr-wizard :focus-visible {
-	outline: 2px solid var(--kfr-primary);
-	outline-offset: 2px;
-}
-
-/* ==========================================================================
-   3. Başlık
-   ========================================================================== */
-
-.kfr-header {
+.kfr-wizard__header {
 	text-align: center;
-	margin-bottom: 20px;
+	margin-bottom: var(--kfr-space-6);
 }
 
-.kfr-header__title {
-	font-size: 24px;
-	font-weight: 700;
-	letter-spacing: -0.02em;
+.kfr-wizard__title {
+	font-size: var(--kfr-size-2xl);
+	font-weight: var(--kfr-weight-bold);
+	line-height: var(--kfr-leading-tight);
+	letter-spacing: var(--kfr-tracking-tight);
 }
 
-.kfr-header__subtitle {
-	margin-top: 6px;
-	font-size: 14px;
-	color: var(--kfr-text-soft);
+.kfr-wizard__subtitle {
+	margin-top: var(--kfr-space-2);
+	font-size: var(--kfr-size-base);
+	color: var(--kfr-text-muted);
+}
+
+.kfr-wizard__body {
+	position: relative;
+	min-height: 280px;
 }
 
 /* ==========================================================================
-   4. İlerleme çubuğu ve adım göstergesi
+   2. İlerleme çubuğu
    ========================================================================== */
 
 .kfr-progress {
-	height: 6px;
-	background: var(--kfr-surface-alt);
+	height: 4px;
+	background: var(--kfr-secondary-deep);
 	border-radius: var(--kfr-radius-pill);
 	overflow: hidden;
-	margin-bottom: 18px;
+	margin-bottom: var(--kfr-space-5);
 }
 
 .kfr-progress__bar {
 	height: 100%;
 	width: 0;
 	border-radius: var(--kfr-radius-pill);
-	background: linear-gradient(90deg, var(--kfr-primary), var(--kfr-secondary));
-	transition: width 400ms var(--kfr-ease);
+	background: linear-gradient(90deg, var(--kfr-primary), var(--kfr-accent));
+	transition: width var(--kfr-slow) var(--kfr-ease-out);
 }
 
+/* ==========================================================================
+   3. Adım göstergesi
+   ========================================================================== */
+
 .kfr-steps {
-	margin-bottom: 22px;
+	margin-bottom: var(--kfr-space-6);
 	overflow-x: auto;
 	scrollbar-width: none;
 	-ms-overflow-style: none;
@@ -186,235 +83,277 @@
 
 .kfr-steps__list {
 	display: flex;
-	gap: 6px;
+	gap: var(--kfr-space-1);
 	min-width: max-content;
-	padding-bottom: 2px;
 }
 
 .kfr-steps__item {
 	display: flex;
 	align-items: center;
-	gap: 7px;
-	padding: 6px 12px 6px 6px;
+	gap: var(--kfr-space-2);
+	padding: 6px var(--kfr-space-3) 6px 6px;
 	border-radius: var(--kfr-radius-pill);
-	font-size: 13px;
-	font-weight: 500;
-	color: var(--kfr-text-mute);
+	font-size: var(--kfr-size-sm);
+	font-weight: var(--kfr-weight-medium);
+	color: var(--kfr-text-subtle);
 	white-space: nowrap;
-	transition: background var(--kfr-speed) var(--kfr-ease), color var(--kfr-speed) var(--kfr-ease);
+	transition:
+		background var(--kfr-normal) var(--kfr-ease),
+		color var(--kfr-normal) var(--kfr-ease);
 }
 
 .kfr-steps__badge {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 24px;
-	height: 24px;
-	flex: 0 0 24px;
+	width: 26px;
+	height: 26px;
+	flex: 0 0 26px;
 	border-radius: 50%;
 	background: var(--kfr-surface-alt);
 	border: 1px solid var(--kfr-border);
-	font-size: 12px;
-	font-weight: 700;
-	transition: all var(--kfr-speed) var(--kfr-ease);
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-bold);
+	transition: all var(--kfr-normal) var(--kfr-ease);
 }
 
-.kfr-steps__item.is-active {
-	background: var(--kfr-primary-soft);
+.kfr-steps__item--active {
+	background: var(--kfr-primary-tint);
 	color: var(--kfr-primary);
 }
 
-.kfr-steps__item.is-active .kfr-steps__badge {
+.kfr-steps__item--active .kfr-steps__badge {
 	background: var(--kfr-primary);
 	border-color: var(--kfr-primary);
 	color: #fff;
-	transform: scale(1.06);
+	transform: scale(1.05);
+	box-shadow: var(--kfr-shadow-sm);
 }
 
-.kfr-steps__item.is-done {
+.kfr-steps__item--done {
 	color: var(--kfr-success);
 }
 
-.kfr-steps__item.is-done .kfr-steps__badge {
+.kfr-steps__item--done .kfr-steps__badge {
 	background: var(--kfr-success);
 	border-color: var(--kfr-success);
 	color: #fff;
 	font-size: 0;
 }
 
-/* Tamamlanan adım rozetinde onay işareti */
-.kfr-steps__item.is-done .kfr-steps__badge::after {
-	content: "✓";
-	font-size: 13px;
+.kfr-steps__item--done .kfr-steps__badge::after {
+	content: "\2713";
+	font-size: var(--kfr-size-sm);
 }
 
 /* ==========================================================================
-   5. Gövde ve adım geçişleri
+   4. Adım panelleri
    ========================================================================== */
 
-.kfr-body {
-	position: relative;
-	min-height: 240px;
-}
-
 .kfr-step {
-	animation: kfr-fade-in 300ms var(--kfr-ease);
+	animation: kfr-step-in var(--kfr-normal) var(--kfr-ease-out);
 }
 
-@keyframes kfr-fade-in {
-	from {
-		opacity: 0;
-		transform: translateY(10px);
-	}
-	to {
-		opacity: 1;
-		transform: none;
-	}
+@keyframes kfr-step-in {
+	from { opacity: 0; transform: translateY(10px); }
+	to { opacity: 1; transform: none; }
 }
 
 .kfr-step__title {
-	font-size: 17px;
-	font-weight: 650;
-	margin-bottom: 14px;
+	font-size: var(--kfr-size-lg);
+	font-weight: var(--kfr-weight-semibold);
+	letter-spacing: var(--kfr-tracking-tight);
+	margin-bottom: var(--kfr-space-1);
 }
 
-.kfr-hint {
-	margin-top: 14px;
-	font-size: 13px;
-	color: var(--kfr-text-mute);
-	text-align: center;
+.kfr-step__hint {
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-muted);
+	margin-bottom: var(--kfr-space-5);
 }
 
 /* ==========================================================================
-   6. Kart ızgaraları (kategori / hizmet / personel)
+   5. Seçim kartları (kategori / hizmet / personel)
    ========================================================================== */
 
 .kfr-grid {
 	display: grid;
-	gap: 12px;
+	gap: var(--kfr-space-3);
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 @media (min-width: 640px) {
-	.kfr-grid--cards,
+	.kfr-grid--categories,
 	.kfr-grid--staff {
 		grid-template-columns: repeat(3, minmax(0, 1fr));
 	}
+}
 
+@media (min-width: 860px) {
+	.kfr-grid--categories {
+		grid-template-columns: repeat(4, minmax(0, 1fr));
+	}
+}
+
+/* Hizmet kartları tek sütunlu liste — çoklu seçimde okunabilirlik önemli */
+.kfr-grid--services {
+	grid-template-columns: 1fr;
+	gap: var(--kfr-space-2);
+}
+
+@media (min-width: 720px) {
 	.kfr-grid--services {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
 }
 
-@media (min-width: 900px) {
-	.kfr-grid--cards {
-		grid-template-columns: repeat(4, minmax(0, 1fr));
-	}
-}
-
-.kfr-card {
+.kfr-tile {
 	display: flex;
 	flex-direction: column;
 	background: var(--kfr-surface);
-	border: 2px solid var(--kfr-border);
+	border: 1.5px solid var(--kfr-border);
 	border-radius: var(--kfr-radius);
-	padding: 0;
-	cursor: pointer;
 	overflow: hidden;
 	text-align: left;
-	transition: transform var(--kfr-speed) var(--kfr-ease),
-		box-shadow var(--kfr-speed) var(--kfr-ease),
-		border-color var(--kfr-speed) var(--kfr-ease);
+	transition:
+		transform var(--kfr-normal) var(--kfr-ease-out),
+		box-shadow var(--kfr-normal) var(--kfr-ease),
+		border-color var(--kfr-fast) var(--kfr-ease);
 }
 
-.kfr-card:hover {
+.kfr-tile:hover {
 	transform: translateY(-3px);
 	box-shadow: var(--kfr-shadow-lg);
 	border-color: var(--kfr-border-strong);
 }
 
-.kfr-card.is-selected {
+.kfr-tile--selected {
 	border-color: var(--kfr-primary);
-	box-shadow: var(--kfr-shadow-ring);
+	box-shadow: var(--kfr-shadow-focus);
 }
 
-.kfr-card__media {
+.kfr-tile__media {
 	position: relative;
 	width: 100%;
 	aspect-ratio: 4 / 3;
-	background: linear-gradient(135deg, var(--kfr-primary-soft), var(--kfr-surface-alt));
-	overflow: hidden;
+	background: linear-gradient(135deg, var(--kfr-secondary), var(--kfr-primary-tint));
 	display: flex;
 	align-items: center;
 	justify-content: center;
+	overflow: hidden;
 }
 
-.kfr-card__media img {
+.kfr-tile__media img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
-	display: block;
-	transition: transform 400ms var(--kfr-ease);
+	transition: transform var(--kfr-slow) var(--kfr-ease-out);
 }
 
-.kfr-card:hover .kfr-card__media img {
+.kfr-tile:hover .kfr-tile__media img {
 	transform: scale(1.05);
 }
 
-.kfr-card__placeholder {
-	font-size: 28px;
-	font-weight: 700;
+.kfr-tile__placeholder {
+	font-size: var(--kfr-size-2xl);
+	font-weight: var(--kfr-weight-bold);
 	color: var(--kfr-primary);
-	opacity: 0.5;
+	opacity: 0.35;
 }
 
-.kfr-card__body {
-	padding: 12px;
+.kfr-tile__body {
+	padding: var(--kfr-space-3);
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
+	gap: var(--kfr-space-1);
 	flex: 1;
 }
 
-.kfr-card__title {
-	font-size: 15px;
-	font-weight: 650;
-	line-height: 1.3;
+.kfr-tile__name {
+	font-size: var(--kfr-size-base);
+	font-weight: var(--kfr-weight-semibold);
+	line-height: var(--kfr-leading-tight);
 }
 
-.kfr-card__desc {
-	font-size: 13px;
-	color: var(--kfr-text-soft);
+.kfr-tile__desc {
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-muted);
 	display: -webkit-box;
 	-webkit-line-clamp: 2;
 	-webkit-box-orient: vertical;
 	overflow: hidden;
 }
 
-.kfr-card__meta {
+.kfr-tile__meta {
 	display: flex;
 	flex-wrap: wrap;
-	gap: 6px;
+	gap: var(--kfr-space-1);
 	margin-top: auto;
-	padding-top: 6px;
+	padding-top: var(--kfr-space-2);
 }
+
+/* Personel kartı */
+.kfr-tile--staff {
+	align-items: center;
+	text-align: center;
+	padding: var(--kfr-space-5) var(--kfr-space-3);
+}
+
+.kfr-tile__avatar {
+	width: 72px;
+	height: 72px;
+	flex: 0 0 72px;
+	border-radius: 50%;
+	overflow: hidden;
+	margin-bottom: var(--kfr-space-3);
+	background: linear-gradient(135deg, var(--kfr-primary), var(--kfr-accent));
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	color: #fff;
+	font-size: var(--kfr-size-xl);
+	font-weight: var(--kfr-weight-bold);
+}
+
+.kfr-tile__avatar img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.kfr-tile__role {
+	font-size: var(--kfr-size-sm);
+	font-weight: var(--kfr-weight-semibold);
+	color: var(--kfr-primary);
+	margin-top: 2px;
+}
+
+.kfr-tile__specialty {
+	font-size: var(--kfr-size-xs);
+	color: var(--kfr-text-muted);
+	margin-top: 2px;
+}
+
+/* ==========================================================================
+   6. Rozetler
+   ========================================================================== */
 
 .kfr-badge {
 	display: inline-flex;
 	align-items: center;
 	gap: 4px;
-	padding: 3px 9px;
+	padding: 3px 10px;
 	border-radius: var(--kfr-radius-pill);
 	background: var(--kfr-surface-alt);
 	border: 1px solid var(--kfr-border);
-	font-size: 12px;
-	font-weight: 600;
-	color: var(--kfr-text-soft);
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-semibold);
+	color: var(--kfr-text-muted);
 	white-space: nowrap;
 }
 
 .kfr-badge--price {
-	background: var(--kfr-primary-soft);
+	background: var(--kfr-primary-tint);
 	border-color: transparent;
 	color: var(--kfr-primary);
 }
@@ -422,93 +361,340 @@
 .kfr-badge--old {
 	text-decoration: line-through;
 	opacity: 0.6;
-	font-weight: 500;
+	font-weight: var(--kfr-weight-medium);
 }
 
-/* Personel kartı */
-.kfr-staff-card {
-	align-items: center;
-	text-align: center;
-	padding: 18px 12px;
+.kfr-badge--accent {
+	background: var(--kfr-accent-soft);
+	border-color: transparent;
+	color: var(--kfr-accent-deep);
 }
 
-.kfr-staff-card__avatar {
-	width: 74px;
-	height: 74px;
-	border-radius: 50%;
+/* ==========================================================================
+   7. Çoklu hizmet seçimi (sepet)
+   ========================================================================== */
+
+/* Seçilebilir hizmet satırı */
+.kfr-pick {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--kfr-space-3);
+	width: 100%;
+	padding: var(--kfr-space-3) var(--kfr-space-4);
+	background: var(--kfr-surface);
+	border: 1.5px solid var(--kfr-border);
+	border-radius: var(--kfr-radius);
+	text-align: left;
+	transition:
+		border-color var(--kfr-fast) var(--kfr-ease),
+		background var(--kfr-fast) var(--kfr-ease),
+		box-shadow var(--kfr-fast) var(--kfr-ease);
+}
+
+.kfr-pick:hover {
+	border-color: var(--kfr-border-strong);
+	background: var(--kfr-surface-alt);
+}
+
+.kfr-pick--selected {
+	border-color: var(--kfr-primary);
+	background: var(--kfr-primary-tint);
+	box-shadow: var(--kfr-shadow-focus);
+}
+
+.kfr-pick__check {
+	flex: 0 0 22px;
+	width: 22px;
+	height: 22px;
+	margin-top: 2px;
+	border: 2px solid var(--kfr-border-strong);
+	border-radius: 7px;
+	background: var(--kfr-surface);
+	position: relative;
+	transition: all var(--kfr-fast) var(--kfr-ease);
+}
+
+.kfr-pick--selected .kfr-pick__check {
+	background: var(--kfr-primary);
+	border-color: var(--kfr-primary);
+}
+
+.kfr-pick--selected .kfr-pick__check::after {
+	content: "";
+	position: absolute;
+	left: 6px;
+	top: 2px;
+	width: 5px;
+	height: 10px;
+	border: solid #fff;
+	border-width: 0 2px 2px 0;
+	transform: rotate(45deg);
+}
+
+.kfr-pick__thumb {
+	flex: 0 0 52px;
+	width: 52px;
+	height: 52px;
+	border-radius: var(--kfr-radius-sm);
 	overflow: hidden;
-	margin-bottom: 10px;
-	background: linear-gradient(135deg, var(--kfr-primary), var(--kfr-secondary));
+	background: linear-gradient(135deg, var(--kfr-secondary), var(--kfr-primary-tint));
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	color: #fff;
-	font-size: 24px;
-	font-weight: 700;
-	flex: 0 0 74px;
+	font-weight: var(--kfr-weight-bold);
+	color: var(--kfr-primary);
 }
 
-.kfr-staff-card__avatar img {
+.kfr-pick__thumb img {
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
 
-.kfr-staff-card__name {
-	font-size: 15px;
-	font-weight: 650;
+.kfr-pick__info {
+	flex: 1;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	gap: 3px;
 }
 
-.kfr-staff-card__title {
-	font-size: 13px;
-	color: var(--kfr-primary);
-	font-weight: 600;
+.kfr-pick__name {
+	font-size: var(--kfr-size-base);
+	font-weight: var(--kfr-weight-semibold);
+	line-height: var(--kfr-leading-tight);
+}
+
+.kfr-pick__desc {
+	font-size: var(--kfr-size-xs);
+	color: var(--kfr-text-muted);
+	display: -webkit-box;
+	-webkit-line-clamp: 1;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+}
+
+.kfr-pick__meta {
+	display: flex;
+	gap: var(--kfr-space-2);
 	margin-top: 2px;
 }
 
-.kfr-staff-card__specialty {
-	font-size: 12px;
-	color: var(--kfr-text-soft);
-	margin-top: 4px;
+/* Sepet paneli */
+.kfr-cart {
+	margin-top: var(--kfr-space-5);
+	background: var(--kfr-surface-alt);
+	border: 1px solid var(--kfr-border);
+	border-radius: var(--kfr-radius);
+	overflow: hidden;
 }
 
-/* ==========================================================================
-   7. Takvim
-   ========================================================================== */
+.kfr-cart__header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--kfr-space-3);
+	padding: var(--kfr-space-3) var(--kfr-space-4);
+	border-bottom: 1px solid var(--kfr-border);
+	background: var(--kfr-surface);
+}
 
-.kfr-calendar {
+.kfr-cart__title {
+	font-size: var(--kfr-size-sm);
+	font-weight: var(--kfr-weight-bold);
+	text-transform: uppercase;
+	letter-spacing: var(--kfr-tracking-wide);
+	color: var(--kfr-text-muted);
+}
+
+.kfr-cart__count {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 22px;
+	height: 22px;
+	padding: 0 7px;
+	border-radius: var(--kfr-radius-pill);
+	background: var(--kfr-primary);
+	color: #fff;
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-bold);
+}
+
+.kfr-cart__list {
+	display: flex;
+	flex-direction: column;
+}
+
+.kfr-cart__item {
+	display: flex;
+	align-items: center;
+	gap: var(--kfr-space-3);
+	padding: var(--kfr-space-3) var(--kfr-space-4);
+	border-bottom: 1px solid var(--kfr-border);
+	animation: kfr-step-in var(--kfr-fast) var(--kfr-ease-out);
+}
+
+.kfr-cart__item:last-child {
+	border-bottom: none;
+}
+
+.kfr-cart__item-name {
+	flex: 1;
+	min-width: 0;
+	font-size: var(--kfr-size-sm);
+	font-weight: var(--kfr-weight-medium);
+}
+
+.kfr-cart__item-staff {
+	display: block;
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-medium);
+	color: var(--kfr-text-subtle);
+	margin-top: 1px;
+}
+
+.kfr-cart__item-meta {
+	font-size: var(--kfr-size-xs);
+	color: var(--kfr-text-muted);
+	white-space: nowrap;
+}
+
+.kfr-cart__item-price {
+	font-size: var(--kfr-size-sm);
+	font-weight: var(--kfr-weight-bold);
+	color: var(--kfr-text);
+	white-space: nowrap;
+}
+
+.kfr-cart__remove {
+	flex: 0 0 26px;
+	width: 26px;
+	height: 26px;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--kfr-text-subtle);
+	font-size: var(--kfr-size-md);
+	line-height: 1;
+	transition: all var(--kfr-fast) var(--kfr-ease);
+}
+
+.kfr-cart__remove:hover {
+	background: var(--kfr-danger-tint);
+	color: var(--kfr-danger);
+}
+
+.kfr-cart__footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: var(--kfr-space-3);
+	padding: var(--kfr-space-4);
+	background: var(--kfr-surface);
+	border-top: 2px solid var(--kfr-primary-tint-strong);
+}
+
+.kfr-cart__totals {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.kfr-cart__total-label {
+	font-size: var(--kfr-size-xs);
+	text-transform: uppercase;
+	letter-spacing: var(--kfr-tracking-wide);
+	color: var(--kfr-text-subtle);
+	font-weight: var(--kfr-weight-semibold);
+}
+
+.kfr-cart__total-duration {
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-muted);
+}
+
+.kfr-cart__total-price {
+	font-size: var(--kfr-size-xl);
+	font-weight: var(--kfr-weight-bold);
+	color: var(--kfr-primary);
+}
+
+.kfr-cart__empty {
+	padding: var(--kfr-space-6);
+	text-align: center;
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-subtle);
+}
+
+/* Personel atama satırı (sepet kalemleri için) */
+.kfr-assign {
+	display: flex;
+	align-items: center;
+	gap: var(--kfr-space-3);
+	padding: var(--kfr-space-3) var(--kfr-space-4);
 	background: var(--kfr-surface);
 	border: 1px solid var(--kfr-border);
 	border-radius: var(--kfr-radius);
-	padding: 14px;
-	box-shadow: var(--kfr-shadow-sm);
+	margin-bottom: var(--kfr-space-2);
+	flex-wrap: wrap;
+}
+
+.kfr-assign__name {
+	flex: 1;
+	min-width: 140px;
+	font-size: var(--kfr-size-base);
+	font-weight: var(--kfr-weight-semibold);
+}
+
+.kfr-assign__meta {
+	font-size: var(--kfr-size-xs);
+	color: var(--kfr-text-muted);
+	display: block;
+	font-weight: var(--kfr-weight-medium);
+	margin-top: 2px;
+}
+
+.kfr-assign__select {
+	flex: 0 1 220px;
+	min-width: 180px;
+}
+
+/* ==========================================================================
+   8. Takvim
+   ========================================================================== */
+
+.kfr-calendar {
 	max-width: 460px;
 	margin: 0 auto;
+	padding: var(--kfr-space-4);
+	background: var(--kfr-surface);
+	border: 1px solid var(--kfr-border);
+	border-radius: var(--kfr-radius);
+	box-shadow: var(--kfr-shadow-sm);
 }
 
 .kfr-calendar__head {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	margin-bottom: 12px;
+	margin-bottom: var(--kfr-space-3);
 }
 
 .kfr-calendar__title {
-	font-size: 16px;
-	font-weight: 650;
+	font-size: var(--kfr-size-md);
+	font-weight: var(--kfr-weight-semibold);
 }
 
 .kfr-calendar__nav {
-	width: 36px;
-	height: 36px;
+	width: 38px;
+	height: 38px;
 	border-radius: var(--kfr-radius-sm);
 	border: 1px solid var(--kfr-border);
 	background: var(--kfr-surface);
 	color: var(--kfr-text);
-	font-size: 20px;
+	font-size: var(--kfr-size-lg);
 	line-height: 1;
-	cursor: pointer;
-	transition: all var(--kfr-speed) var(--kfr-ease);
+	transition: all var(--kfr-fast) var(--kfr-ease);
 }
 
 .kfr-calendar__nav:hover:not(:disabled) {
@@ -518,7 +704,7 @@
 }
 
 .kfr-calendar__nav:disabled {
-	opacity: 0.35;
+	opacity: 0.3;
 	cursor: not-allowed;
 }
 
@@ -526,21 +712,21 @@
 .kfr-calendar__grid {
 	display: grid;
 	grid-template-columns: repeat(7, 1fr);
-	gap: 4px;
+	gap: var(--kfr-space-1);
 }
 
 .kfr-calendar__weekdays {
-	margin-bottom: 6px;
+	margin-bottom: var(--kfr-space-2);
 }
 
 .kfr-calendar__weekday {
 	text-align: center;
-	font-size: 11px;
-	font-weight: 700;
-	color: var(--kfr-text-mute);
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-bold);
+	color: var(--kfr-text-subtle);
 	text-transform: uppercase;
-	letter-spacing: 0.03em;
-	padding: 4px 0;
+	letter-spacing: 0.04em;
+	padding: var(--kfr-space-1) 0;
 }
 
 .kfr-day {
@@ -552,14 +738,12 @@
 	border-radius: var(--kfr-radius-sm);
 	background: transparent;
 	color: var(--kfr-text);
-	font-size: 14px;
-	font-weight: 500;
-	cursor: pointer;
-	transition: all 160ms var(--kfr-ease);
+	font-size: var(--kfr-size-base);
+	font-weight: var(--kfr-weight-medium);
+	transition: all var(--kfr-fast) var(--kfr-ease);
 }
 
 .kfr-day--empty {
-	cursor: default;
 	pointer-events: none;
 }
 
@@ -569,44 +753,48 @@
 }
 
 .kfr-day--available:hover {
-	background: var(--kfr-primary-soft);
+	background: var(--kfr-primary-tint);
 	border-color: var(--kfr-primary);
 	color: var(--kfr-primary);
 	transform: scale(1.06);
 }
 
 .kfr-day--disabled {
-	color: var(--kfr-text-mute);
+	color: var(--kfr-text-subtle);
 	opacity: 0.4;
 	cursor: not-allowed;
 	text-decoration: line-through;
 }
 
 .kfr-day--today {
-	font-weight: 800;
-	box-shadow: inset 0 0 0 1px var(--kfr-secondary);
+	font-weight: var(--kfr-weight-bold);
+	box-shadow: inset 0 0 0 1px var(--kfr-accent);
 }
 
-.kfr-day.is-selected {
+.kfr-day--selected {
 	background: var(--kfr-primary);
 	border-color: var(--kfr-primary);
 	color: #fff;
-	font-weight: 700;
-	transform: scale(1.04);
-	box-shadow: var(--kfr-shadow);
+	font-weight: var(--kfr-weight-bold);
+	box-shadow: var(--kfr-shadow-md);
+}
+
+.kfr-day--selected:hover {
+	background: var(--kfr-primary-600);
+	color: #fff;
 }
 
 /* ==========================================================================
-   8. Saat ızgarası
+   9. Saat ızgarası
    ========================================================================== */
 
 .kfr-legend {
 	display: flex;
-	gap: 16px;
+	gap: var(--kfr-space-5);
 	justify-content: center;
-	margin-bottom: 14px;
-	font-size: 12px;
-	color: var(--kfr-text-soft);
+	margin-bottom: var(--kfr-space-4);
+	font-size: var(--kfr-size-xs);
+	color: var(--kfr-text-muted);
 }
 
 .kfr-legend__item {
@@ -631,19 +819,19 @@
 }
 
 .kfr-period {
-	margin-bottom: 18px;
+	margin-bottom: var(--kfr-space-5);
 }
 
 .kfr-period__title {
-	font-size: 12px;
-	font-weight: 700;
-	text-transform: uppercase;
-	letter-spacing: 0.05em;
-	color: var(--kfr-text-mute);
-	margin-bottom: 8px;
 	display: flex;
 	align-items: center;
-	gap: 8px;
+	gap: var(--kfr-space-2);
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-bold);
+	text-transform: uppercase;
+	letter-spacing: var(--kfr-tracking-wide);
+	color: var(--kfr-text-subtle);
+	margin-bottom: var(--kfr-space-2);
 }
 
 .kfr-period__title::after {
@@ -655,26 +843,24 @@
 
 .kfr-slots {
 	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
-	gap: 8px;
+	grid-template-columns: repeat(auto-fill, minmax(86px, 1fr));
+	gap: var(--kfr-space-2);
 }
 
 .kfr-slot {
-	padding: 11px 6px;
+	padding: 12px 6px;
 	border-radius: var(--kfr-radius-sm);
 	border: 1.5px solid var(--kfr-border);
 	background: var(--kfr-surface);
 	color: var(--kfr-text);
-	font-size: 14px;
-	font-weight: 600;
-	font-variant-numeric: tabular-nums;
-	cursor: pointer;
-	transition: all 160ms var(--kfr-ease);
+	font-size: var(--kfr-size-base);
+	font-weight: var(--kfr-weight-semibold);
+	transition: all var(--kfr-fast) var(--kfr-ease);
 }
 
 .kfr-slot--free {
-	border-color: rgba(5, 150, 105, 0.35);
-	background: var(--kfr-success-soft);
+	border-color: rgba(22, 163, 74, 0.32);
+	background: var(--kfr-success-tint);
 	color: var(--kfr-success);
 }
 
@@ -683,18 +869,18 @@
 	border-color: var(--kfr-success);
 	color: #fff;
 	transform: translateY(-2px);
-	box-shadow: var(--kfr-shadow);
+	box-shadow: var(--kfr-shadow-md);
 }
 
 .kfr-slot--busy {
 	background: var(--kfr-surface-alt);
-	color: var(--kfr-text-mute);
+	color: var(--kfr-text-subtle);
 	cursor: not-allowed;
 	position: relative;
 	overflow: hidden;
 }
 
-/* Dolu slotlar çizgili desenle işaretlenir (renk körlüğü erişilebilirliği) */
+/* Dolu saatler ayrıca çizgili desenle işaretlenir (renk körlüğü erişimi) */
 .kfr-slot--busy::after {
 	content: "";
 	position: absolute;
@@ -703,33 +889,41 @@
 		45deg,
 		transparent,
 		transparent 4px,
-		rgba(107, 114, 128, 0.13) 4px,
-		rgba(107, 114, 128, 0.13) 8px
+		rgba(107, 114, 128, 0.14) 4px,
+		rgba(107, 114, 128, 0.14) 8px
 	);
 	pointer-events: none;
 }
 
-.kfr-slot.is-selected {
+.kfr-slot--selected {
 	background: var(--kfr-primary);
 	border-color: var(--kfr-primary);
 	color: #fff;
 	transform: translateY(-2px);
-	box-shadow: var(--kfr-shadow);
+	box-shadow: var(--kfr-shadow-md);
+}
+
+.kfr-slot__end {
+	display: block;
+	font-size: 10px;
+	font-weight: var(--kfr-weight-medium);
+	opacity: 0.75;
+	margin-top: 1px;
 }
 
 /* ==========================================================================
-   9. Form
+   10. Form
    ========================================================================== */
 
 .kfr-form {
 	display: flex;
 	flex-direction: column;
-	gap: 14px;
+	gap: var(--kfr-space-4);
 }
 
 .kfr-form__row {
 	display: grid;
-	gap: 14px;
+	gap: var(--kfr-space-4);
 	grid-template-columns: 1fr;
 }
 
@@ -746,69 +940,85 @@
 }
 
 .kfr-field__label {
-	font-size: 13px;
-	font-weight: 600;
-	color: var(--kfr-text-soft);
+	font-size: var(--kfr-size-sm);
+	font-weight: var(--kfr-weight-semibold);
+	color: var(--kfr-text);
 }
 
-.kfr-req {
+.kfr-field__required {
 	color: var(--kfr-danger);
 }
 
-.kfr-optional {
-	font-weight: 400;
-	color: var(--kfr-text-mute);
+.kfr-field__optional {
+	font-weight: var(--kfr-weight-medium);
+	color: var(--kfr-text-subtle);
+}
+
+.kfr-field__error {
+	font-size: var(--kfr-size-xs);
+	color: var(--kfr-danger);
+	display: none;
+}
+
+.kfr-field__error--visible {
+	display: block;
+	animation: kfr-step-in var(--kfr-fast) var(--kfr-ease);
 }
 
 .kfr-input {
 	width: 100%;
-	padding: 12px 14px;
+	padding: 13px var(--kfr-space-4);
 	border: 1.5px solid var(--kfr-border);
 	border-radius: var(--kfr-radius-sm);
 	background: var(--kfr-surface);
 	color: var(--kfr-text);
-	font-size: 15px;
-	transition: border-color var(--kfr-speed) var(--kfr-ease), box-shadow var(--kfr-speed) var(--kfr-ease);
+	font-size: var(--kfr-size-md);
 	-webkit-appearance: none;
 	appearance: none;
+	transition:
+		border-color var(--kfr-fast) var(--kfr-ease),
+		box-shadow var(--kfr-fast) var(--kfr-ease),
+		background var(--kfr-fast) var(--kfr-ease);
 }
 
 .kfr-input::placeholder {
-	color: var(--kfr-text-mute);
+	color: var(--kfr-text-subtle);
+}
+
+.kfr-input:hover {
+	border-color: var(--kfr-border-strong);
 }
 
 .kfr-input:focus {
 	outline: none;
 	border-color: var(--kfr-primary);
-	box-shadow: var(--kfr-shadow-ring);
+	box-shadow: var(--kfr-shadow-focus);
 }
 
-.kfr-input.has-error {
+.kfr-input--error {
 	border-color: var(--kfr-danger);
-	background: var(--kfr-danger-soft);
+	background: var(--kfr-danger-tint);
 }
 
-.kfr-textarea {
+.kfr-input--textarea {
 	resize: vertical;
-	min-height: 84px;
-	line-height: 1.5;
+	min-height: 92px;
+	line-height: var(--kfr-leading);
 }
 
-.kfr-field__error {
-	font-size: 12px;
-	color: var(--kfr-danger);
-	min-height: 0;
-	display: none;
-}
-
-.kfr-field__error.is-visible {
-	display: block;
-	animation: kfr-fade-in 200ms var(--kfr-ease);
+/* Açılır liste oku — arka plan görseli yerine CSS üçgeni */
+.kfr-select {
+	padding-right: var(--kfr-space-10);
+	background-image: linear-gradient(45deg, transparent 50%, var(--kfr-text-muted) 50%),
+		linear-gradient(135deg, var(--kfr-text-muted) 50%, transparent 50%);
+	background-position: calc(100% - 20px) 50%, calc(100% - 14px) 50%;
+	background-size: 6px 6px, 6px 6px;
+	background-repeat: no-repeat;
 }
 
 /* Onay kutusu */
-.kfr-field--consent {
-	padding: 14px;
+.kfr-consent {
+	padding: var(--kfr-space-4);
 	background: var(--kfr-surface-alt);
 	border: 1px solid var(--kfr-border);
 	border-radius: var(--kfr-radius-sm);
@@ -817,14 +1027,14 @@
 .kfr-checkbox {
 	display: flex;
 	align-items: flex-start;
-	gap: 10px;
+	gap: var(--kfr-space-3);
 	cursor: pointer;
-	font-size: 13px;
-	line-height: 1.5;
-	color: var(--kfr-text-soft);
+	font-size: var(--kfr-size-sm);
+	line-height: var(--kfr-leading);
+	color: var(--kfr-text-muted);
 }
 
-.kfr-checkbox input {
+.kfr-checkbox__input {
 	position: absolute;
 	opacity: 0;
 	width: 0;
@@ -832,23 +1042,23 @@
 }
 
 .kfr-checkbox__box {
-	flex: 0 0 20px;
-	width: 20px;
-	height: 20px;
+	flex: 0 0 21px;
+	width: 21px;
+	height: 21px;
 	margin-top: 1px;
 	border: 2px solid var(--kfr-border-strong);
 	border-radius: 6px;
 	background: var(--kfr-surface);
 	position: relative;
-	transition: all 160ms var(--kfr-ease);
+	transition: all var(--kfr-fast) var(--kfr-ease);
 }
 
-.kfr-checkbox input:checked + .kfr-checkbox__box {
+.kfr-checkbox__input:checked + .kfr-checkbox__box {
 	background: var(--kfr-primary);
 	border-color: var(--kfr-primary);
 }
 
-.kfr-checkbox input:checked + .kfr-checkbox__box::after {
+.kfr-checkbox__input:checked + .kfr-checkbox__box::after {
 	content: "";
 	position: absolute;
 	left: 6px;
@@ -860,8 +1070,8 @@
 	transform: rotate(45deg);
 }
 
-.kfr-checkbox input:focus-visible + .kfr-checkbox__box {
-	box-shadow: var(--kfr-shadow-ring);
+.kfr-checkbox__input:focus-visible + .kfr-checkbox__box {
+	box-shadow: var(--kfr-shadow-focus);
 }
 
 .kfr-checkbox__text a {
@@ -870,24 +1080,36 @@
 }
 
 /* ==========================================================================
-   10. Özet
+   11. Özet
    ========================================================================== */
 
 .kfr-summary {
-	background: var(--kfr-surface-alt);
+	background: var(--kfr-surface);
 	border: 1px solid var(--kfr-border);
 	border-radius: var(--kfr-radius);
 	overflow: hidden;
+	box-shadow: var(--kfr-shadow-sm);
+}
+
+.kfr-summary__section {
+	padding: var(--kfr-space-3) var(--kfr-space-4);
+	background: var(--kfr-surface-alt);
+	border-bottom: 1px solid var(--kfr-border);
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-bold);
+	text-transform: uppercase;
+	letter-spacing: var(--kfr-tracking-wide);
+	color: var(--kfr-text-subtle);
 }
 
 .kfr-summary__row {
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	gap: 16px;
-	padding: 13px 16px;
+	gap: var(--kfr-space-4);
+	padding: var(--kfr-space-3) var(--kfr-space-4);
 	border-bottom: 1px solid var(--kfr-border);
-	font-size: 14px;
+	font-size: var(--kfr-size-base);
 }
 
 .kfr-summary__row:last-child {
@@ -895,47 +1117,47 @@
 }
 
 .kfr-summary__label {
-	color: var(--kfr-text-soft);
+	color: var(--kfr-text-muted);
 	flex: 0 0 auto;
 }
 
 .kfr-summary__value {
-	font-weight: 650;
+	font-weight: var(--kfr-weight-semibold);
 	text-align: right;
 }
 
 .kfr-summary__row--total {
-	background: var(--kfr-primary-soft);
-	font-size: 16px;
+	background: var(--kfr-primary-tint);
+	border-top: 2px solid var(--kfr-primary-tint-strong);
 }
 
 .kfr-summary__row--total .kfr-summary__value {
 	color: var(--kfr-primary);
-	font-weight: 800;
-	font-size: 19px;
+	font-weight: var(--kfr-weight-bold);
+	font-size: var(--kfr-size-xl);
 }
 
 .kfr-summary__notice {
-	padding: 12px 16px;
-	background: rgba(217, 119, 6, 0.08);
+	padding: var(--kfr-space-3) var(--kfr-space-4);
+	background: var(--kfr-warning-tint);
 	border-top: 1px solid var(--kfr-border);
-	font-size: 13px;
-	color: var(--kfr-warning);
+	font-size: var(--kfr-size-sm);
+	color: #92400e;
 }
 
 /* ==========================================================================
-   11. Başarı ekranı
+   12. Başarı ekranı
    ========================================================================== */
 
 .kfr-success {
 	text-align: center;
-	padding: 24px 12px;
+	padding: var(--kfr-space-6) var(--kfr-space-3);
 }
 
 .kfr-success__icon {
 	display: flex;
 	justify-content: center;
-	margin-bottom: 16px;
+	margin-bottom: var(--kfr-space-4);
 }
 
 .kfr-success__circle {
@@ -943,7 +1165,7 @@
 	stroke-width: 2.5;
 	stroke-dasharray: 151;
 	stroke-dashoffset: 151;
-	animation: kfr-draw-circle 600ms var(--kfr-ease) forwards;
+	animation: kfr-draw-circle 600ms var(--kfr-ease-out) forwards;
 }
 
 .kfr-success__check {
@@ -953,38 +1175,34 @@
 	stroke-linejoin: round;
 	stroke-dasharray: 40;
 	stroke-dashoffset: 40;
-	animation: kfr-draw-check 350ms var(--kfr-ease) 500ms forwards;
+	animation: kfr-draw-check 340ms var(--kfr-ease-out) 480ms forwards;
 }
 
 @keyframes kfr-draw-circle {
-	to {
-		stroke-dashoffset: 0;
-	}
+	to { stroke-dashoffset: 0; }
 }
 
 @keyframes kfr-draw-check {
-	to {
-		stroke-dashoffset: 0;
-	}
+	to { stroke-dashoffset: 0; }
 }
 
 .kfr-success__title {
-	font-size: 21px;
-	font-weight: 750;
+	font-size: var(--kfr-size-xl);
+	font-weight: var(--kfr-weight-bold);
 	color: var(--kfr-success);
-	margin-bottom: 8px;
+	margin-bottom: var(--kfr-space-2);
 }
 
 .kfr-success__message {
-	font-size: 15px;
-	color: var(--kfr-text-soft);
+	font-size: var(--kfr-size-base);
+	color: var(--kfr-text-muted);
 	max-width: 460px;
-	margin: 0 auto 20px;
+	margin: 0 auto var(--kfr-space-5);
 }
 
 .kfr-success__details {
-	max-width: 420px;
-	margin: 0 auto 20px;
+	max-width: 440px;
+	margin: 0 auto var(--kfr-space-5);
 	text-align: left;
 }
 
@@ -993,60 +1211,59 @@
 	flex-direction: column;
 	align-items: center;
 	gap: 2px;
-	padding: 12px 24px;
-	margin-bottom: 18px;
+	padding: var(--kfr-space-3) var(--kfr-space-6);
+	margin-bottom: var(--kfr-space-4);
 	background: var(--kfr-surface-alt);
-	border: 2px dashed var(--kfr-primary);
+	border: 2px dashed var(--kfr-accent);
 	border-radius: var(--kfr-radius-sm);
 }
 
 .kfr-reference__label {
-	font-size: 11px;
+	font-size: var(--kfr-size-xs);
 	text-transform: uppercase;
-	letter-spacing: 0.06em;
-	color: var(--kfr-text-mute);
-	font-weight: 700;
+	letter-spacing: var(--kfr-tracking-wide);
+	color: var(--kfr-text-subtle);
+	font-weight: var(--kfr-weight-bold);
 }
 
 .kfr-reference__code {
-	font-size: 22px;
-	font-weight: 800;
+	font-size: var(--kfr-size-xl);
+	font-weight: var(--kfr-weight-bold);
 	color: var(--kfr-primary);
 	letter-spacing: 0.06em;
-	font-variant-numeric: tabular-nums;
 }
 
 .kfr-success__contact {
 	display: flex;
-	gap: 10px;
+	gap: var(--kfr-space-2);
 	justify-content: center;
 	flex-wrap: wrap;
 }
 
 /* ==========================================================================
-   12. Butonlar ve alt gezinme
+   13. Butonlar ve alt gezinme
    ========================================================================== */
 
-.kfr-footer {
+.kfr-wizard__footer {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 12px;
-	margin-top: 22px;
-	padding-top: 18px;
+	gap: var(--kfr-space-3);
+	margin-top: var(--kfr-space-6);
+	padding-top: var(--kfr-space-5);
 	border-top: 1px solid var(--kfr-border);
 }
 
-.kfr-footer__summary {
+.kfr-wizard__mini {
 	flex: 1;
 	text-align: center;
-	font-size: 13px;
-	color: var(--kfr-text-soft);
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-muted);
 	display: none;
 }
 
 @media (min-width: 640px) {
-	.kfr-footer__summary {
+	.kfr-wizard__mini {
 		display: block;
 	}
 }
@@ -1055,16 +1272,20 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 8px;
-	padding: 12px 22px;
+	gap: var(--kfr-space-2);
+	padding: 13px var(--kfr-space-6);
 	border: 1.5px solid transparent;
 	border-radius: var(--kfr-radius-pill);
-	font-size: 15px;
-	font-weight: 650;
-	cursor: pointer;
+	font-size: var(--kfr-size-md);
+	font-weight: var(--kfr-weight-semibold);
 	text-decoration: none;
-	transition: all var(--kfr-speed) var(--kfr-ease);
 	white-space: nowrap;
+	transition:
+		background var(--kfr-fast) var(--kfr-ease),
+		border-color var(--kfr-fast) var(--kfr-ease),
+		transform var(--kfr-fast) var(--kfr-ease),
+		box-shadow var(--kfr-fast) var(--kfr-ease),
+		opacity var(--kfr-fast) var(--kfr-ease);
 }
 
 .kfr-btn:disabled {
@@ -1075,19 +1296,23 @@
 .kfr-btn--primary {
 	background: var(--kfr-primary);
 	color: #fff;
-	box-shadow: var(--kfr-shadow);
+	box-shadow: var(--kfr-shadow-sm);
 }
 
 .kfr-btn--primary:hover:not(:disabled) {
-	background: var(--kfr-primary-dark);
+	background: var(--kfr-primary-600);
 	transform: translateY(-1px);
 	box-shadow: var(--kfr-shadow-lg);
+}
+
+.kfr-btn--primary:active:not(:disabled) {
+	transform: translateY(0);
 }
 
 .kfr-btn--ghost {
 	background: transparent;
 	border-color: var(--kfr-border);
-	color: var(--kfr-text-soft);
+	color: var(--kfr-text-muted);
 }
 
 .kfr-btn--ghost:hover:not(:disabled) {
@@ -1107,13 +1332,13 @@
 	color: #fff;
 }
 
-.kfr-btn.is-loading {
+.kfr-btn--loading {
 	pointer-events: none;
-	position: relative;
 	color: transparent;
+	position: relative;
 }
 
-.kfr-btn.is-loading::after {
+.kfr-btn--loading::after {
 	content: "";
 	position: absolute;
 	width: 18px;
@@ -1125,39 +1350,37 @@
 }
 
 @keyframes kfr-spin {
-	to {
-		transform: rotate(360deg);
-	}
+	to { transform: rotate(360deg); }
 }
 
 /* ==========================================================================
-   13. Uyarı ve yükleniyor
+   14. Uyarı · yükleniyor · boş durum
    ========================================================================== */
 
 .kfr-alert {
-	padding: 12px 16px;
+	padding: var(--kfr-space-3) var(--kfr-space-4);
 	border-radius: var(--kfr-radius-sm);
-	font-size: 14px;
-	margin-bottom: 16px;
+	font-size: var(--kfr-size-base);
+	margin-bottom: var(--kfr-space-4);
 	border: 1px solid transparent;
-	animation: kfr-fade-in 250ms var(--kfr-ease);
+	animation: kfr-step-in var(--kfr-fast) var(--kfr-ease);
 }
 
 .kfr-alert--error {
-	background: var(--kfr-danger-soft);
-	border-color: rgba(220, 38, 38, 0.3);
+	background: var(--kfr-danger-tint);
+	border-color: rgba(220, 38, 38, 0.28);
 	color: var(--kfr-danger);
 }
 
 .kfr-alert--info {
-	background: var(--kfr-primary-soft);
-	border-color: rgba(194, 24, 91, 0.25);
+	background: var(--kfr-primary-tint);
+	border-color: rgba(194, 24, 91, 0.22);
 	color: var(--kfr-primary);
 }
 
 .kfr-alert--success {
-	background: var(--kfr-success-soft);
-	border-color: rgba(5, 150, 105, 0.3);
+	background: var(--kfr-success-tint);
+	border-color: rgba(22, 163, 74, 0.28);
 	color: var(--kfr-success);
 }
 
@@ -1168,15 +1391,11 @@
 	flex-direction: column;
 	align-items: center;
 	justify-content: center;
-	gap: 12px;
-	background: rgba(255, 255, 255, 0.75);
+	gap: var(--kfr-space-3);
+	background: color-mix(in srgb, var(--kfr-canvas) 78%, transparent);
 	backdrop-filter: blur(2px);
 	border-radius: var(--kfr-radius);
 	z-index: 5;
-}
-
-.kfr-theme-dark .kfr-loader {
-	background: rgba(15, 23, 42, 0.75);
 }
 
 .kfr-loader__spinner {
@@ -1189,19 +1408,17 @@
 }
 
 .kfr-loader__text {
-	font-size: 13px;
-	color: var(--kfr-text-soft);
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-muted);
 }
 
-/* Boş durum */
 .kfr-empty {
 	text-align: center;
-	padding: 40px 20px;
-	color: var(--kfr-text-mute);
-	font-size: 14px;
+	padding: var(--kfr-space-12) var(--kfr-space-5);
+	color: var(--kfr-text-subtle);
+	font-size: var(--kfr-size-base);
 }
 
-/* İskelet yükleme */
 .kfr-skeleton {
 	background: linear-gradient(
 		90deg,
@@ -1212,50 +1429,33 @@
 	background-size: 400% 100%;
 	animation: kfr-shimmer 1.4s ease infinite;
 	border-radius: var(--kfr-radius);
-	height: 150px;
+	height: 76px;
 }
 
 @keyframes kfr-shimmer {
-	0% {
-		background-position: 100% 50%;
-	}
-	100% {
-		background-position: 0 50%;
-	}
+	0% { background-position: 100% 50%; }
+	100% { background-position: 0 50%; }
 }
 
-/* ==========================================================================
-   14. Erişilebilirlik — hareket azaltma tercihi
-   ========================================================================== */
-
-@media (prefers-reduced-motion: reduce) {
-	.kfr-wizard *,
-	.kfr-wizard *::before,
-	.kfr-wizard *::after {
-		animation-duration: 0.01ms !important;
-		animation-iteration-count: 1 !important;
-		transition-duration: 0.01ms !important;
-	}
-
-	.kfr-card:hover,
-	.kfr-slot--free:hover,
-	.kfr-btn--primary:hover:not(:disabled) {
-		transform: none;
-	}
+.kfr-hint {
+	margin-top: var(--kfr-space-4);
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-subtle);
+	text-align: center;
 }
 
 /* ==========================================================================
    15. Küçük ekran ince ayarları
    ========================================================================== */
 
-@media (max-width: 480px) {
+@media (max-width: 520px) {
 	.kfr-wizard {
-		padding: 14px;
-		border-radius: 12px;
+		padding: var(--kfr-space-4);
+		border-radius: var(--kfr-radius);
 	}
 
-	.kfr-header__title {
-		font-size: 20px;
+	.kfr-wizard__title {
+		font-size: var(--kfr-size-xl);
 	}
 
 	.kfr-steps__label {
@@ -1266,16 +1466,31 @@
 		padding: 5px;
 	}
 
-	.kfr-steps__item.is-active .kfr-steps__label {
+	.kfr-steps__item--active .kfr-steps__label {
 		display: inline;
 	}
 
 	.kfr-btn {
-		padding: 11px 16px;
-		font-size: 14px;
+		padding: 12px var(--kfr-space-4);
+		font-size: var(--kfr-size-base);
 	}
 
 	.kfr-slots {
-		grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(74px, 1fr));
+	}
+
+	.kfr-grid--categories,
+	.kfr-grid--staff {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.kfr-cart__footer {
+		flex-direction: column;
+		align-items: stretch;
+		gap: var(--kfr-space-2);
+	}
+
+	.kfr-assign__select {
+		flex-basis: 100%;
 	}
 }

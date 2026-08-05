@@ -1,16 +1,17 @@
 /**
- * Kuaför Randevu — Frontend randevu sihirbazı
+ * Kuaför Randevu — Randevu sihirbazı (çoklu hizmet / sepet)
  *
- * Bağımlılıksız (vanilla JS) durum makinesi. Sayfa yenilenmeden
- * çalışır; tüm veri alışverişi admin-ajax.php üzerinden yapılır.
+ * Bağımlılıksız durum makinesi. Akış:
+ *   Kategori → Hizmetler (çoklu seçim + sepet) → Personel ataması
+ *   → Tarih → Saat → Bilgiler → Onay
  *
- * Aynı sayfada birden fazla kısa kod bulunabileceği için her sihirbaz
- * kendi örneğiyle (Wizard sınıfı) yönetilir.
+ * Sepetteki hizmetler arka arkaya uygulanır; her hizmetin kendi
+ * personeli olabilir. Toplam süre ve ücret istemcide gösterilir ancak
+ * bağlayıcı hesap her zaman sunucuda yapılır.
  */
 ( function () {
 	'use strict';
 
-	/** Sunucudan gelen yapılandırma. */
 	var CFG = window.KFR_WIZARD || {};
 	var I18N = CFG.i18n || {};
 
@@ -19,11 +20,10 @@
 	 * ================================================================== */
 
 	/**
-	 * HTML kaçışlama — sunucudan gelen metinler DOM'a yazılmadan önce
-	 * her zaman buradan geçirilir (XSS koruması).
+	 * HTML kaçışlama (XSS koruması).
 	 *
 	 * @param {*} value Değer.
-	 * @return {string} Kaçışlanmış metin.
+	 * @return {string}
 	 */
 	function esc( value ) {
 		if ( value === null || value === undefined ) {
@@ -39,20 +39,38 @@
 	}
 
 	/**
-	 * Nesneyi application/x-www-form-urlencoded biçimine çevirir.
+	 * Nesneyi form-urlencoded biçimine çevirir (iç içe dizi destekli).
 	 *
-	 * @param {Object} data Veri.
-	 * @return {string} Sorgu dizesi.
+	 * @param {Object} data   Veri.
+	 * @param {string} prefix İç kullanım.
+	 * @return {string}
 	 */
-	function toQuery( data ) {
-		return Object.keys( data )
-			.filter( function ( key ) {
-				return data[ key ] !== undefined && data[ key ] !== null;
-			} )
-			.map( function ( key ) {
-				return encodeURIComponent( key ) + '=' + encodeURIComponent( data[ key ] );
-			} )
-			.join( '&' );
+	function toQuery( data, prefix ) {
+		var parts = [];
+
+		Object.keys( data ).forEach( function ( key ) {
+			var value = data[ key ];
+
+			if ( value === undefined || value === null ) {
+				return;
+			}
+
+			var name = prefix ? prefix + '[' + key + ']' : key;
+
+			if ( typeof value === 'object' ) {
+				var nested = toQuery( value, name );
+
+				if ( nested ) {
+					parts.push( nested );
+				}
+
+				return;
+			}
+
+			parts.push( encodeURIComponent( name ) + '=' + encodeURIComponent( value ) );
+		} );
+
+		return parts.join( '&' );
 	}
 
 	/**
@@ -60,7 +78,7 @@
 	 *
 	 * @param {string} action AJAX eylemi.
 	 * @param {Object} data   Ek veri.
-	 * @return {Promise<Object>} Yanıt verisi.
+	 * @return {Promise<Object>}
 	 */
 	function request( action, data ) {
 		var payload = Object.assign( {}, data || {}, {
@@ -87,7 +105,6 @@
 				return json.data;
 			} )
 			.catch( function ( error ) {
-				// Ağ hatası ile sunucu hatasını ayır.
 				if ( error instanceof TypeError ) {
 					throw { code: 'network', message: I18N.networkError };
 				}
@@ -97,28 +114,26 @@
 	}
 
 	/**
-	 * Tarihi Y-m-d biçimine çevirir (yerel saat, UTC kayması olmadan).
+	 * Tarihi Y-m-d biçimine çevirir (yerel saat).
 	 *
 	 * @param {Date} date Tarih.
 	 * @return {string}
 	 */
 	function toISODate( date ) {
-		var month = String( date.getMonth() + 1 ).padStart( 2, '0' );
-		var day = String( date.getDate() ).padStart( 2, '0' );
-
-		return date.getFullYear() + '-' + month + '-' + day;
+		return date.getFullYear() + '-' +
+			String( date.getMonth() + 1 ).padStart( 2, '0' ) + '-' +
+			String( date.getDate() ).padStart( 2, '0' );
 	}
 
 	/**
-	 * Türk cep telefonu maskesi uygular (0532 123 45 67).
+	 * Türk cep telefonu maskesi (0532 123 45 67).
 	 *
 	 * @param {string} value Ham girdi.
-	 * @return {string} Biçimlenmiş numara.
+	 * @return {string}
 	 */
 	function maskPhone( value ) {
 		var digits = String( value ).replace( /\D/g, '' );
 
-		// Ülke kodu ve baştaki sıfırı temizle.
 		if ( digits.indexOf( '90' ) === 0 && digits.length > 10 ) {
 			digits = digits.substring( 2 );
 		}
@@ -131,17 +146,9 @@
 
 		var out = '0' + digits.substring( 0, 3 );
 
-		if ( digits.length > 3 ) {
-			out += ' ' + digits.substring( 3, 6 );
-		}
-
-		if ( digits.length > 6 ) {
-			out += ' ' + digits.substring( 6, 8 );
-		}
-
-		if ( digits.length > 8 ) {
-			out += ' ' + digits.substring( 8, 10 );
-		}
+		if ( digits.length > 3 ) { out += ' ' + digits.substring( 3, 6 ); }
+		if ( digits.length > 6 ) { out += ' ' + digits.substring( 6, 8 ); }
+		if ( digits.length > 8 ) { out += ' ' + digits.substring( 8, 10 ); }
 
 		return out;
 	}
@@ -160,7 +167,6 @@
 		this.root = root;
 		this.ds = root.dataset;
 
-		// Görüntülenecek adım sırası.
 		this.steps = Array.prototype.map.call(
 			root.querySelectorAll( '[data-kfr-step-indicator]' ),
 			function ( el ) {
@@ -170,30 +176,22 @@
 
 		this.index = 0;
 		this.submitting = false;
+		this.maxItems = parseInt( this.ds.maxItems, 10 ) || 8;
 
-		// Seçim durumu.
 		this.state = {
 			categoryId: parseInt( this.ds.preselectCategory, 10 ) || 0,
-			serviceId: parseInt( this.ds.preselectService, 10 ) || 0,
-			staffId: parseInt( this.ds.preselectStaff, 10 ) || 0,
+			cart: [],
 			date: '',
 			time: '',
-			service: null,
-			staff: null,
-			category: null
+			summary: null
 		};
 
-		// Takvim durumu.
-		this.calendar = {
-			cursor: null,
-			availability: {},
-			loadedMonth: ''
-		};
-
-		this.cache = { dom: {} };
+		this.calendar = { cursor: null, availability: {}, loadedMonth: '' };
+		this.cache = { dom: {}, services: {} };
 
 		this.bootstrap = this.readBootstrap();
 		this.bindEvents();
+		this.applyPreselection();
 		this.renderBootstrap();
 		this.goTo( 0 );
 	}
@@ -218,6 +216,27 @@
 	};
 
 	/**
+	 * Kısa koddaki ön seçili hizmeti sepete ekler.
+	 *
+	 * @return {void}
+	 */
+	Wizard.prototype.applyPreselection = function () {
+		var preselectService = parseInt( this.ds.preselectService, 10 ) || 0;
+
+		if ( ! preselectService ) {
+			return;
+		}
+
+		var service = ( this.bootstrap.services || [] ).find( function ( item ) {
+			return item.id === preselectService;
+		} );
+
+		if ( service ) {
+			this.addToCart( service, parseInt( this.ds.preselectStaff, 10 ) || 0 );
+		}
+	};
+
+	/**
 	 * Kök içinde seçici arar (önbellekli).
 	 *
 	 * @param {string} selector Seçici.
@@ -232,10 +251,7 @@
 	};
 
 	/**
-	 * Olay dinleyicilerini bağlar.
-	 *
-	 * Olay delegasyonu kullanılır: dinamik olarak eklenen kartlar için
-	 * yeniden bağlama gerekmez.
+	 * Olay dinleyicilerini bağlar (delegasyon).
 	 *
 	 * @return {void}
 	 */
@@ -245,10 +261,30 @@
 		this.root.addEventListener( 'click', function ( event ) {
 			var target = event.target;
 
-			var card = target.closest( '[data-kfr-select]' );
-			if ( card && self.root.contains( card ) ) {
+			var category = target.closest( '[data-kfr-category]' );
+			if ( category ) {
 				event.preventDefault();
-				self.handleSelect( card );
+				self.selectCategory( category );
+				return;
+			}
+
+			var pick = target.closest( '[data-kfr-pick]' );
+			if ( pick ) {
+				event.preventDefault();
+				self.togglePick( pick );
+				return;
+			}
+
+			var remove = target.closest( '[data-kfr-cart-remove]' );
+			if ( remove ) {
+				event.preventDefault();
+				self.removeFromCart( parseInt( remove.getAttribute( 'data-kfr-cart-remove' ), 10 ) );
+				return;
+			}
+
+			if ( target.closest( '[data-kfr-change-category]' ) ) {
+				event.preventDefault();
+				self.goToStep( 'category' );
 				return;
 			}
 
@@ -290,7 +326,24 @@
 			}
 		} );
 
-		// Telefon maskesi.
+		// Personel ataması değişince tarih/saat sıfırlanır.
+		this.root.addEventListener( 'change', function ( event ) {
+			var select = event.target.closest( '[data-kfr-assign]' );
+
+			if ( ! select ) {
+				return;
+			}
+
+			var index = parseInt( select.getAttribute( 'data-kfr-assign' ), 10 );
+
+			if ( self.state.cart[ index ] ) {
+				self.state.cart[ index ].staffId = parseInt( select.value, 10 ) || 0;
+				self.state.date = '';
+				self.state.time = '';
+				self.calendar.loadedMonth = '';
+			}
+		} );
+
 		var phone = this.root.querySelector( '[data-kfr-phone]' );
 
 		if ( phone ) {
@@ -299,32 +352,328 @@
 				var before = this.value.length;
 
 				this.value = maskPhone( this.value );
-
-				// İmleç konumunu koru.
-				this.selectionStart = this.selectionEnd = Math.max( 0, pos + ( this.value.length - before ) );
+				this.selectionStart = this.selectionEnd =
+					Math.max( 0, pos + ( this.value.length - before ) );
 			} );
 		}
 
-		// Yazarken hata mesajını temizle.
 		this.root.addEventListener( 'input', function ( event ) {
 			if ( event.target.matches( '.kfr-input' ) ) {
-				event.target.classList.remove( 'has-error' );
+				event.target.classList.remove( 'kfr-input--error' );
 				self.clearFieldError( event.target.name );
 			}
 		} );
 
-		// Enter tuşuyla ilerleme.
 		this.root.addEventListener( 'keydown', function ( event ) {
 			if ( event.key === 'Enter' && event.target.matches( '.kfr-input:not(textarea)' ) ) {
 				event.preventDefault();
 				self.next();
 			}
 		} );
+
+		// Hizmet vitrininden gelen "sepete ekle" olayı.
+		this.root.addEventListener( 'kfr:add-service', function ( event ) {
+			var serviceId = event.detail && event.detail.serviceId;
+
+			if ( serviceId ) {
+				self.addServiceById( serviceId );
+			}
+		} );
+	};
+
+	/* ---------------------------------------------------------------------
+	 * Sepet
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Hizmeti sepete ekler.
+	 *
+	 * @param {Object} service  Hizmet verisi.
+	 * @param {number} staffId  Personel kimliği (0 = fark etmez).
+	 * @return {boolean} Eklendi mi?
+	 */
+	Wizard.prototype.addToCart = function ( service, staffId ) {
+		if ( this.inCart( service.id ) ) {
+			return false;
+		}
+
+		if ( this.state.cart.length >= this.maxItems ) {
+			this.showAlert(
+				( I18N.maxItems || 'Tek randevuda en fazla %d hizmet seçebilirsiniz.' )
+					.replace( '%d', this.maxItems ),
+				'error'
+			);
+			return false;
+		}
+
+		this.state.cart.push( {
+			serviceId: service.id,
+			staffId: staffId || 0,
+			name: service.name,
+			duration: service.duration,
+			durationLabel: service.duration_label,
+			price: service.price,
+			priceLabel: service.price_label,
+			image: service.image || ''
+		} );
+
+		this.cache.services[ service.id ] = service;
+
+		// Sepet değişti: tarih ve saat seçimi geçersizleşir.
+		this.state.date = '';
+		this.state.time = '';
+		this.calendar.loadedMonth = '';
+		this.state.summary = null;
+
+		this.renderCart();
+		return true;
+	};
+
+	/**
+	 * Kimliğe göre hizmet ekler (vitrin butonundan gelen istek).
+	 *
+	 * @param {number} serviceId Hizmet kimliği.
+	 * @return {void}
+	 */
+	Wizard.prototype.addServiceById = function ( serviceId ) {
+		var self = this;
+		var cached = this.cache.services[ serviceId ];
+
+		if ( cached ) {
+			if ( this.addToCart( cached, 0 ) ) {
+				this.goToStep( 'services' );
+			}
+
+			return;
+		}
+
+		// Hizmet henüz yüklenmediyse sunucudan çek.
+		this.setLoading( true );
+
+		request( 'kfr_get_services', { category_id: 0 } )
+			.then( function ( data ) {
+				var match = ( data.services || [] ).find( function ( item ) {
+					return item.id === serviceId;
+				} );
+
+				if ( match && self.addToCart( match, 0 ) ) {
+					self.goToStep( 'services' );
+				}
+			} )
+			.catch( function () {
+				self.showAlert( I18N.error, 'error' );
+			} )
+			.finally( function () {
+				self.setLoading( false );
+			} );
+	};
+
+	/**
+	 * Hizmetin sepette olup olmadığını bildirir.
+	 *
+	 * @param {number} serviceId Hizmet kimliği.
+	 * @return {boolean}
+	 */
+	Wizard.prototype.inCart = function ( serviceId ) {
+		return this.state.cart.some( function ( item ) {
+			return item.serviceId === serviceId;
+		} );
+	};
+
+	/**
+	 * Hizmeti sepetten çıkarır.
+	 *
+	 * @param {number} serviceId Hizmet kimliği.
+	 * @return {void}
+	 */
+	Wizard.prototype.removeFromCart = function ( serviceId ) {
+		this.state.cart = this.state.cart.filter( function ( item ) {
+			return item.serviceId !== serviceId;
+		} );
+
+		this.state.date = '';
+		this.state.time = '';
+		this.calendar.loadedMonth = '';
+		this.state.summary = null;
+
+		this.renderCart();
+		this.syncPickStates();
+	};
+
+	/**
+	 * Hizmet satırına tıklandığında sepete ekler/çıkarır.
+	 *
+	 * @param {HTMLElement} node Satır öğesi.
+	 * @return {void}
+	 */
+	Wizard.prototype.togglePick = function ( node ) {
+		var serviceId = parseInt( node.getAttribute( 'data-kfr-pick' ), 10 );
+
+		if ( this.inCart( serviceId ) ) {
+			this.removeFromCart( serviceId );
+			this.hideAlert();
+			return;
+		}
+
+		var payload = {};
+
+		try {
+			payload = JSON.parse( node.getAttribute( 'data-payload' ) || '{}' );
+		} catch ( e ) {
+			return;
+		}
+
+		if ( this.addToCart( payload, 0 ) ) {
+			this.hideAlert();
+		}
+
+		this.syncPickStates();
+	};
+
+	/**
+	 * Listedeki seçili durumlarını sepete göre günceller.
+	 *
+	 * @return {void}
+	 */
+	Wizard.prototype.syncPickStates = function () {
+		var self = this;
+
+		Array.prototype.forEach.call(
+			this.root.querySelectorAll( '[data-kfr-pick]' ),
+			function ( node ) {
+				var id = parseInt( node.getAttribute( 'data-kfr-pick' ), 10 );
+				var selected = self.inCart( id );
+
+				node.classList.toggle( 'kfr-pick--selected', selected );
+				node.setAttribute( 'aria-pressed', selected ? 'true' : 'false' );
+			}
+		);
+	};
+
+	/**
+	 * Sepeti çizer ve toplamları günceller.
+	 *
+	 * @return {void}
+	 */
+	Wizard.prototype.renderCart = function () {
+		var list = this.$( '[data-kfr-cart-list]' );
+		var count = this.$( '[data-kfr-cart-count]' );
+		var footer = this.$( '[data-kfr-cart-footer]' );
+
+		if ( ! list ) {
+			return;
+		}
+
+		if ( count ) {
+			count.textContent = this.state.cart.length;
+		}
+
+		if ( ! this.state.cart.length ) {
+			list.innerHTML = '<p class="kfr-cart__empty">' +
+				esc( I18N.cartEmpty || 'Henüz hizmet seçmediniz.' ) + '</p>';
+
+			if ( footer ) {
+				footer.hidden = true;
+			}
+
+			this.renderMiniSummary();
+			return;
+		}
+
+		var showPrices = this.ds.showPrices === '1';
+		var totalMinutes = 0;
+		var totalPrice = 0;
+
+		list.innerHTML = this.state.cart.map( function ( item ) {
+			totalMinutes += item.duration;
+			totalPrice += item.price;
+
+			var price = showPrices
+				? '<span class="kfr-cart__item-price">' + esc( item.priceLabel ) + '</span>'
+				: '';
+
+			return '<div class="kfr-cart__item">' +
+				'<span class="kfr-cart__item-name">' + esc( item.name ) + '</span>' +
+				'<span class="kfr-cart__item-meta">' + esc( item.durationLabel ) + '</span>' +
+				price +
+				'<button type="button" class="kfr-cart__remove" data-kfr-cart-remove="' + esc( item.serviceId ) +
+				'" aria-label="' + esc( I18N.remove || 'Kaldır' ) + '">&times;</button>' +
+				'</div>';
+		} ).join( '' );
+
+		if ( footer ) {
+			footer.hidden = false;
+
+			var duration = this.$( '[data-kfr-cart-duration]' );
+			var priceNode = this.$( '[data-kfr-cart-price]' );
+
+			if ( duration ) {
+				duration.textContent = this.formatDuration( totalMinutes );
+			}
+
+			if ( priceNode ) {
+				priceNode.textContent = showPrices ? this.formatPrice( totalPrice ) : '';
+			}
+		}
+
+		this.renderMiniSummary();
+	};
+
+	/**
+	 * Dakikayı okunabilir süreye çevirir.
+	 *
+	 * @param {number} minutes Dakika.
+	 * @return {string}
+	 */
+	Wizard.prototype.formatDuration = function ( minutes ) {
+		if ( minutes <= 0 ) {
+			return '—';
+		}
+
+		var hours = Math.floor( minutes / 60 );
+		var rest = minutes % 60;
+
+		if ( ! hours ) {
+			return rest + ' ' + ( I18N.minutesShort || 'dk' );
+		}
+
+		if ( ! rest ) {
+			return hours + ' ' + ( I18N.hoursShort || 'sa' );
+		}
+
+		return hours + ' ' + ( I18N.hoursShort || 'sa' ) + ' ' + rest + ' ' + ( I18N.minutesShort || 'dk' );
+	};
+
+	/**
+	 * Tutarı para birimiyle biçimler.
+	 *
+	 * @param {number} amount Tutar.
+	 * @return {string}
+	 */
+	Wizard.prototype.formatPrice = function ( amount ) {
+		var rounded = Math.round( amount * 100 ) / 100;
+		var text = ( rounded % 1 === 0 ) ? String( rounded ) : rounded.toFixed( 2 ).replace( '.', ',' );
+
+		return text + ' ' + ( I18N.currency || '₺' );
 	};
 
 	/* ---------------------------------------------------------------------
 	 * Adım yönetimi
 	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Adım anahtarına göre geçiş yapar.
+	 *
+	 * @param {string} key Adım anahtarı.
+	 * @return {void}
+	 */
+	Wizard.prototype.goToStep = function ( key ) {
+		var index = this.steps.indexOf( key );
+
+		if ( index >= 0 ) {
+			this.goTo( index );
+		}
+	};
 
 	/**
 	 * Belirtilen adıma geçer.
@@ -340,17 +689,18 @@
 		this.index = index;
 		var key = this.steps[ index ];
 
-		// Adım bölümlerini göster/gizle.
-		Array.prototype.forEach.call( this.root.querySelectorAll( '[data-kfr-step]' ), function ( section ) {
-			section.hidden = section.getAttribute( 'data-kfr-step' ) !== key;
-		} );
+		Array.prototype.forEach.call(
+			this.root.querySelectorAll( '[data-kfr-step]' ),
+			function ( section ) {
+				section.hidden = section.getAttribute( 'data-kfr-step' ) !== key;
+			}
+		);
 
 		this.updateIndicators();
 		this.updateFooter();
 		this.hideAlert();
 		this.onEnterStep( key );
 
-		// Mobilde adım başına kaydır.
 		if ( window.innerWidth < 768 ) {
 			var rect = this.root.getBoundingClientRect();
 
@@ -374,12 +724,13 @@
 				}
 				break;
 
-			case 'service':
+			case 'services':
 				this.loadServices();
+				this.renderCart();
 				break;
 
 			case 'staff':
-				this.loadStaff();
+				this.loadAssignments();
 				break;
 
 			case 'date':
@@ -397,14 +748,13 @@
 	};
 
 	/**
-	 * Sonraki adıma geçer (doğrulama yaparak).
+	 * Sonraki adıma geçer.
 	 *
 	 * @return {void}
 	 */
 	Wizard.prototype.next = function () {
 		var key = this.steps[ this.index ];
 
-		// Son adımda gönderim yapılır.
 		if ( key === 'confirm' ) {
 			this.submit();
 			return;
@@ -439,23 +789,15 @@
 	Wizard.prototype.validateStep = function ( key ) {
 		switch ( key ) {
 			case 'category':
-				if ( ! this.state.categoryId ) {
-					this.showAlert( I18N.noCategories, 'info' );
+				if ( ! this.state.categoryId && ! this.state.cart.length ) {
+					this.showAlert( I18N.selectCategory || I18N.noCategories, 'info' );
 					return false;
 				}
 				return true;
 
-			case 'service':
-				if ( ! this.state.serviceId ) {
-					this.showAlert( I18N.noServices, 'info' );
-					return false;
-				}
-				return true;
-
-			case 'staff':
-				// "Fark etmez" (0) geçerli bir seçimdir; seçim yapılmadıysa uyar.
-				if ( this.state.staff === null ) {
-					this.showAlert( I18N.noStaff, 'info' );
+			case 'services':
+				if ( ! this.state.cart.length ) {
+					this.showAlert( I18N.cartRequired || 'Lütfen en az bir hizmet seçiniz.', 'info' );
 					return false;
 				}
 				return true;
@@ -482,7 +824,7 @@
 	};
 
 	/**
-	 * Adım göstergelerini günceller.
+	 * Adım göstergelerini ve ilerleme çubuğunu günceller.
 	 *
 	 * @return {void}
 	 */
@@ -492,12 +834,11 @@
 		Array.prototype.forEach.call(
 			this.root.querySelectorAll( '[data-kfr-step-indicator]' ),
 			function ( el, i ) {
-				el.classList.toggle( 'is-active', i === self.index );
-				el.classList.toggle( 'is-done', i < self.index );
+				el.classList.toggle( 'kfr-steps__item--active', i === self.index );
+				el.classList.toggle( 'kfr-steps__item--done', i < self.index );
 			}
 		);
 
-		// İlerleme çubuğu.
 		var percent = this.steps.length > 1
 			? Math.round( ( this.index / ( this.steps.length - 1 ) ) * 100 )
 			: 0;
@@ -523,7 +864,6 @@
 	Wizard.prototype.updateFooter = function () {
 		var key = this.steps[ this.index ];
 		var prev = this.$( '[data-kfr-prev]' );
-		var next = this.$( '[data-kfr-next]' );
 		var label = this.$( '[data-kfr-next-label]' );
 		var footer = this.$( '[data-kfr-footer]' );
 
@@ -537,12 +877,7 @@
 				: ( I18N.continueLabel || 'Devam Et' );
 		}
 
-		if ( next ) {
-			next.classList.toggle( 'kfr-btn--confirm', key === 'confirm' );
-		}
-
 		if ( footer ) {
-			// Başarı ekranında gezinme gizlenir.
 			footer.hidden = key === 'success';
 		}
 
@@ -563,109 +898,25 @@
 
 		var parts = [];
 
-		if ( this.state.service ) {
-			parts.push( esc( this.state.service.name ) );
+		if ( this.state.cart.length ) {
+			parts.push(
+				this.state.cart.length + ' ' + ( I18N.serviceCount || 'hizmet' )
+			);
 		}
 
 		if ( this.state.date ) {
-			parts.push( esc( this.formatDate( this.state.date ) ) );
+			parts.push( this.formatDate( this.state.date ) );
 		}
 
 		if ( this.state.time ) {
-			parts.push( esc( this.state.time ) );
+			parts.push( this.state.time );
 		}
 
-		node.innerHTML = parts.join( ' · ' );
+		node.textContent = parts.join( ' · ' );
 	};
 
 	/* ---------------------------------------------------------------------
-	 * Seçim işleyicisi
-	 * ------------------------------------------------------------------ */
-
-	/**
-	 * Kart seçimini işler.
-	 *
-	 * @param {HTMLElement} card Kart öğesi.
-	 * @return {void}
-	 */
-	Wizard.prototype.handleSelect = function ( card ) {
-		var type = card.getAttribute( 'data-kfr-select' );
-		var id = parseInt( card.getAttribute( 'data-id' ), 10 );
-
-		// Aynı gruptaki diğer kartların seçimini kaldır.
-		var siblings = card.parentNode.querySelectorAll( '[data-kfr-select="' + type + '"]' );
-
-		Array.prototype.forEach.call( siblings, function ( el ) {
-			el.classList.remove( 'is-selected' );
-			el.setAttribute( 'aria-pressed', 'false' );
-		} );
-
-		card.classList.add( 'is-selected' );
-		card.setAttribute( 'aria-pressed', 'true' );
-
-		var payload = {};
-
-		try {
-			payload = JSON.parse( card.getAttribute( 'data-payload' ) || '{}' );
-		} catch ( e ) {
-			payload = {};
-		}
-
-		if ( type === 'category' ) {
-			// Kategori değiştiyse alt seçimler sıfırlanır.
-			if ( this.state.categoryId !== id ) {
-				this.state.serviceId = 0;
-				this.state.service = null;
-				this.resetDownstream();
-			}
-
-			this.state.categoryId = id;
-			this.state.category = payload;
-		} else if ( type === 'service' ) {
-			if ( this.state.serviceId !== id ) {
-				this.resetDownstream();
-			}
-
-			this.state.serviceId = id;
-			this.state.service = payload;
-		} else if ( type === 'staff' ) {
-			if ( this.state.staffId !== id ) {
-				this.state.date = '';
-				this.state.time = '';
-				this.calendar.loadedMonth = '';
-			}
-
-			this.state.staffId = id;
-			this.state.staff = payload;
-		}
-
-		this.hideAlert();
-		this.renderMiniSummary();
-
-		// Kısa gecikmeyle otomatik ilerle — seçim geri bildirimi görünsün.
-		var self = this;
-
-		window.setTimeout( function () {
-			self.next();
-		}, 220 );
-	};
-
-	/**
-	 * Hizmet/personel değişince tarih ve saat seçimini sıfırlar.
-	 *
-	 * @return {void}
-	 */
-	Wizard.prototype.resetDownstream = function () {
-		this.state.staffId = parseInt( this.ds.preselectStaff, 10 ) || 0;
-		this.state.staff = null;
-		this.state.date = '';
-		this.state.time = '';
-		this.calendar.availability = {};
-		this.calendar.loadedMonth = '';
-	};
-
-	/* ---------------------------------------------------------------------
-	 * Veri yükleme ve render
+	 * Kategori ve hizmetler
 	 * ------------------------------------------------------------------ */
 
 	/**
@@ -678,10 +929,9 @@
 			this.renderCategories( this.bootstrap.categories );
 		}
 
-		// Ön seçili hizmet varsa durumu doldur.
-		if ( this.state.serviceId && this.bootstrap.services && this.bootstrap.services.length ) {
-			this.state.service = this.bootstrap.services[ 0 ];
-		}
+		( this.bootstrap.services || [] ).forEach( function ( service ) {
+			this.cache.services[ service.id ] = service;
+		}, this );
 	};
 
 	/**
@@ -729,26 +979,56 @@
 		container.innerHTML = categories.map( function ( category ) {
 			var media = category.image
 				? '<img src="' + esc( category.image ) + '" alt="' + esc( category.name ) + '" loading="lazy">'
-				: '<span class="kfr-card__placeholder">' + esc( category.name.charAt( 0 ) ) + '</span>';
+				: '<span class="kfr-tile__placeholder">' + esc( category.name.charAt( 0 ) ) + '</span>';
 
 			var count = category.service_count
-				? '<span class="kfr-badge">' + esc( category.service_count ) + ' ' + esc( I18N.serviceCount || 'hizmet' ) + '</span>'
+				? '<span class="kfr-badge">' + esc( category.service_count ) + ' ' +
+					esc( I18N.serviceCount || 'hizmet' ) + '</span>'
 				: '';
 
-			return '<button type="button" class="kfr-card' +
-				( self.state.categoryId === category.id ? ' is-selected' : '' ) +
-				'" data-kfr-select="category" data-id="' + esc( category.id ) +
-				'" data-payload="' + esc( JSON.stringify( category ) ) + '" aria-pressed="false">' +
-				'<span class="kfr-card__media">' + media + '</span>' +
-				'<span class="kfr-card__body">' +
-				'<span class="kfr-card__title">' + esc( category.name ) + '</span>' +
-				'<span class="kfr-card__meta">' + count + '</span>' +
+			return '<button type="button" class="kfr-tile' +
+				( self.state.categoryId === category.id ? ' kfr-tile--selected' : '' ) +
+				'" data-kfr-category="' + esc( category.id ) + '" aria-pressed="false">' +
+				'<span class="kfr-tile__media">' + media + '</span>' +
+				'<span class="kfr-tile__body">' +
+				'<span class="kfr-tile__name">' + esc( category.name ) + '</span>' +
+				'<span class="kfr-tile__meta">' + count + '</span>' +
 				'</span></button>';
 		} ).join( '' );
 	};
 
 	/**
-	 * Hizmetleri yükler.
+	 * Kategori seçimini işler.
+	 *
+	 * @param {HTMLElement} node Kart.
+	 * @return {void}
+	 */
+	Wizard.prototype.selectCategory = function ( node ) {
+		var id = parseInt( node.getAttribute( 'data-kfr-category' ), 10 );
+
+		this.state.categoryId = id;
+
+		Array.prototype.forEach.call(
+			this.root.querySelectorAll( '[data-kfr-category]' ),
+			function ( el ) {
+				el.classList.toggle(
+					'kfr-tile--selected',
+					parseInt( el.getAttribute( 'data-kfr-category' ), 10 ) === id
+				);
+			}
+		);
+
+		this.hideAlert();
+
+		var self = this;
+
+		window.setTimeout( function () {
+			self.goToStep( 'services' );
+		}, 180 );
+	};
+
+	/**
+	 * Seçili kategorinin hizmetlerini yükler.
 	 *
 	 * @return {void}
 	 */
@@ -760,9 +1040,14 @@
 			return;
 		}
 
-		// Ön yüklenmiş veri varsa isteği atla.
-		if ( this.bootstrap.services && this.bootstrap.services.length && ! this.state.categoryId ) {
+		// Kategori adımı yoksa ve ön yükleme varsa isteği atla.
+		if ( ! this.state.categoryId && ( this.bootstrap.services || [] ).length ) {
 			this.renderServices( this.bootstrap.services );
+			return;
+		}
+
+		if ( ! this.state.categoryId ) {
+			container.innerHTML = '<div class="kfr-empty">' + esc( I18N.noServices ) + '</div>';
 			return;
 		}
 
@@ -783,7 +1068,7 @@
 	};
 
 	/**
-	 * Hizmet kartlarını çizer.
+	 * Hizmet seçim satırlarını çizer.
 	 *
 	 * @param {Array} services Hizmetler.
 	 * @return {void}
@@ -803,56 +1088,76 @@
 		var showPrices = this.ds.showPrices === '1';
 		var self = this;
 
-		container.innerHTML = services.map( function ( service ) {
-			var media = service.image
-				? '<img src="' + esc( service.image ) + '" alt="' + esc( service.name ) + '" loading="lazy">'
-				: '<span class="kfr-card__placeholder">' + esc( service.name.charAt( 0 ) ) + '</span>';
+		services.forEach( function ( service ) {
+			self.cache.services[ service.id ] = service;
+		} );
 
-			var meta = '<span class="kfr-badge">⏱ ' + esc( service.duration_label ) + '</span>';
+		container.innerHTML = services.map( function ( service ) {
+			var thumb = service.image
+				? '<span class="kfr-pick__thumb"><img src="' + esc( service.image ) +
+					'" alt="" loading="lazy"></span>'
+				: '<span class="kfr-pick__thumb">' + esc( service.name.charAt( 0 ) ) + '</span>';
+
+			var meta = '<span class="kfr-badge">' + esc( service.duration_label ) + '</span>';
 
 			if ( showPrices ) {
 				if ( service.on_sale ) {
-					meta += '<span class="kfr-badge kfr-badge--old">' + esc( service.base_price ) + '</span>';
+					meta += '<span class="kfr-badge kfr-badge--old">' +
+						esc( service.base_price ) + '</span>';
 				}
 
-				meta += '<span class="kfr-badge kfr-badge--price">' + esc( service.price_label ) + '</span>';
+				meta += '<span class="kfr-badge kfr-badge--price">' +
+					esc( service.price_label ) + '</span>';
 			}
 
 			var desc = service.description
-				? '<span class="kfr-card__desc">' + esc( service.description ) + '</span>'
+				? '<span class="kfr-pick__desc">' + esc( service.description ) + '</span>'
 				: '';
 
-			return '<button type="button" class="kfr-card' +
-				( self.state.serviceId === service.id ? ' is-selected' : '' ) +
-				'" data-kfr-select="service" data-id="' + esc( service.id ) +
+			return '<button type="button" class="kfr-pick' +
+				( self.inCart( service.id ) ? ' kfr-pick--selected' : '' ) +
+				'" data-kfr-pick="' + esc( service.id ) +
 				'" data-payload="' + esc( JSON.stringify( service ) ) + '" aria-pressed="false">' +
-				'<span class="kfr-card__media">' + media + '</span>' +
-				'<span class="kfr-card__body">' +
-				'<span class="kfr-card__title">' + esc( service.name ) + '</span>' + desc +
-				'<span class="kfr-card__meta">' + meta + '</span>' +
+				'<span class="kfr-pick__check" aria-hidden="true"></span>' +
+				thumb +
+				'<span class="kfr-pick__info">' +
+				'<span class="kfr-pick__name">' + esc( service.name ) + '</span>' + desc +
+				'<span class="kfr-pick__meta">' + meta + '</span>' +
 				'</span></button>';
 		} ).join( '' );
+
+		// Kategori adımı varsa "başka kategoriden ekle" butonu gösterilir.
+		var changeBtn = this.$( '[data-kfr-change-category]' );
+
+		if ( changeBtn ) {
+			changeBtn.hidden = this.steps.indexOf( 'category' ) === -1;
+		}
 	};
 
+	/* ---------------------------------------------------------------------
+	 * Personel ataması
+	 * ------------------------------------------------------------------ */
+
 	/**
-	 * Personeli yükler.
+	 * Sepet kalemleri için personel seçim satırlarını yükler.
 	 *
 	 * @return {void}
 	 */
-	Wizard.prototype.loadStaff = function () {
+	Wizard.prototype.loadAssignments = function () {
 		var self = this;
-		var container = this.root.querySelector( '[data-kfr-staff]' );
+		var container = this.root.querySelector( '[data-kfr-assignments]' );
 
 		if ( ! container ) {
 			return;
 		}
 
 		this.setLoading( true );
-		container.innerHTML = this.skeleton( 3 );
+		container.innerHTML = this.skeleton( this.state.cart.length || 2 );
 
-		request( 'kfr_get_staff', { service_id: this.state.serviceId } )
+		request( 'kfr_cart_validate', { items: this.cartPayload() } )
 			.then( function ( data ) {
-				self.renderStaff( data.staff || [], !! data.allowAny );
+				self.state.summary = data.summary;
+				self.renderAssignments( data.options || [] );
 			} )
 			.catch( function ( error ) {
 				container.innerHTML = '';
@@ -864,61 +1169,64 @@
 	};
 
 	/**
-	 * Personel kartlarını çizer.
+	 * Personel seçim satırlarını çizer.
 	 *
-	 * @param {Array}   staff    Personel listesi.
-	 * @param {boolean} allowAny "Fark etmez" seçeneği gösterilsin mi?
+	 * @param {Array} options Kalem başına personel seçenekleri.
 	 * @return {void}
 	 */
-	Wizard.prototype.renderStaff = function ( staff, allowAny ) {
-		var container = this.root.querySelector( '[data-kfr-staff]' );
+	Wizard.prototype.renderAssignments = function ( options ) {
+		var container = this.root.querySelector( '[data-kfr-assignments]' );
 
 		if ( ! container ) {
 			return;
 		}
 
-		if ( ! staff.length ) {
+		if ( ! options.length ) {
 			container.innerHTML = '<div class="kfr-empty">' + esc( I18N.noStaff ) + '</div>';
 			return;
 		}
 
 		var self = this;
-		var html = '';
 
-		// "Fark etmez": ilk müsait personel otomatik atanır.
-		if ( allowAny ) {
-			html += '<button type="button" class="kfr-card kfr-staff-card" data-kfr-select="staff" data-id="0"' +
-				' data-payload="' + esc( JSON.stringify( { id: 0, name: I18N.anyStaff } ) ) + '" aria-pressed="false">' +
-				'<span class="kfr-staff-card__avatar">★</span>' +
-				'<span class="kfr-staff-card__name">' + esc( I18N.anyStaff ) + '</span>' +
-				'<span class="kfr-staff-card__specialty">' + esc( I18N.anyStaffDesc ) + '</span>' +
-				'</button>';
-		}
+		container.innerHTML = options.map( function ( option, index ) {
+			var current = self.state.cart[ index ] ? self.state.cart[ index ].staffId : 0;
 
-		html += staff.map( function ( member ) {
-			var avatar = member.photo
-				? '<img src="' + esc( member.photo ) + '" alt="' + esc( member.name ) + '" loading="lazy">'
-				: esc( member.initials );
+			var choices = '<option value="0">' + esc( I18N.anyStaff ) + '</option>';
 
-			var title = member.title
-				? '<span class="kfr-staff-card__title">' + esc( member.title ) + '</span>'
-				: '';
+			option.staff.forEach( function ( member ) {
+				var label = member.name + ( member.title ? ' — ' + member.title : '' );
 
-			var specialty = member.specialty
-				? '<span class="kfr-staff-card__specialty">' + esc( member.specialty ) + '</span>'
-				: '';
+				choices += '<option value="' + esc( member.id ) + '"' +
+					( current === member.id ? ' selected' : '' ) + '>' +
+					esc( label ) + '</option>';
+			} );
 
-			return '<button type="button" class="kfr-card kfr-staff-card' +
-				( self.state.staffId === member.id ? ' is-selected' : '' ) +
-				'" data-kfr-select="staff" data-id="' + esc( member.id ) +
-				'" data-payload="' + esc( JSON.stringify( member ) ) + '" aria-pressed="false">' +
-				'<span class="kfr-staff-card__avatar">' + avatar + '</span>' +
-				'<span class="kfr-staff-card__name">' + esc( member.name ) + '</span>' +
-				title + specialty +
-				'</button>';
+			return '<div class="kfr-assign">' +
+				'<span class="kfr-assign__name">' + esc( option.name ) +
+				'<span class="kfr-assign__meta">' + esc( self.formatDuration( option.duration ) ) + '</span>' +
+				'</span>' +
+				'<select class="kfr-input kfr-select kfr-assign__select" data-kfr-assign="' + index + '"' +
+				' aria-label="' + esc( option.name ) + '">' + choices + '</select>' +
+				'</div>';
 		} ).join( '' );
+	};
 
-		container.innerHTML = html;
+	/**
+	 * Sepeti sunucuya gönderilecek biçime çevirir.
+	 *
+	 * @return {Object} items[0][service_id] biçiminde iç içe nesne.
+	 */
+	Wizard.prototype.cartPayload = function () {
+		var payload = {};
+
+		this.state.cart.forEach( function ( item, index ) {
+			payload[ index ] = {
+				service_id: item.serviceId,
+				staff_id: item.staffId || 0
+			};
+		} );
+
+		return payload;
 	};
 
 	/* ---------------------------------------------------------------------
@@ -935,7 +1243,18 @@
 			var min = this.ds.minDate || toISODate( new Date() );
 			var parts = min.split( '-' );
 
-			this.calendar.cursor = new Date( parseInt( parts[ 0 ], 10 ), parseInt( parts[ 1 ], 10 ) - 1, 1 );
+			this.calendar.cursor = new Date(
+				parseInt( parts[ 0 ], 10 ),
+				parseInt( parts[ 1 ], 10 ) - 1,
+				1
+			);
+		}
+
+		var hint = this.$( '[data-kfr-date-hint]' );
+
+		if ( hint && this.state.summary ) {
+			hint.textContent = ( I18N.totalDurationHint || 'Toplam süre: %s' )
+				.replace( '%s', this.state.summary.total_duration_label );
 		}
 
 		this.renderWeekdays();
@@ -995,11 +1314,7 @@
 
 		this.setLoading( true );
 
-		request( 'kfr_get_available_dates', {
-			staff_id: this.state.staffId,
-			service_id: this.state.serviceId,
-			month: month
-		} )
+		request( 'kfr_cart_dates', { items: this.cartPayload(), month: month } )
 			.then( function ( data ) {
 				self.calendar.availability = data.dates || {};
 				self.calendar.loadedMonth = month;
@@ -1014,7 +1329,7 @@
 	};
 
 	/**
-	 * Takvim başlığını günceller.
+	 * Takvim başlığını ve gezinme butonlarını günceller.
 	 *
 	 * @return {void}
 	 */
@@ -1030,7 +1345,6 @@
 
 		title.textContent = ( months[ cursor.getMonth() ] || '' ) + ' ' + cursor.getFullYear();
 
-		// Kural dışına çıkan aylarda gezinme butonlarını kilitle.
 		var prev = this.$( '[data-kfr-cal-prev]' );
 		var next = this.$( '[data-kfr-cal-next]' );
 		var minMonth = ( this.ds.minDate || '' ).substring( 0, 7 );
@@ -1066,7 +1380,6 @@
 		var daysInMonth = new Date( year, month + 1, 0 ).getDate();
 		var weekStart = ( CFG.calendar && CFG.calendar.weekStarts ) || 1;
 
-		// Ayın ilk gününden önceki boş hücreler.
 		var offset = ( first.getDay() - weekStart + 7 ) % 7;
 		var today = toISODate( new Date() );
 		var html = '';
@@ -1076,9 +1389,10 @@
 		}
 
 		for ( var day = 1; day <= daysInMonth; day++ ) {
-			var iso = year + '-' + String( month + 1 ).padStart( 2, '0' ) + '-' + String( day ).padStart( 2, '0' );
-			var available = this.calendar.availability[ iso ] === true;
+			var iso = year + '-' + String( month + 1 ).padStart( 2, '0' ) +
+				'-' + String( day ).padStart( 2, '0' );
 
+			var available = this.calendar.availability[ iso ] === true;
 			var classes = [ 'kfr-day', available ? 'kfr-day--available' : 'kfr-day--disabled' ];
 
 			if ( iso === today ) {
@@ -1086,11 +1400,11 @@
 			}
 
 			if ( iso === this.state.date ) {
-				classes.push( 'is-selected' );
+				classes.push( 'kfr-day--selected' );
 			}
 
-			html += '<button type="button" class="' + classes.join( ' ' ) + '" data-kfr-date="' + iso + '"' +
-				( available ? '' : ' disabled' ) +
+			html += '<button type="button" class="' + classes.join( ' ' ) +
+				'" data-kfr-date="' + iso + '"' + ( available ? '' : ' disabled' ) +
 				' aria-label="' + esc( iso ) + '">' + day + '</button>';
 		}
 
@@ -1107,9 +1421,15 @@
 		this.state.date = date;
 		this.state.time = '';
 
-		Array.prototype.forEach.call( this.root.querySelectorAll( '[data-kfr-date]' ), function ( el ) {
-			el.classList.toggle( 'is-selected', el.getAttribute( 'data-kfr-date' ) === date );
-		} );
+		Array.prototype.forEach.call(
+			this.root.querySelectorAll( '[data-kfr-date]' ),
+			function ( el ) {
+				el.classList.toggle(
+					'kfr-day--selected',
+					el.getAttribute( 'data-kfr-date' ) === date
+				);
+			}
+		);
 
 		this.hideAlert();
 		this.renderMiniSummary();
@@ -1118,7 +1438,7 @@
 
 		window.setTimeout( function () {
 			self.next();
-		}, 200 );
+		}, 180 );
 	};
 
 	/* ---------------------------------------------------------------------
@@ -1138,14 +1458,17 @@
 			return;
 		}
 
+		var hint = this.$( '[data-kfr-time-hint]' );
+
+		if ( hint && this.state.summary ) {
+			hint.textContent = ( I18N.blockHint || 'Seçtiğiniz hizmetler toplam %s sürecektir.' )
+				.replace( '%s', this.state.summary.total_duration_label );
+		}
+
 		this.setLoading( true );
 		container.innerHTML = '';
 
-		request( 'kfr_get_time_slots', {
-			staff_id: this.state.staffId,
-			service_id: this.state.serviceId,
-			date: this.state.date
-		} )
+		request( 'kfr_cart_slots', { items: this.cartPayload(), date: this.state.date } )
 			.then( function ( data ) {
 				self.renderSlots( data.slots || [], data.reason || '' );
 			} )
@@ -1171,8 +1494,13 @@
 			return;
 		}
 
-		if ( ! slots.length ) {
-			container.innerHTML = '<div class="kfr-empty">' + esc( reason || I18N.noSlots ) + '</div>';
+		var hasFree = slots.some( function ( slot ) {
+			return slot.available;
+		} );
+
+		if ( ! slots.length || ! hasFree ) {
+			container.innerHTML = '<div class="kfr-empty">' +
+				esc( reason || I18N.noSlots ) + '</div>';
 			return;
 		}
 
@@ -1203,16 +1531,18 @@
 				var classes = [ 'kfr-slot', slot.available ? 'kfr-slot--free' : 'kfr-slot--busy' ];
 
 				if ( slot.time === self.state.time ) {
-					classes.push( 'is-selected' );
+					classes.push( 'kfr-slot--selected' );
 				}
 
-				var title = slot.available ? I18N.available : I18N.booked;
+				var end = slot.end
+					? '<span class="kfr-slot__end">→ ' + esc( slot.end ) + '</span>'
+					: '';
 
 				return '<button type="button" class="' + classes.join( ' ' ) + '"' +
 					' data-kfr-slot data-time="' + esc( slot.time ) + '"' +
-					' data-staff="' + esc( slot.staff_id ) + '"' +
 					( slot.available ? '' : ' disabled' ) +
-					' title="' + esc( title ) + '">' + esc( slot.label ) + '</button>';
+					' title="' + esc( slot.available ? I18N.available : I18N.booked ) + '">' +
+					esc( slot.label ) + end + '</button>';
 			} ).join( '' );
 
 			html += '</div></div>';
@@ -1230,20 +1560,14 @@
 	Wizard.prototype.selectSlot = function ( button ) {
 		this.state.time = button.getAttribute( 'data-time' );
 
-		// "Fark etmez" seçildiyse slotun taşıdığı personeli kullan.
-		if ( ! this.state.staffId ) {
-			var slotStaff = parseInt( button.getAttribute( 'data-staff' ), 10 );
-
-			if ( slotStaff > 0 ) {
-				this.state.resolvedStaffId = slotStaff;
+		Array.prototype.forEach.call(
+			this.root.querySelectorAll( '[data-kfr-slot]' ),
+			function ( el ) {
+				el.classList.remove( 'kfr-slot--selected' );
 			}
-		}
+		);
 
-		Array.prototype.forEach.call( this.root.querySelectorAll( '[data-kfr-slot]' ), function ( el ) {
-			el.classList.remove( 'is-selected' );
-		} );
-
-		button.classList.add( 'is-selected' );
+		button.classList.add( 'kfr-slot--selected' );
 
 		this.hideAlert();
 		this.renderMiniSummary();
@@ -1252,7 +1576,7 @@
 
 		window.setTimeout( function () {
 			self.next();
-		}, 200 );
+		}, 180 );
 	};
 
 	/* ---------------------------------------------------------------------
@@ -1274,6 +1598,12 @@
 		var valid = true;
 		var self = this;
 
+		var value = function ( name ) {
+			var field = form.querySelector( '[name="' + name + '"]' );
+
+			return field ? field.value.trim() : '';
+		};
+
 		var check = function ( name, condition, message ) {
 			var field = form.querySelector( '[name="' + name + '"]' );
 
@@ -1282,12 +1612,12 @@
 			}
 
 			if ( condition ) {
-				field.classList.remove( 'has-error' );
+				field.classList.remove( 'kfr-input--error' );
 				self.clearFieldError( name );
 				return;
 			}
 
-			field.classList.add( 'has-error' );
+			field.classList.add( 'kfr-input--error' );
 			self.showFieldError( name, message );
 
 			if ( valid ) {
@@ -1297,29 +1627,21 @@
 			valid = false;
 		};
 
-		var value = function ( name ) {
-			var field = form.querySelector( '[name="' + name + '"]' );
-
-			return field ? field.value.trim() : '';
-		};
-
 		check( 'first_name', value( 'first_name' ).length >= 2, I18N.requiredField );
 		check( 'last_name', value( 'last_name' ).length >= 2, I18N.requiredField );
 
-		// Telefon: 10 haneli, 5 ile başlayan cep numarası.
 		var phoneDigits = value( 'phone' ).replace( /\D/g, '' ).replace( /^0+/, '' );
 		check( 'phone', /^5\d{9}$/.test( phoneDigits ), I18N.invalidPhone );
 
 		var email = value( 'email' );
-		var emailRequired = this.ds.requireEmail === '1';
 
-		if ( emailRequired || email ) {
+		if ( this.ds.requireEmail === '1' || email ) {
 			check( 'email', /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test( email ), I18N.invalidEmail );
 		}
 
 		if ( this.ds.requireKvkk === '1' ) {
 			var kvkk = form.querySelector( '[data-kfr-kvkk]' );
-			check( 'kvkk_consent', kvkk && kvkk.checked, I18N.kvkkRequired );
+			check( 'kvkk_consent', !! ( kvkk && kvkk.checked ), I18N.kvkkRequired );
 		}
 
 		if ( ! valid ) {
@@ -1341,7 +1663,7 @@
 
 		if ( node ) {
 			node.textContent = message;
-			node.classList.add( 'is-visible' );
+			node.classList.add( 'kfr-field__error--visible' );
 		}
 	};
 
@@ -1356,7 +1678,7 @@
 
 		if ( node ) {
 			node.textContent = '';
-			node.classList.remove( 'is-visible' );
+			node.classList.remove( 'kfr-field__error--visible' );
 		}
 	};
 
@@ -1383,30 +1705,55 @@
 			return field ? field.value.trim() : '';
 		};
 
-		var rows = [];
+		var showPrices = this.ds.showPrices === '1';
+		var html = '';
 
-		if ( this.state.category && this.state.category.name ) {
-			rows.push( [ I18N.categoryLabel || 'Kategori', this.state.category.name ] );
-		}
+		// Hizmet kalemleri.
+		html += '<div class="kfr-summary__section">' +
+			esc( I18N.servicesLabel || 'Hizmetler' ) + '</div>';
 
-		if ( this.state.service ) {
-			rows.push( [ I18N.serviceLabel || 'Hizmet', this.state.service.name ] );
-		}
+		var totalMinutes = 0;
+		var totalPrice = 0;
+		var self = this;
 
-		rows.push( [
-			I18N.staffLabel || 'Personel',
-			( this.state.staff && this.state.staff.name ) || I18N.anyStaff
-		] );
+		this.state.cart.forEach( function ( item ) {
+			totalMinutes += item.duration;
+			totalPrice += item.price;
 
-		rows.push( [ I18N.dateLabel || 'Tarih', this.formatDate( this.state.date ) ] );
-		rows.push( [ I18N.timeLabel || 'Saat', this.state.time ] );
+			var staffName = I18N.anyStaff;
 
-		if ( this.state.service && this.state.service.duration_label ) {
-			rows.push( [ I18N.durationLabel || 'Süre', this.state.service.duration_label ] );
-		}
+			if ( item.staffId ) {
+				var select = self.root.querySelector( '[data-kfr-assign]' );
+				var option = self.root.querySelector(
+					'[data-kfr-assign] option[value="' + item.staffId + '"]'
+				);
 
-		rows.push( [ I18N.nameLabel || 'Ad Soyad', val( 'first_name' ) + ' ' + val( 'last_name' ) ] );
-		rows.push( [ I18N.phoneLabel || 'Telefon', val( 'phone' ) ] );
+				if ( option ) {
+					staffName = option.textContent;
+				}
+
+				void select;
+			}
+
+			html += '<div class="kfr-summary__row">' +
+				'<span class="kfr-summary__label">' + esc( item.name ) +
+				'<br><small>' + esc( staffName ) + '</small></span>' +
+				'<span class="kfr-summary__value">' + esc( item.durationLabel ) +
+				( showPrices ? '<br>' + esc( item.priceLabel ) : '' ) +
+				'</span></div>';
+		} );
+
+		// Randevu bilgileri.
+		html += '<div class="kfr-summary__section">' +
+			esc( I18N.appointmentLabel || 'Randevu' ) + '</div>';
+
+		var rows = [
+			[ I18N.dateLabel || 'Tarih', this.formatDate( this.state.date ) ],
+			[ I18N.timeLabel || 'Saat', this.state.time ],
+			[ I18N.durationLabel || 'Toplam Süre', this.formatDuration( totalMinutes ) ],
+			[ I18N.nameLabel || 'Ad Soyad', val( 'first_name' ) + ' ' + val( 'last_name' ) ],
+			[ I18N.phoneLabel || 'Telefon', val( 'phone' ) ]
+		];
 
 		if ( val( 'email' ) ) {
 			rows.push( [ I18N.emailLabel || 'E-Posta', val( 'email' ) ] );
@@ -1416,22 +1763,21 @@
 			rows.push( [ I18N.noteLabel || 'Not', val( 'note' ) ] );
 		}
 
-		var html = rows.map( function ( row ) {
+		html += rows.map( function ( row ) {
 			return '<div class="kfr-summary__row">' +
 				'<span class="kfr-summary__label">' + esc( row[ 0 ] ) + '</span>' +
 				'<span class="kfr-summary__value">' + esc( row[ 1 ] ) + '</span></div>';
 		} ).join( '' );
 
-		// Ücret satırı vurgulu gösterilir.
-		if ( this.ds.showPrices === '1' && this.state.service && this.state.service.price_label ) {
+		if ( showPrices ) {
 			html += '<div class="kfr-summary__row kfr-summary__row--total">' +
-				'<span class="kfr-summary__label">' + esc( I18N.priceLabel || 'Ücret' ) + '</span>' +
-				'<span class="kfr-summary__value">' + esc( this.state.service.price_label ) + '</span></div>';
+				'<span class="kfr-summary__label">' + esc( I18N.priceLabel || 'Toplam Ücret' ) + '</span>' +
+				'<span class="kfr-summary__value">' + esc( this.formatPrice( totalPrice ) ) +
+				'</span></div>';
 		}
 
 		html += '<div class="kfr-summary__notice">' +
-			esc( I18N.approvalNotice || 'Randevunuz onay bekleyecek, onaylandığında sizinle iletişime geçilecektir.' ) +
-			'</div>';
+			esc( I18N.approvalNotice || '' ) + '</div>';
 
 		node.innerHTML = html;
 	};
@@ -1442,7 +1788,6 @@
 	 * @return {void}
 	 */
 	Wizard.prototype.submit = function () {
-		// Çift gönderim koruması.
 		if ( this.submitting ) {
 			return;
 		}
@@ -1457,8 +1802,7 @@
 		var kvkk = form ? form.querySelector( '[data-kfr-kvkk]' ) : null;
 
 		var payload = {
-			service_id: this.state.serviceId,
-			staff_id: this.state.staffId || this.state.resolvedStaffId || 0,
+			items: this.cartPayload(),
 			date: this.state.date,
 			time: this.state.time,
 			first_name: val( 'first_name' ),
@@ -1466,7 +1810,7 @@
 			phone: val( 'phone' ),
 			email: val( 'email' ),
 			note: val( 'note' ),
-			kvkk_consent: kvkk && kvkk.checked ? 1 : 0
+			kvkk_consent: ( kvkk && kvkk.checked ) ? 1 : 0
 		};
 
 		this.submitting = true;
@@ -1474,13 +1818,13 @@
 		var button = this.$( '[data-kfr-next]' );
 
 		if ( button ) {
-			button.classList.add( 'is-loading' );
+			button.classList.add( 'kfr-btn--loading' );
 			button.disabled = true;
 		}
 
 		var self = this;
 
-		request( 'kfr_create_appointment', payload )
+		request( 'kfr_cart_create', payload )
 			.then( function ( data ) {
 				self.renderSuccess( data );
 			} )
@@ -1488,7 +1832,7 @@
 				self.submitting = false;
 
 				if ( button ) {
-					button.classList.remove( 'is-loading' );
+					button.classList.remove( 'kfr-btn--loading' );
 					button.disabled = false;
 				}
 
@@ -1496,27 +1840,16 @@
 				if ( error.code === 'slot_taken' ) {
 					self.state.time = '';
 					self.showAlert( error.message || I18N.slotTaken, 'error' );
-
-					var timeIndex = self.steps.indexOf( 'time' );
-
-					if ( timeIndex >= 0 ) {
-						self.goTo( timeIndex );
-					}
-
+					self.goToStep( 'time' );
 					return;
 				}
 
-				// Alan hatalarını forma yansıt.
 				if ( error.errors ) {
 					Object.keys( error.errors ).forEach( function ( field ) {
 						self.showFieldError( field, error.errors[ field ] );
 					} );
 
-					var detailsIndex = self.steps.indexOf( 'details' );
-
-					if ( detailsIndex >= 0 ) {
-						self.goTo( detailsIndex );
-					}
+					self.goToStep( 'details' );
 				}
 
 				self.showAlert( error.message || I18N.error, 'error' );
@@ -1545,29 +1878,39 @@
 			var html = '';
 
 			if ( summary.reference_code ) {
-				html += '<div style="text-align:center"><span class="kfr-reference">' +
-					'<span class="kfr-reference__label">' + esc( I18N.referenceLabel || 'Takip Kodu' ) + '</span>' +
+				html += '<div class="kfr-text-center"><span class="kfr-reference">' +
+					'<span class="kfr-reference__label">' +
+					esc( I18N.referenceLabel || 'Takip Kodu' ) + '</span>' +
 					'<span class="kfr-reference__code">' + esc( summary.reference_code ) + '</span>' +
 					'</span></div>';
 			}
 
-			var rows = [
-				[ I18N.serviceLabel || 'Hizmet', summary.service ],
-				[ I18N.staffLabel || 'Personel', summary.staff ],
-				[ I18N.dateLabel || 'Tarih', summary.date_label ],
-				[ I18N.timeLabel || 'Saat', summary.time ],
-				[ I18N.durationLabel || 'Süre', summary.duration ],
-				[ I18N.priceLabel || 'Ücret', summary.price ],
-				[ I18N.statusLabel || 'Durum', summary.status_label ]
-			].filter( function ( row ) {
-				return row[ 1 ];
+			html += '<div class="kfr-summary">';
+
+			html += '<div class="kfr-summary__row">' +
+				'<span class="kfr-summary__label">' + esc( I18N.dateLabel || 'Tarih' ) + '</span>' +
+				'<span class="kfr-summary__value">' + esc( summary.date_label || '' ) + '</span></div>';
+
+			html += '<div class="kfr-summary__row">' +
+				'<span class="kfr-summary__label">' + esc( I18N.timeLabel || 'Saat' ) + '</span>' +
+				'<span class="kfr-summary__value">' + esc( summary.time || '' ) +
+				( summary.end_time ? ' – ' + esc( summary.end_time ) : '' ) + '</span></div>';
+
+			( summary.items || [] ).forEach( function ( item ) {
+				html += '<div class="kfr-summary__row">' +
+					'<span class="kfr-summary__label">' + esc( item.service ) +
+					'<br><small>' + esc( item.staff ) + '</small></span>' +
+					'<span class="kfr-summary__value">' + esc( item.start ) + ' – ' +
+					esc( item.end ) + '</span></div>';
 			} );
 
-			html += '<div class="kfr-summary">' + rows.map( function ( row ) {
-				return '<div class="kfr-summary__row">' +
-					'<span class="kfr-summary__label">' + esc( row[ 0 ] ) + '</span>' +
-					'<span class="kfr-summary__value">' + esc( row[ 1 ] ) + '</span></div>';
-			} ).join( '' ) + '</div>';
+			if ( summary.price ) {
+				html += '<div class="kfr-summary__row kfr-summary__row--total">' +
+					'<span class="kfr-summary__label">' + esc( I18N.priceLabel || 'Toplam' ) + '</span>' +
+					'<span class="kfr-summary__value">' + esc( summary.price ) + '</span></div>';
+			}
+
+			html += '</div>';
 
 			details.innerHTML = html;
 		}
@@ -1579,7 +1922,7 @@
 
 			if ( branch.phone ) {
 				links += '<a class="kfr-btn kfr-btn--outline" href="tel:' +
-					esc( branch.phone.replace( /\s/g, '' ) ) + '">☎ ' + esc( branch.phone ) + '</a>';
+					esc( branch.phone.replace( /\s/g, '' ) ) + '">' + esc( branch.phone ) + '</a>';
 			}
 
 			if ( branch.whatsapp ) {
@@ -1590,10 +1933,12 @@
 			contact.innerHTML = links;
 		}
 
-		// Başarı bölümünü göster, diğer her şeyi gizle.
-		Array.prototype.forEach.call( this.root.querySelectorAll( '[data-kfr-step]' ), function ( section ) {
-			section.hidden = section.getAttribute( 'data-kfr-step' ) !== 'success';
-		} );
+		Array.prototype.forEach.call(
+			this.root.querySelectorAll( '[data-kfr-step]' ),
+			function ( section ) {
+				section.hidden = section.getAttribute( 'data-kfr-step' ) !== 'success';
+			}
+		);
 
 		var footer = this.$( '[data-kfr-footer]' );
 
@@ -1610,8 +1955,8 @@
 		Array.prototype.forEach.call(
 			this.root.querySelectorAll( '[data-kfr-step-indicator]' ),
 			function ( el ) {
-				el.classList.remove( 'is-active' );
-				el.classList.add( 'is-done' );
+				el.classList.remove( 'kfr-steps__item--active' );
+				el.classList.add( 'kfr-steps__item--done' );
 			}
 		);
 
@@ -1641,7 +1986,7 @@
 	 * Uyarı mesajı gösterir.
 	 *
 	 * @param {string} message Mesaj.
-	 * @param {string} type    error|info|success.
+	 * @param {string} type    error | info | success.
 	 * @return {void}
 	 */
 	Wizard.prototype.showAlert = function ( message, type ) {
@@ -1679,7 +2024,7 @@
 	Wizard.prototype.skeleton = function ( count ) {
 		var html = '';
 
-		for ( var i = 0; i < count; i++ ) {
+		for ( var i = 0; i < Math.max( 1, count ); i++ ) {
 			html += '<div class="kfr-skeleton"></div>';
 		}
 
@@ -1699,9 +2044,9 @@
 
 		var parts = iso.split( '-' );
 		var months = ( CFG.calendar && CFG.calendar.months ) || [];
-		var monthIndex = parseInt( parts[ 1 ], 10 ) - 1;
 
-		return parseInt( parts[ 2 ], 10 ) + ' ' + ( months[ monthIndex ] || '' ) + ' ' + parts[ 0 ];
+		return parseInt( parts[ 2 ], 10 ) + ' ' +
+			( months[ parseInt( parts[ 1 ], 10 ) - 1 ] || '' ) + ' ' + parts[ 0 ];
 	};
 
 	/* =====================================================================

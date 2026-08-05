@@ -523,6 +523,322 @@ final class AvailabilityService {
 	}
 
 	/**
+	 * Sepetteki tüm hizmetlerin arka arkaya sığdığı saatleri döndürür.
+	 *
+	 * Her aday başlangıç saati için sepet kalemleri sırayla yerleştirilir
+	 * ve her kalemin kendi personelinin o alt aralıkta müsait olup
+	 * olmadığı denetlenir. Kalemlerden biri sığmıyorsa o başlangıç saati
+	 * tamamen elenir.
+	 *
+	 * @param array<int, array<string, mixed>> $items Sepet kalemleri (CartService::build çıktısı).
+	 * @param string                           $date  Tarih (Y-m-d).
+	 * @return array<int, array<string, mixed>> Slot listesi.
+	 */
+	public function get_cart_time_slots( array $items, string $date ): array {
+		if ( empty( $items ) ) {
+			return array();
+		}
+
+		$rules = $this->check_date_rules( $date );
+
+		if ( ! $rules['allowed'] ) {
+			return array();
+		}
+
+		$branch_id = $this->settings->branch_id();
+
+		/*
+		 * Her kalem için aday personel listesi. "Fark etmez" (0)
+		 * seçildiyse hizmeti verebilen tüm personel denenir.
+		 */
+		$candidates = array();
+
+		foreach ( $items as $index => $item ) {
+			$staff_id = (int) $item['staff_id'];
+
+			if ( $staff_id > 0 ) {
+				$candidates[ $index ] = array( $staff_id );
+				continue;
+			}
+
+			$ids = array();
+
+			foreach ( $this->staff->get_by_service( (int) $item['service_id'] ) as $member ) {
+				$ids[] = $member->id();
+			}
+
+			if ( empty( $ids ) ) {
+				return array();
+			}
+
+			$candidates[ $index ] = $ids;
+		}
+
+		// İlgili tüm personelin o güne ait meşgul aralıklarını tek seferde çek.
+		$all_staff = array();
+
+		foreach ( $candidates as $ids ) {
+			foreach ( $ids as $id ) {
+				$all_staff[ $id ] = true;
+			}
+		}
+
+		$busy_map = $this->appointments->get_blocking_intervals_range(
+			array_keys( $all_staff ),
+			$date,
+			$date
+		);
+
+		// Personel başına çalışma pencerelerini ve meşgul aralıkları hazırla.
+		$windows = array();
+		$busy    = array();
+
+		foreach ( array_keys( $all_staff ) as $staff_id ) {
+			$windows[ $staff_id ] = $this->schedule->get_working_windows( (int) $staff_id, $date, $branch_id );
+			$busy[ $staff_id ]    = array();
+
+			foreach ( $busy_map[ $staff_id . '|' . $date ] ?? array() as $row ) {
+				$busy[ $staff_id ][] = array(
+					DateTimeHelper::time_to_minutes( substr( (string) $row['start_datetime'], 11, 5 ) ),
+					DateTimeHelper::time_to_minutes( substr( (string) $row['end_datetime'], 11, 5 ) ),
+				);
+			}
+		}
+
+		/**
+		 * Slot adımı (dakika).
+		 *
+		 * @param int $interval Dakika.
+		 */
+		$interval = max( 5, (int) apply_filters( 'kfr_slot_interval', $this->settings->get_int( 'booking.slot_interval', 15 ) ) );
+
+		// Bugün için geçmiş saatler kapatılır.
+		$now_minutes = -1;
+
+		if ( $date === DateTimeHelper::today() ) {
+			$now         = DateTimeHelper::now();
+			$now_minutes = ( (int) $now->format( 'G' ) * 60 ) + (int) $now->format( 'i' );
+		}
+
+		// Salonun o günkü açılış-kapanış aralığı tarama sınırıdır.
+		$branch_window = $this->schedule->get_branch_window( $date, $branch_id );
+
+		if ( null === $branch_window ) {
+			return array();
+		}
+
+		$total = $this->cart_span( $items );
+		$slots = array();
+
+		for (
+			$start = $branch_window['open'];
+			$start + $total <= $branch_window['close'];
+			$start += $interval
+		) {
+			$assignment = $this->assign_cart( $items, $candidates, $windows, $busy, $start );
+
+			$time      = DateTimeHelper::minutes_to_time( $start );
+			$available = ( null !== $assignment ) && $start > $now_minutes;
+
+			$slots[] = array(
+				'time'       => $time,
+				'label'      => $time,
+				'end'        => DateTimeHelper::minutes_to_time( $start + $total ),
+				'available'  => $available,
+				'reason'     => $available ? '' : ( $start <= $now_minutes ? 'past' : 'booked' ),
+				'assignment' => $available ? $assignment : array(),
+				'period'     => $this->period_of( $start ),
+			);
+		}
+
+		/**
+		 * Sepet slot listesini değiştirir.
+		 *
+		 * @param array<int, array<string, mixed>> $slots Slotlar.
+		 * @param string                           $date  Tarih.
+		 * @param array<int, array<string, mixed>> $items Sepet kalemleri.
+		 */
+		return apply_filters( 'kfr_cart_available_slots', $slots, $date, $items );
+	}
+
+	/**
+	 * Sepetin takvimde kapladığı toplam süreyi döndürür.
+	 *
+	 * @param array<int, array<string, mixed>> $items Kalemler.
+	 * @return int Dakika.
+	 */
+	private function cart_span( array $items ): int {
+		$span = 0;
+		$last = count( $items ) - 1;
+
+		foreach ( $items as $index => $item ) {
+			$span += (int) $item['duration'];
+
+			if ( $index < $last ) {
+				$span += (int) $item['buffer_after'];
+			}
+		}
+
+		return $span;
+	}
+
+	/**
+	 * Verilen başlangıç saati için sepete personel ataması dener.
+	 *
+	 * Kalemler sırayla yerleştirilir; her kalem kendi aday personelleri
+	 * arasından o alt aralıkta müsait olan ilkine atanır. Aynı personel
+	 * aynı sepette iki kez üst üste gelemez (kendi kendisiyle çakışma).
+	 *
+	 * @param array<int, array<string, mixed>>   $items      Kalemler.
+	 * @param array<int, int[]>                  $candidates Kalem => aday personel.
+	 * @param array<int, array<int, array{0:int,1:int}>> $windows Personel => çalışma pencereleri.
+	 * @param array<int, array<int, array{0:int,1:int}>> $busy    Personel => meşgul aralıklar.
+	 * @param int                                $start      Başlangıç (dakika).
+	 * @return array<int, int>|null Kalem indeksi => personel kimliği; sığmıyorsa null.
+	 */
+	private function assign_cart(
+		array $items,
+		array $candidates,
+		array $windows,
+		array $busy,
+		int $start
+	): ?array {
+		$assignment = array();
+
+		// Bu sepette daha önce atanmış aralıklar (personel => aralıklar).
+		$taken = array();
+		$cursor = $start;
+
+		foreach ( $items as $index => $item ) {
+			$duration      = (int) $item['duration'];
+			$buffer_before = (int) $item['buffer_before'];
+			$buffer_after  = (int) $item['buffer_after'];
+
+			$slot_start  = $cursor;
+			$slot_end    = $cursor + $duration;
+			$block_start = $slot_start - $buffer_before;
+			$block_end   = $slot_end + $buffer_after;
+
+			$chosen = null;
+
+			foreach ( $candidates[ $index ] as $staff_id ) {
+				$staff_id = (int) $staff_id;
+
+				// Personelin çalışma penceresi bu aralığı kapsamalı.
+				if ( ! $this->fits_in_windows( $windows[ $staff_id ] ?? array(), $block_start, $block_end ) ) {
+					continue;
+				}
+
+				// Mevcut randevularla çakışmamalı.
+				if ( $this->overlaps( $busy[ $staff_id ] ?? array(), $block_start, $block_end ) ) {
+					continue;
+				}
+
+				// Aynı sepette daha önce atanan aralıklarla çakışmamalı.
+				if ( $this->overlaps( $taken[ $staff_id ] ?? array(), $block_start, $block_end ) ) {
+					continue;
+				}
+
+				$chosen = $staff_id;
+				break;
+			}
+
+			if ( null === $chosen ) {
+				return null;
+			}
+
+			$assignment[ $index ]  = $chosen;
+			$taken[ $chosen ][]    = array( $block_start, $block_end );
+
+			$cursor = $slot_end + $buffer_after;
+		}
+
+		return $assignment;
+	}
+
+	/**
+	 * Aralığın çalışma pencerelerinden birine tamamen sığıp sığmadığı.
+	 *
+	 * @param array<int, array{0:int,1:int}> $windows Pencereler.
+	 * @param int                            $start   Başlangıç.
+	 * @param int                            $end     Bitiş.
+	 * @return bool
+	 */
+	private function fits_in_windows( array $windows, int $start, int $end ): bool {
+		foreach ( $windows as $window ) {
+			if ( $start >= $window[0] && $end <= $window[1] ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Aralığın verilen aralıklardan biriyle çakışıp çakışmadığı.
+	 *
+	 * @param array<int, array{0:int,1:int}> $ranges Aralıklar.
+	 * @param int                            $start  Başlangıç.
+	 * @param int                            $end    Bitiş.
+	 * @return bool
+	 */
+	private function overlaps( array $ranges, int $start, int $end ): bool {
+		foreach ( $ranges as $range ) {
+			if ( $start < $range[1] && $end > $range[0] ) {
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	/**
+	 * Sepet için bir ayın uygun günlerini döndürür.
+	 *
+	 * @param array<int, array<string, mixed>> $items Sepet kalemleri.
+	 * @param string                           $month Ay (Y-m).
+	 * @return array<string, bool>
+	 */
+	public function get_cart_month_availability( array $items, string $month ): array {
+		$first = DateTimeHelper::create_from_format( $month . '-01' );
+
+		if ( null === $first || empty( $items ) ) {
+			return array();
+		}
+
+		$days   = (int) $first->format( 't' );
+		$result = array();
+		$min    = $this->get_min_date();
+		$max    = $this->get_max_date();
+
+		for ( $day = 1; $day <= $days; $day++ ) {
+			$date = $first->setDate(
+				(int) $first->format( 'Y' ),
+				(int) $first->format( 'n' ),
+				$day
+			)->format( DateTimeHelper::DATE_FORMAT );
+
+			if ( $date < $min || $date > $max || ! $this->check_date_rules( $date )['allowed'] ) {
+				$result[ $date ] = false;
+				continue;
+			}
+
+			$found = false;
+
+			foreach ( $this->get_cart_time_slots( $items, $date ) as $slot ) {
+				if ( ! empty( $slot['available'] ) ) {
+					$found = true;
+					break;
+				}
+			}
+
+			$result[ $date ] = $found;
+		}
+
+		return $result;
+	}
+
+	/**
 	 * Belirli bir slotun hâlâ uygun olup olmadığını doğrular.
 	 *
 	 * Sihirbazın son adımında, kullanıcı formu doldururken slot başkası

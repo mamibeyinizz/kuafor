@@ -116,14 +116,11 @@ final class Shortcode {
 			&& $settings->get_bool( 'wizard.show_staff_step', true )
 			&& $preselect['staff'] <= 0;
 
-		$theme = in_array( strtolower( (string) $atts['theme'] ), array( 'light', 'dark' ), true )
-			? strtolower( (string) $atts['theme'] )
-			: (string) $settings->get( 'wizard.theme', 'light' );
+		$theme = strtolower( trim( (string) $atts['theme'] ) );
 
-		$accent = sanitize_hex_color( (string) $atts['accent'] );
-		$accent = ( null === $accent || '' === $accent )
-			? (string) $settings->get( 'wizard.primary_color', '#c2185b' )
-			: $accent;
+		if ( ! in_array( $theme, array( 'light', 'dark', 'auto' ), true ) ) {
+			$theme = (string) $settings->get( 'wizard.theme', 'light' );
+		}
 
 		$context = array(
 			'instance_id'  => 'kfr-wizard-' . wp_generate_password( 6, false, false ),
@@ -136,10 +133,7 @@ final class Shortcode {
 			'show_title'   => ( 'no' !== strtolower( (string) $atts['title'] ) ),
 			'heading'      => (string) $atts['heading'],
 			'theme'        => $theme,
-			'accent'       => $accent,
-			'accent_dark'  => $this->darken( $accent, 12 ),
-			'secondary'    => (string) $settings->get( 'wizard.accent_color', '#7c3aed' ),
-			'radius'       => $settings->get_int( 'wizard.radius', 16 ),
+			'max_items'    => \KuaforRandevu\Services\CartService::MAX_ITEMS,
 			'kvkk_text'    => $settings->kvkk_text(),
 			'require_email' => $settings->get_bool( 'wizard.require_email', false ),
 			'require_kvkk' => $settings->get_bool( 'wizard.terms_required', true ),
@@ -171,12 +165,10 @@ final class Shortcode {
 			);
 		}
 
-		if ( $preselect['service'] <= 0 ) {
-			$steps[] = array(
-				'key'   => 'service',
-				'label' => __( 'Hizmet', 'kuafor-randevu' ),
-			);
-		}
+		$steps[] = array(
+			'key'   => 'services',
+			'label' => __( 'Hizmetler', 'kuafor-randevu' ),
+		);
 
 		if ( $show_staff ) {
 			$steps[] = array(
@@ -268,33 +260,4 @@ final class Shortcode {
 		return $bootstrap;
 	}
 
-	/**
-	 * HEX rengi belirtilen oranda koyulaştırır (hover durumu için).
-	 *
-	 * @param string $hex     Renk.
-	 * @param int    $percent Koyulaştırma yüzdesi.
-	 * @return string
-	 */
-	private function darken( string $hex, int $percent ): string {
-		$hex = ltrim( $hex, '#' );
-
-		if ( 3 === strlen( $hex ) ) {
-			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
-		}
-
-		if ( 6 !== strlen( $hex ) ) {
-			return '#' . $hex;
-		}
-
-		$factor = max( 0, min( 100, $percent ) ) / 100;
-		$out    = '#';
-
-		for ( $i = 0; $i < 3; $i++ ) {
-			$value = (int) hexdec( substr( $hex, $i * 2, 2 ) );
-			$value = (int) max( 0, round( $value * ( 1 - $factor ) ) );
-			$out  .= str_pad( dechex( $value ), 2, '0', STR_PAD_LEFT );
-		}
-
-		return $out;
-	}
 }

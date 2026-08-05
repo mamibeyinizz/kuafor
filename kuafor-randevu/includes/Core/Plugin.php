@@ -15,6 +15,7 @@ use KuaforRandevu\Admin\Exporter;
 use KuaforRandevu\Ajax\AdminAjaxController;
 use KuaforRandevu\Ajax\PublicAjaxController;
 use KuaforRandevu\Frontend\Elementor\ElementorLoader;
+use KuaforRandevu\Frontend\ServicesShortcode;
 use KuaforRandevu\Frontend\Shortcode;
 use KuaforRandevu\Notifications\NotificationManager;
 use KuaforRandevu\Repositories\AppointmentRepository;
@@ -28,6 +29,7 @@ use KuaforRandevu\Repositories\ServiceRepository;
 use KuaforRandevu\Repositories\StaffRepository;
 use KuaforRandevu\Services\AvailabilityService;
 use KuaforRandevu\Services\BookingService;
+use KuaforRandevu\Services\CartService;
 use KuaforRandevu\Services\CustomerService;
 use KuaforRandevu\Services\HolidayService;
 use KuaforRandevu\Services\ReportService;
@@ -197,6 +199,14 @@ final class Plugin {
 		);
 
 		$c->set(
+			CartService::class,
+			static fn ( Container $c ) => new CartService(
+				$c->get( ServiceRepository::class ),
+				$c->get( StaffRepository::class )
+			)
+		);
+
+		$c->set(
 			NotificationManager::class,
 			static fn ( Container $c ) => new NotificationManager( $c->get( SettingsService::class ) )
 		);
@@ -210,7 +220,8 @@ final class Plugin {
 				$c->get( AvailabilityService::class ),
 				$c->get( CustomerService::class ),
 				$c->get( SettingsService::class ),
-				$c->get( NotificationManager::class )
+				$c->get( NotificationManager::class ),
+				$c->get( CartService::class )
 			)
 		);
 
@@ -229,6 +240,7 @@ final class Plugin {
 		$c->set( Assets::class, static fn () => new Assets() );
 		$c->set( Cron::class, static fn () => new Cron() );
 		$c->set( Shortcode::class, static fn ( Container $c ) => new Shortcode( $c ) );
+		$c->set( ServicesShortcode::class, static fn ( Container $c ) => new ServicesShortcode( $c ) );
 		$c->set( AdminMenu::class, static fn ( Container $c ) => new AdminMenu( $c ) );
 		$c->set( AdminNotices::class, static fn ( Container $c ) => new AdminNotices( $c ) );
 		$c->set( Exporter::class, static fn ( Container $c ) => new Exporter( $c ) );
@@ -262,6 +274,7 @@ final class Plugin {
 
 		// Kısa kod ve Elementor.
 		$this->get( Shortcode::class )->register();
+		$this->get( ServicesShortcode::class )->register();
 		$this->get( ElementorLoader::class )->register();
 
 		// AJAX uçları — hem panel hem frontend için her istekte bağlanır.

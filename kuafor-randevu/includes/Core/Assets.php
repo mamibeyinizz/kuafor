@@ -33,6 +33,13 @@ final class Assets {
 	private bool $frontend_enqueued = false;
 
 	/**
+	 * Hizmet vitrini varlıkları bu istekte yüklendi mi?
+	 *
+	 * @var bool
+	 */
+	private bool $services_enqueued = false;
+
+	/**
 	 * Kancaları bağlar.
 	 *
 	 * @return void
@@ -48,10 +55,25 @@ final class Assets {
 	 * @return void
 	 */
 	public function register_frontend(): void {
+		// Ortak tasarım belirteçleri — hem sihirbaz hem vitrin kullanır.
+		wp_register_style(
+			'kfr-frontend',
+			KFR_PLUGIN_URL . 'assets/css/frontend.css',
+			array(),
+			KFR_VERSION
+		);
+
 		wp_register_style(
 			'kfr-wizard',
 			KFR_PLUGIN_URL . 'assets/css/wizard.css',
-			array(),
+			array( 'kfr-frontend' ),
+			KFR_VERSION
+		);
+
+		wp_register_style(
+			'kfr-services',
+			KFR_PLUGIN_URL . 'assets/css/services.css',
+			array( 'kfr-frontend' ),
 			KFR_VERSION
 		);
 
@@ -61,6 +83,145 @@ final class Assets {
 			array(),
 			KFR_VERSION,
 			true
+		);
+
+		wp_register_script(
+			'kfr-services',
+			KFR_PLUGIN_URL . 'assets/js/services.js',
+			array(),
+			KFR_VERSION,
+			true
+		);
+
+		/*
+		 * Marka renkleri stil dosyasına inline değişken olarak eklenir.
+		 * Böylece şablonlarda style="" özniteliği kullanılmaz; renk
+		 * ayarı tek bir yerden yönetilir.
+		 */
+		wp_add_inline_style( 'kfr-frontend', $this->build_theme_variables() );
+	}
+
+	/**
+	 * Ayarlardan CSS özel değişkenlerini üretir.
+	 *
+	 * @return string CSS.
+	 */
+	private function build_theme_variables(): string {
+		$settings = SettingsService::instance();
+
+		$primary = sanitize_hex_color( (string) $settings->get( 'wizard.primary_color', '#c2185b' ) );
+		$accent  = sanitize_hex_color( (string) $settings->get( 'wizard.accent_color', '#d4af37' ) );
+		$radius  = $settings->get_int( 'wizard.radius', 14 );
+
+		$rules = array();
+
+		if ( $primary ) {
+			$rules[] = '--kfr-primary:' . $primary;
+			$rules[] = '--kfr-primary-600:' . $this->shade( $primary, -10 );
+			$rules[] = '--kfr-primary-700:' . $this->shade( $primary, -20 );
+			$rules[] = '--kfr-shadow-focus:0 0 0 3px ' . $this->rgba( $primary, 0.16 );
+		}
+
+		if ( $accent ) {
+			$rules[] = '--kfr-accent:' . $accent;
+			$rules[] = '--kfr-accent-deep:' . $this->shade( $accent, -14 );
+		}
+
+		$rules[] = '--kfr-radius-lg:' . max( 0, min( 40, $radius ) ) . 'px';
+
+		return '.kfr-scope{' . implode( ';', $rules ) . '}';
+	}
+
+	/**
+	 * HEX rengi açar veya koyulaştırır.
+	 *
+	 * @param string $hex     Renk.
+	 * @param int    $percent Negatif = koyulaştır, pozitif = açıklaştır.
+	 * @return string
+	 */
+	private function shade( string $hex, int $percent ): string {
+		$hex = ltrim( $hex, '#' );
+
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+
+		if ( 6 !== strlen( $hex ) ) {
+			return '#' . $hex;
+		}
+
+		$factor = max( -100, min( 100, $percent ) ) / 100;
+		$out    = '#';
+
+		for ( $i = 0; $i < 3; $i++ ) {
+			$value = (int) hexdec( substr( $hex, $i * 2, 2 ) );
+
+			$value = $factor < 0
+				? (int) round( $value * ( 1 + $factor ) )
+				: (int) round( $value + ( 255 - $value ) * $factor );
+
+			$out .= str_pad( dechex( max( 0, min( 255, $value ) ) ), 2, '0', STR_PAD_LEFT );
+		}
+
+		return $out;
+	}
+
+	/**
+	 * HEX rengi rgba() gösterimine çevirir.
+	 *
+	 * @param string $hex   Renk.
+	 * @param float  $alpha Saydamlık.
+	 * @return string
+	 */
+	private function rgba( string $hex, float $alpha ): string {
+		$hex = ltrim( $hex, '#' );
+
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+
+		if ( 6 !== strlen( $hex ) ) {
+			return 'rgba(194,24,91,' . $alpha . ')';
+		}
+
+		return sprintf(
+			'rgba(%d,%d,%d,%s)',
+			hexdec( substr( $hex, 0, 2 ) ),
+			hexdec( substr( $hex, 2, 2 ) ),
+			hexdec( substr( $hex, 4, 2 ) ),
+			$alpha
+		);
+	}
+
+	/**
+	 * Hizmet vitrini varlıklarını yükler.
+	 *
+	 * @return void
+	 */
+	public function enqueue_services(): void {
+		if ( $this->services_enqueued ) {
+			return;
+		}
+
+		$this->services_enqueued = true;
+
+		if ( ! wp_style_is( 'kfr-services', 'registered' ) ) {
+			$this->register_frontend();
+		}
+
+		wp_enqueue_style( 'kfr-services' );
+		wp_enqueue_script( 'kfr-services' );
+
+		wp_localize_script(
+			'kfr-services',
+			'KFR_SERVICES',
+			array(
+				/*
+				 * Buton linki verilmediğinde randevu sihirbazına kaydırma
+				 * ve hizmeti ön seçme için kullanılır.
+				 */
+				'wizardSelector' => '[data-kfr-wizard]',
+			)
 		);
 	}
 
@@ -241,6 +402,23 @@ final class Assets {
 			'statusLabel'        => __( 'Durum', 'kuafor-randevu' ),
 			'referenceLabel'     => __( 'Takip Kodu', 'kuafor-randevu' ),
 			'approvalNotice'     => __( 'Randevunuz onay bekleyecek; onaylandığında sizinle iletişime geçilecektir.', 'kuafor-randevu' ),
+
+			// Çoklu hizmet (sepet) akışı.
+			'servicesLabel'      => __( 'Hizmetler', 'kuafor-randevu' ),
+			'appointmentLabel'   => __( 'Randevu', 'kuafor-randevu' ),
+			'cartEmpty'          => __( 'Henüz hizmet seçmediniz.', 'kuafor-randevu' ),
+			'cartRequired'       => __( 'Lütfen en az bir hizmet seçiniz.', 'kuafor-randevu' ),
+			'selectCategory'     => __( 'Lütfen bir kategori seçiniz.', 'kuafor-randevu' ),
+			'remove'             => __( 'Kaldır', 'kuafor-randevu' ),
+			/* translators: %d: azami hizmet sayısı */
+			'maxItems'           => __( 'Tek randevuda en fazla %d hizmet seçebilirsiniz.', 'kuafor-randevu' ),
+			/* translators: %s: toplam süre */
+			'totalDurationHint'  => __( 'Seçtiğiniz hizmetler toplam %s sürecek.', 'kuafor-randevu' ),
+			/* translators: %s: toplam süre */
+			'blockHint'          => __( 'Bu saatten itibaren %s kesintisiz ayırmanız gerekmektedir.', 'kuafor-randevu' ),
+			'minutesShort'       => __( 'dk', 'kuafor-randevu' ),
+			'hoursShort'         => __( 'sa', 'kuafor-randevu' ),
+			'currency'           => (string) SettingsService::instance()->get( 'general.currency', '₺' ),
 		);
 	}
 

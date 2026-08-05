@@ -16,6 +16,7 @@ use KuaforRandevu\Repositories\ServiceRepository;
 use KuaforRandevu\Repositories\StaffRepository;
 use KuaforRandevu\Services\AvailabilityService;
 use KuaforRandevu\Services\BookingService;
+use KuaforRandevu\Services\CartService;
 use KuaforRandevu\Services\SettingsService;
 use KuaforRandevu\Support\Sanitizer;
 use KuaforRandevu\Support\Security;
@@ -49,9 +50,259 @@ final class PublicAjaxController extends AbstractAjaxController {
 				'kfr_get_available_dates' => 'get_available_dates',
 				'kfr_get_time_slots'      => 'get_time_slots',
 				'kfr_create_appointment'  => 'create_appointment',
+
+				// Çoklu hizmet (sepet) akışı.
+				'kfr_cart_validate'       => 'cart_validate',
+				'kfr_cart_dates'          => 'cart_dates',
+				'kfr_cart_slots'          => 'cart_slots',
+				'kfr_cart_create'         => 'cart_create',
 			),
 			true
 		);
+	}
+
+	/* ---------------------------------------------------------------------
+	 * ÇOKLU HİZMET (SEPET) AKIŞI
+	 * ------------------------------------------------------------------ */
+
+	/**
+	 * Sepeti doğrular; toplam süre/ücret ve personel seçeneklerini döndürür.
+	 *
+	 * @return void
+	 */
+	public function cart_validate(): void {
+		$this->verify_nonce();
+
+		$build = $this->build_cart();
+
+		if ( ! empty( $build['errors'] ) ) {
+			$this->fail( 'invalid_cart', (string) reset( $build['errors'] ) );
+		}
+
+		/** @var CartService $cart */
+		$cart = $this->container->get( CartService::class );
+		/** @var StaffRepository $staff_repo */
+		$staff_repo = $this->container->get( StaffRepository::class );
+		/** @var SettingsService $settings */
+		$settings = $this->container->get( SettingsService::class );
+
+		$allow_any = $settings->get_bool( 'booking.auto_assign_staff', true );
+
+		// Her kalem için seçilebilecek personel listesi.
+		$options = array();
+
+		foreach ( $build['items'] as $index => $item ) {
+			$people = array();
+
+			foreach ( $staff_repo->get_by_service( (int) $item['service_id'] ) as $member ) {
+				$people[] = array(
+					'id'        => $member->id(),
+					'name'      => $member->full_name(),
+					'title'     => (string) $member->get( 'title' ),
+					'specialty' => (string) $member->get( 'specialty' ),
+					'photo'     => $member->photo_url( 'thumbnail' ),
+					'initials'  => $member->initials(),
+				);
+			}
+
+			$options[] = array(
+				'index'      => $index,
+				'service_id' => (int) $item['service_id'],
+				'name'       => (string) $item['service_name'],
+				'duration'   => (int) $item['duration'],
+				'staff'      => $people,
+				'allowAny'   => $allow_any || count( $people ) > 1,
+			);
+		}
+
+		$this->success(
+			array(
+				'summary' => $cart->summarize( $build['items'] ),
+				'options' => $options,
+			)
+		);
+	}
+
+	/**
+	 * Sepet için bir ayın uygun günlerini döndürür.
+	 *
+	 * @return void
+	 */
+	public function cart_dates(): void {
+		$this->verify_nonce();
+
+		$build = $this->build_cart();
+
+		if ( ! empty( $build['errors'] ) ) {
+			$this->fail( 'invalid_cart', (string) reset( $build['errors'] ) );
+		}
+
+		$month = Sanitizer::text( $this->request(), 'month' );
+
+		if ( 1 !== preg_match( '/^\d{4}-(0[1-9]|1[0-2])$/', $month ) ) {
+			$month = substr( \KuaforRandevu\Support\DateTimeHelper::today(), 0, 7 );
+		}
+
+		/** @var AvailabilityService $availability */
+		$availability = $this->container->get( AvailabilityService::class );
+
+		$this->success(
+			array(
+				'dates'   => $availability->get_cart_month_availability( $build['items'], $month ),
+				'minDate' => $availability->get_min_date(),
+				'maxDate' => $availability->get_max_date(),
+				'month'   => $month,
+			)
+		);
+	}
+
+	/**
+	 * Sepet için saat ızgarasını döndürür.
+	 *
+	 * @return void
+	 */
+	public function cart_slots(): void {
+		$this->verify_nonce();
+
+		$build = $this->build_cart();
+
+		if ( ! empty( $build['errors'] ) ) {
+			$this->fail( 'invalid_cart', (string) reset( $build['errors'] ) );
+		}
+
+		$date = Sanitizer::date( $this->request(), 'date' );
+
+		if ( '' === $date ) {
+			$this->fail( 'invalid_date', __( 'Lütfen bir tarih seçiniz.', 'kuafor-randevu' ) );
+		}
+
+		/** @var AvailabilityService $availability */
+		$availability = $this->container->get( AvailabilityService::class );
+
+		$check = $availability->check_date_rules( $date );
+
+		if ( ! $check['allowed'] ) {
+			$this->success(
+				array(
+					'slots'  => array(),
+					'reason' => $check['reason'],
+				)
+			);
+		}
+
+		$slots = $availability->get_cart_time_slots( $build['items'], $date );
+
+		// Personel ataması istemciye sızdırılmaz; sunucuda yeniden hesaplanır.
+		foreach ( $slots as $index => $slot ) {
+			unset( $slots[ $index ]['assignment'] );
+		}
+
+		$this->success(
+			array(
+				'slots'  => array_values( $slots ),
+				'reason' => '',
+			)
+		);
+	}
+
+	/**
+	 * Sepet randevusunu oluşturur.
+	 *
+	 * @return void
+	 */
+	public function cart_create(): void {
+		$this->verify_nonce();
+
+		$build = $this->build_cart();
+
+		if ( ! empty( $build['errors'] ) ) {
+			$this->fail( 'invalid_cart', (string) reset( $build['errors'] ) );
+		}
+
+		$request = $this->request();
+
+		$payload = array(
+			'date'         => Sanitizer::date( $request, 'date' ),
+			'time'         => Sanitizer::time( $request, 'time' ),
+			'first_name'   => Sanitizer::text( $request, 'first_name' ),
+			'last_name'    => Sanitizer::text( $request, 'last_name' ),
+			'phone'        => Sanitizer::phone_field( $request, 'phone' ),
+			'email'        => Sanitizer::email( $request, 'email' ),
+			'note'         => Sanitizer::textarea( $request, 'note' ),
+			'kvkk_consent' => Sanitizer::bool( $request, 'kvkk_consent' ),
+		);
+
+		/** @var BookingService $booking */
+		$booking = $this->container->get( BookingService::class );
+
+		$result = $booking->create_cart( $payload, $build['items'], array(), 'frontend' );
+
+		if ( ! $result['success'] ) {
+			$this->fail(
+				$result['code'],
+				$result['message'],
+				$result['errors'],
+				'slot_taken' === $result['code'] ? 409 : 400
+			);
+		}
+
+		/** @var BranchRepository $branches */
+		$branches = $this->container->get( BranchRepository::class );
+		/** @var SettingsService $settings */
+		$settings = $this->container->get( SettingsService::class );
+
+		$branch = $branches->get_or_default( $this->resolve_branch_id() );
+
+		$success_message = (string) $settings->get( 'wizard.success_message', '' );
+
+		if ( '' === trim( $success_message ) ) {
+			$success_message = $settings->get_bool( 'booking.require_admin_approval', true )
+				? __( 'Randevu talebiniz alınmıştır. Onaylandığında sizinle iletişime geçilecektir.', 'kuafor-randevu' )
+				: __( 'Randevunuz oluşturulmuştur. Sizi aramızda görmekten mutluluk duyacağız.', 'kuafor-randevu' );
+		}
+
+		$this->success(
+			array(
+				'summary' => $booking->build_group_summary( $result['group'] ),
+				'message' => $success_message,
+				'branch'  => array(
+					'name'     => (string) $branch->get( 'name' ),
+					'phone'    => \KuaforRandevu\Support\Formatter::phone( (string) $branch->get( 'phone' ) ),
+					'whatsapp' => $branch->whatsapp_url(),
+					'address'  => (string) $branch->get( 'address' ),
+				),
+			)
+		);
+	}
+
+	/**
+	 * İstekteki ham sepet verisini doğrulanmış kalemlere çevirir.
+	 *
+	 * Beklenen biçim: items[0][service_id], items[0][staff_id], …
+	 *
+	 * @return array{items: array<int, array<string, mixed>>, errors: string[]}
+	 */
+	private function build_cart(): array {
+		$request = $this->request();
+		$raw     = isset( $request['items'] ) && is_array( $request['items'] ) ? $request['items'] : array();
+
+		$entries = array();
+
+		foreach ( $raw as $entry ) {
+			if ( ! is_array( $entry ) ) {
+				continue;
+			}
+
+			$entries[] = array(
+				'service_id' => Sanitizer::int( $entry, 'service_id', 0, 0 ),
+				'staff_id'   => Sanitizer::int( $entry, 'staff_id', 0, 0 ),
+			);
+		}
+
+		/** @var CartService $cart */
+		$cart = $this->container->get( CartService::class );
+
+		return $cart->build( $entries );
 	}
 
 	/**

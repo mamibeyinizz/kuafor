@@ -1,0 +1,730 @@
+/**
+ * Kuaför Randevu — [krs_services] hizmet vitrini
+ *
+ * Metodoloji: BEM. Blok: .krs-services / .krs-card
+ * Bağımlılık: frontend.css (tasarım belirteçleri)
+ *
+ * Sayısal seçenekler (sütun, yarıçap, boşluk, gölge) önceden tanımlı
+ * değiştirici sınıflarla uygulanır — şablonda hiç inline CSS yoktur.
+ */
+
+/* ==========================================================================
+   1. Blok
+   ========================================================================== */
+
+.krs-services {
+	display: block;
+	width: 100%;
+}
+
+.krs-services__header {
+	text-align: center;
+	max-width: 640px;
+	margin: 0 auto var(--kfr-space-10);
+}
+
+.krs-services__eyebrow {
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-semibold);
+	letter-spacing: var(--kfr-tracking-wide);
+	text-transform: uppercase;
+	color: var(--kfr-primary);
+	margin-bottom: var(--kfr-space-2);
+}
+
+.krs-services__title {
+	font-size: var(--kfr-size-3xl);
+	font-weight: var(--kfr-weight-bold);
+	line-height: var(--kfr-leading-tight);
+	letter-spacing: var(--kfr-tracking-tight);
+	color: var(--kfr-text);
+}
+
+.krs-services__intro {
+	margin-top: var(--kfr-space-3);
+	font-size: var(--kfr-size-base);
+	color: var(--kfr-text-muted);
+}
+
+.krs-services__grid {
+	display: grid;
+	gap: var(--krs-gap, var(--kfr-space-6));
+	align-items: stretch;
+}
+
+.krs-services__empty {
+	padding: var(--kfr-space-12) var(--kfr-space-6);
+	text-align: center;
+	color: var(--kfr-text-subtle);
+	background: var(--kfr-surface-alt);
+	border: 1px dashed var(--kfr-border-strong);
+	border-radius: var(--kfr-radius);
+}
+
+/* ==========================================================================
+   2. Kart — temel yapı (tüm şablonlarda ortak iskelet)
+   ========================================================================== */
+
+.krs-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	background: var(--kfr-surface);
+	border: 1px solid var(--kfr-border);
+	border-radius: var(--krs-radius, var(--kfr-radius-lg));
+	overflow: hidden;
+	transition:
+		transform var(--kfr-normal) var(--kfr-ease-out),
+		box-shadow var(--kfr-normal) var(--kfr-ease),
+		border-color var(--kfr-normal) var(--kfr-ease);
+}
+
+.krs-card__media {
+	position: relative;
+	aspect-ratio: 4 / 3;
+	overflow: hidden;
+	background: linear-gradient(135deg, var(--kfr-secondary), var(--kfr-primary-tint));
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.krs-card__image {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: transform var(--kfr-slow) var(--kfr-ease-out);
+}
+
+.krs-card__placeholder {
+	font-size: var(--kfr-size-3xl);
+	font-weight: var(--kfr-weight-bold);
+	color: var(--kfr-primary);
+	opacity: 0.32;
+}
+
+.krs-card__category {
+	position: absolute;
+	top: var(--kfr-space-3);
+	left: var(--kfr-space-3);
+	padding: 4px 10px;
+	border-radius: var(--kfr-radius-pill);
+	background: rgba(255, 255, 255, 0.94);
+	color: var(--kfr-text);
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-semibold);
+	backdrop-filter: blur(6px);
+	box-shadow: var(--kfr-shadow-xs);
+}
+
+.krs-card__category--inline {
+	position: static;
+	display: inline-block;
+	margin-bottom: var(--kfr-space-2);
+	background: var(--kfr-primary-tint);
+	color: var(--kfr-primary);
+	box-shadow: none;
+	backdrop-filter: none;
+}
+
+.krs-card__ribbon {
+	position: absolute;
+	top: var(--kfr-space-3);
+	right: var(--kfr-space-3);
+	padding: 4px 10px;
+	border-radius: var(--kfr-radius-pill);
+	background: var(--kfr-danger);
+	color: #fff;
+	font-size: var(--kfr-size-xs);
+	font-weight: var(--kfr-weight-bold);
+	letter-spacing: 0.02em;
+}
+
+.krs-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kfr-space-2);
+	padding: var(--krs-pad, var(--kfr-space-6));
+	flex: 1;
+}
+
+.krs-card__name {
+	font-size: var(--kfr-size-lg);
+	font-weight: var(--kfr-weight-semibold);
+	line-height: var(--kfr-leading-tight);
+	letter-spacing: var(--kfr-tracking-tight);
+	color: var(--kfr-text);
+}
+
+.krs-card__text {
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-muted);
+	line-height: var(--kfr-leading);
+}
+
+.krs-card__staff {
+	font-size: var(--kfr-size-xs);
+	color: var(--kfr-text-subtle);
+}
+
+.krs-card__meta {
+	display: flex;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: var(--kfr-space-3);
+	margin-top: auto;
+	padding-top: var(--kfr-space-3);
+}
+
+.krs-card__duration {
+	font-size: var(--kfr-size-sm);
+	color: var(--kfr-text-muted);
+	white-space: nowrap;
+}
+
+.krs-card__duration::before {
+	content: "";
+	display: inline-block;
+	width: 12px;
+	height: 12px;
+	margin-right: 6px;
+	vertical-align: -1px;
+	border: 1.5px solid currentColor;
+	border-radius: 50%;
+	border-top-color: transparent;
+	opacity: 0.7;
+}
+
+.krs-card__price {
+	font-size: var(--kfr-size-lg);
+	font-weight: var(--kfr-weight-bold);
+	color: var(--kfr-primary);
+	white-space: nowrap;
+}
+
+.krs-card__price-old {
+	display: inline-block;
+	margin-right: 6px;
+	font-size: var(--kfr-size-sm);
+	font-weight: var(--kfr-weight-medium);
+	color: var(--kfr-text-subtle);
+}
+
+.krs-card__button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	margin-top: var(--kfr-space-4);
+	padding: 12px var(--kfr-space-5);
+	border: 1px solid var(--kfr-primary);
+	border-radius: var(--kfr-radius-pill);
+	background: var(--kfr-primary);
+	color: #fff;
+	font-size: var(--kfr-size-base);
+	font-weight: var(--kfr-weight-semibold);
+	text-align: center;
+	text-decoration: none;
+	transition:
+		background var(--kfr-fast) var(--kfr-ease),
+		border-color var(--kfr-fast) var(--kfr-ease),
+		transform var(--kfr-fast) var(--kfr-ease),
+		box-shadow var(--kfr-fast) var(--kfr-ease);
+}
+
+.krs-card__button:hover,
+.krs-card__button:focus {
+	background: var(--kfr-primary-600);
+	border-color: var(--kfr-primary-600);
+	color: #fff;
+	box-shadow: var(--kfr-shadow-md);
+}
+
+.krs-card__button:active {
+	transform: translateY(1px);
+}
+
+/* ==========================================================================
+   3. ŞABLON 1 — Premium Card
+   Büyük görsel, yumuşak gölge, fiyat vurgulu.
+   ========================================================================== */
+
+.krs-services--tpl-premium-card .krs-card {
+	border-color: transparent;
+	box-shadow: var(--krs-shadow, var(--kfr-shadow-md));
+}
+
+.krs-services--tpl-premium-card .krs-card__media {
+	aspect-ratio: 3 / 2;
+}
+
+.krs-services--tpl-premium-card .krs-card__media::after {
+	content: "";
+	position: absolute;
+	inset: auto 0 0 0;
+	height: 45%;
+	background: linear-gradient(to top, rgba(31, 41, 55, 0.28), transparent);
+	pointer-events: none;
+}
+
+.krs-services--tpl-premium-card .krs-card__name {
+	font-size: var(--kfr-size-xl);
+}
+
+.krs-services--tpl-premium-card .krs-card__meta {
+	border-top: 1px solid var(--kfr-border);
+}
+
+.krs-services--tpl-premium-card .krs-card__price {
+	font-size: var(--kfr-size-xl);
+}
+
+/* ==========================================================================
+   4. ŞABLON 2 — Minimal Grid
+   Görselsiz, çizgi tabanlı, fiyat listesi görünümü.
+   ========================================================================== */
+
+.krs-services--tpl-minimal-grid .krs-services__grid {
+	gap: 0;
+	border-top: 1px solid var(--kfr-border);
+}
+
+.krs-services--tpl-minimal-grid .krs-card {
+	flex-direction: row;
+	align-items: center;
+	border: none;
+	border-bottom: 1px solid var(--kfr-border);
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	overflow: visible;
+}
+
+.krs-services--tpl-minimal-grid .krs-card__media {
+	flex: 0 0 72px;
+	width: 72px;
+	aspect-ratio: 1;
+	margin-right: var(--kfr-space-4);
+	border-radius: var(--kfr-radius-sm);
+	overflow: hidden;
+}
+
+.krs-services--tpl-minimal-grid .krs-card__category {
+	position: static;
+	display: none;
+}
+
+.krs-services--tpl-minimal-grid .krs-card__ribbon {
+	position: static;
+	display: inline-block;
+	margin-left: var(--kfr-space-2);
+	vertical-align: middle;
+}
+
+.krs-services--tpl-minimal-grid .krs-card__body {
+	flex-direction: row;
+	align-items: center;
+	gap: var(--kfr-space-4);
+	padding-left: 0;
+	padding-right: 0;
+	flex-wrap: wrap;
+}
+
+.krs-services--tpl-minimal-grid .krs-card__name {
+	flex: 1;
+	min-width: 160px;
+	font-size: var(--kfr-size-md);
+	font-weight: var(--kfr-weight-medium);
+}
+
+/* Ad ile fiyat arasında noktalı ayraç — klasik menü/fiyat listesi hissi */
+.krs-services--tpl-minimal-grid .krs-card__name::after {
+	content: "";
+	display: block;
+	margin-top: 6px;
+	border-bottom: 1px dotted var(--kfr-border-strong);
+}
+
+.krs-services--tpl-minimal-grid .krs-card__text {
+	flex-basis: 100%;
+	order: 10;
+	margin-top: calc(var(--kfr-space-2) * -1);
+}
+
+.krs-services--tpl-minimal-grid .krs-card__meta {
+	margin-top: 0;
+	padding-top: 0;
+	gap: var(--kfr-space-5);
+	flex: 0 0 auto;
+}
+
+.krs-services--tpl-minimal-grid .krs-card__price {
+	font-size: var(--kfr-size-md);
+	color: var(--kfr-text);
+}
+
+.krs-services--tpl-minimal-grid .krs-card__button {
+	width: auto;
+	margin-top: 0;
+	padding: 8px var(--kfr-space-4);
+	background: transparent;
+	color: var(--kfr-primary);
+	font-size: var(--kfr-size-sm);
+}
+
+.krs-services--tpl-minimal-grid .krs-card__button:hover,
+.krs-services--tpl-minimal-grid .krs-card__button:focus {
+	background: var(--kfr-primary);
+	color: #fff;
+}
+
+/* Minimal şablonda kart yükselme efekti yerine satır vurgusu kullanılır */
+.krs-services--tpl-minimal-grid .krs-card:hover {
+	transform: none;
+	box-shadow: none;
+	background: var(--kfr-surface-alt);
+}
+
+/* ==========================================================================
+   5. ŞABLON 3 — Luxury Beauty
+   Altın çerçeve, serif başlık, koyu degrade görsel.
+   ========================================================================== */
+
+.krs-services--tpl-luxury-beauty .krs-card {
+	border: 1px solid var(--kfr-accent-soft);
+	background: var(--kfr-surface);
+	box-shadow: var(--krs-shadow, var(--kfr-shadow-sm));
+}
+
+/* İnce altın iç çerçeve */
+.krs-services--tpl-luxury-beauty .krs-card::before {
+	content: "";
+	position: absolute;
+	inset: 6px;
+	border: 1px solid var(--kfr-accent);
+	border-radius: calc(var(--krs-radius, var(--kfr-radius-lg)) - 6px);
+	opacity: 0.28;
+	pointer-events: none;
+	transition: opacity var(--kfr-normal) var(--kfr-ease);
+	z-index: 2;
+}
+
+.krs-services--tpl-luxury-beauty .krs-card:hover::before {
+	opacity: 0.65;
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__media {
+	aspect-ratio: 1;
+	margin: 6px 6px 0;
+	border-radius: calc(var(--krs-radius, var(--kfr-radius-lg)) - 8px)
+		calc(var(--krs-radius, var(--kfr-radius-lg)) - 8px) 0 0;
+	overflow: hidden;
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__media::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(to top, rgba(31, 41, 55, 0.55), rgba(31, 41, 55, 0.05) 55%);
+	pointer-events: none;
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__category {
+	top: auto;
+	bottom: var(--kfr-space-3);
+	left: var(--kfr-space-4);
+	z-index: 3;
+	background: transparent;
+	color: #fff;
+	box-shadow: none;
+	backdrop-filter: none;
+	padding: 0;
+	font-size: var(--kfr-size-xs);
+	letter-spacing: var(--kfr-tracking-wide);
+	text-transform: uppercase;
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__body {
+	align-items: center;
+	text-align: center;
+	padding-top: var(--kfr-space-5);
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__name {
+	font-family: var(--kfr-font-display);
+	font-size: var(--kfr-size-2xl);
+	font-weight: var(--kfr-weight-medium);
+	letter-spacing: 0;
+}
+
+/* Başlık altında altın ayraç */
+.krs-services--tpl-luxury-beauty .krs-card__name::after {
+	content: "";
+	display: block;
+	width: 36px;
+	height: 1px;
+	margin: var(--kfr-space-3) auto 0;
+	background: var(--kfr-accent);
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__text {
+	text-align: center;
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__meta {
+	justify-content: center;
+	gap: var(--kfr-space-6);
+	border-top: none;
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__price {
+	font-family: var(--kfr-font-display);
+	font-size: var(--kfr-size-xl);
+	color: var(--kfr-accent-deep);
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__button {
+	background: transparent;
+	border-color: var(--kfr-accent);
+	color: var(--kfr-accent-deep);
+	letter-spacing: var(--kfr-tracking-wide);
+	text-transform: uppercase;
+	font-size: var(--kfr-size-xs);
+}
+
+.krs-services--tpl-luxury-beauty .krs-card__button:hover,
+.krs-services--tpl-luxury-beauty .krs-card__button:focus {
+	background: var(--kfr-accent);
+	border-color: var(--kfr-accent);
+	color: #fff;
+}
+
+/* ==========================================================================
+   6. Değiştirici: sütun sayısı
+   ========================================================================== */
+
+/* Mobil öncelikli: taban değer mobil sütun sayısıdır. */
+.krs-services--mcols-1 .krs-services__grid { grid-template-columns: 1fr; }
+.krs-services--mcols-2 .krs-services__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.krs-services--mcols-3 .krs-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (min-width: 600px) {
+	.krs-services--cols-1 .krs-services__grid { grid-template-columns: 1fr; }
+	.krs-services--cols-2 .krs-services__grid,
+	.krs-services--cols-3 .krs-services__grid,
+	.krs-services--cols-4 .krs-services__grid,
+	.krs-services--cols-5 .krs-services__grid,
+	.krs-services--cols-6 .krs-services__grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+@media (min-width: 900px) {
+	.krs-services--cols-3 .krs-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.krs-services--cols-4 .krs-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.krs-services--cols-5 .krs-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+	.krs-services--cols-6 .krs-services__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1200px) {
+	.krs-services--cols-4 .krs-services__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.krs-services--cols-5 .krs-services__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+	.krs-services--cols-6 .krs-services__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+
+/* Minimal Grid her zaman tek sütundur (liste görünümü). */
+.krs-services--tpl-minimal-grid .krs-services__grid {
+	grid-template-columns: 1fr !important;
+}
+
+/* ==========================================================================
+   7. Değiştirici: köşe yarıçapı · boşluk · gölge
+   ========================================================================== */
+
+.krs-services--radius-0  { --krs-radius: 0; }
+.krs-services--radius-4  { --krs-radius: 4px; }
+.krs-services--radius-8  { --krs-radius: 8px; }
+.krs-services--radius-12 { --krs-radius: 12px; }
+.krs-services--radius-16 { --krs-radius: 16px; }
+.krs-services--radius-20 { --krs-radius: 20px; }
+.krs-services--radius-24 { --krs-radius: 24px; }
+.krs-services--radius-28 { --krs-radius: 28px; }
+.krs-services--radius-32 { --krs-radius: 32px; }
+.krs-services--radius-40 { --krs-radius: 40px; }
+
+.krs-services--pad-0  { --krs-pad: 0; }
+.krs-services--pad-8  { --krs-pad: 8px; }
+.krs-services--pad-16 { --krs-pad: 16px; }
+.krs-services--pad-24 { --krs-pad: 24px; }
+.krs-services--pad-32 { --krs-pad: 32px; }
+.krs-services--pad-40 { --krs-pad: 40px; }
+.krs-services--pad-48 { --krs-pad: 48px; }
+.krs-services--pad-64 { --krs-pad: 64px; }
+.krs-services--pad-80 { --krs-pad: 80px; }
+
+.krs-services--gap-0   { --krs-gap: 0; }
+.krs-services--gap-8   { --krs-gap: 8px; }
+.krs-services--gap-16  { --krs-gap: 16px; }
+.krs-services--gap-24  { --krs-gap: 24px; }
+.krs-services--gap-32  { --krs-gap: 32px; }
+.krs-services--gap-48  { --krs-gap: 48px; }
+.krs-services--gap-64  { --krs-gap: 64px; }
+.krs-services--gap-80  { --krs-gap: 80px; }
+.krs-services--gap-120 { --krs-gap: 120px; }
+
+.krs-services--shadow-none   { --krs-shadow: none; }
+.krs-services--shadow-soft   { --krs-shadow: var(--kfr-shadow-sm); }
+.krs-services--shadow-medium { --krs-shadow: var(--kfr-shadow-md); }
+.krs-services--shadow-strong { --krs-shadow: var(--kfr-shadow-lg); }
+
+.krs-services--shadow-none .krs-card   { box-shadow: none; }
+.krs-services--shadow-soft .krs-card   { box-shadow: var(--kfr-shadow-sm); }
+.krs-services--shadow-medium .krs-card { box-shadow: var(--kfr-shadow-md); }
+.krs-services--shadow-strong .krs-card { box-shadow: var(--kfr-shadow-lg); }
+
+/* Görselsiz kullanımda medya alanı hiç oluşturulmaz (şablon tarafında da) */
+.krs-services--no-image .krs-card__media {
+	display: none;
+}
+
+/* ==========================================================================
+   8. Değiştirici: hover efektleri
+   ========================================================================== */
+
+.krs-services--hover-lift .krs-card:hover {
+	transform: translateY(-6px);
+	box-shadow: var(--kfr-shadow-xl);
+	border-color: var(--kfr-primary-tint-strong);
+}
+
+.krs-services--hover-zoom .krs-card:hover .krs-card__image {
+	transform: scale(1.08);
+}
+
+.krs-services--hover-zoom .krs-card:hover {
+	box-shadow: var(--kfr-shadow-lg);
+}
+
+.krs-services--hover-glow .krs-card:hover {
+	border-color: var(--kfr-primary);
+	box-shadow:
+		0 0 0 1px var(--kfr-primary),
+		0 12px 32px rgba(194, 24, 91, 0.18);
+}
+
+.krs-services--tpl-luxury-beauty.krs-services--hover-glow .krs-card:hover {
+	border-color: var(--kfr-accent);
+	box-shadow:
+		0 0 0 1px var(--kfr-accent),
+		0 12px 32px rgba(212, 175, 55, 0.24);
+}
+
+.krs-services--hover-none .krs-card:hover {
+	transform: none;
+}
+
+/* ==========================================================================
+   9. Değiştirici: giriş animasyonları
+   ========================================================================== */
+
+@keyframes krs-fade {
+	from { opacity: 0; }
+	to { opacity: 1; }
+}
+
+@keyframes krs-fade-up {
+	from { opacity: 0; transform: translateY(18px); }
+	to { opacity: 1; transform: none; }
+}
+
+@keyframes krs-scale {
+	from { opacity: 0; transform: scale(0.94); }
+	to { opacity: 1; transform: none; }
+}
+
+.krs-services--anim-fade .krs-card {
+	animation: krs-fade var(--kfr-slow) var(--kfr-ease-out) both;
+}
+
+.krs-services--anim-fade-up .krs-card {
+	animation: krs-fade-up var(--kfr-slow) var(--kfr-ease-out) both;
+}
+
+.krs-services--anim-scale .krs-card {
+	animation: krs-scale var(--kfr-slow) var(--kfr-ease-out) both;
+}
+
+/* Kademeli gecikme — kartlar sırayla belirir */
+.krs-card--delay-0  { animation-delay: 0ms; }
+.krs-card--delay-1  { animation-delay: 60ms; }
+.krs-card--delay-2  { animation-delay: 120ms; }
+.krs-card--delay-3  { animation-delay: 180ms; }
+.krs-card--delay-4  { animation-delay: 240ms; }
+.krs-card--delay-5  { animation-delay: 300ms; }
+.krs-card--delay-6  { animation-delay: 360ms; }
+.krs-card--delay-7  { animation-delay: 420ms; }
+.krs-card--delay-8  { animation-delay: 480ms; }
+.krs-card--delay-9  { animation-delay: 540ms; }
+.krs-card--delay-10 { animation-delay: 600ms; }
+.krs-card--delay-11 { animation-delay: 660ms; }
+
+/* Animasyon kapalıysa gecikmeler de devre dışı kalmalı */
+.krs-services--anim-none .krs-card {
+	animation: none;
+}
+
+/* ==========================================================================
+   10. Duyarlılık ince ayarları
+   ========================================================================== */
+
+@media (max-width: 599px) {
+	.krs-services__title {
+		font-size: var(--kfr-size-2xl);
+	}
+
+	.krs-services__header {
+		margin-bottom: var(--kfr-space-6);
+	}
+
+	/* Mobilde iç boşluk hiçbir zaman 24px'i aşmasın */
+	.krs-card__body {
+		padding: min(var(--krs-pad, var(--kfr-space-6)), var(--kfr-space-6));
+	}
+
+	.krs-services--tpl-minimal-grid .krs-card__body {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: var(--kfr-space-2);
+	}
+
+	.krs-services--tpl-minimal-grid .krs-card__meta {
+		width: 100%;
+		justify-content: space-between;
+	}
+
+	.krs-services--tpl-minimal-grid .krs-card__name::after {
+		display: none;
+	}
+
+	.krs-services--tpl-minimal-grid .krs-card__button {
+		width: 100%;
+		margin-top: var(--kfr-space-2);
+		border-color: var(--kfr-border-strong);
+	}
+
+	.krs-services--tpl-luxury-beauty .krs-card__name {
+		font-size: var(--kfr-size-xl);
+	}
+}
+
+/* Yazdırma: gölge ve buton gereksizdir */
+@media print {
+	.krs-card {
+		box-shadow: none !important;
+		break-inside: avoid;
+	}
+
+	.krs-card__button {
+		display: none !important;
+	}
+}
