@@ -1,0 +1,19 @@
+# Bağımlılıklar
+/kuafor-randevu/vendor/
+/kuafor-randevu/node_modules/
+
+# Derleme çıktıları
+*.zip
+*.tar.gz
+
+# Araç önbellekleri
+.phpcs-cache
+.phpunit.result.cache
+
+# Editör / işletim sistemi
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*~

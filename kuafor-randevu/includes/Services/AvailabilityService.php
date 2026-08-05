@@ -65,6 +65,16 @@ final class AvailabilityService {
 	private StaffRepository $staff;
 
 	/**
+	 * İstek ömrü boyunca geçerli meşgul aralık önbelleği.
+	 *
+	 * Anahtar: "staffId|date". Ay görünümü hesaplanırken tek toplu
+	 * sorguyla doldurulur; böylece gün başına ayrı sorgu atılmaz.
+	 *
+	 * @var array<string, array<int, array{start_datetime: string, end_datetime: string}>>|null
+	 */
+	private ?array $interval_cache = null;
+
+	/**
 	 * Kurucu.
 	 *
 	 * @param SettingsService       $settings     Ayarlar.
@@ -214,6 +224,17 @@ final class AvailabilityService {
 		$min = $this->get_min_date();
 		$max = $this->get_max_date();
 
+		/*
+		 * Ayın tamamındaki dolu aralıkları tek sorguda çek. Aksi hâlde
+		 * her gün × her personel için ayrı sorgu atılırdı.
+		 */
+		$this->prime_interval_cache(
+			$staff_id,
+			$service_id,
+			$first->format( 'Y-m-01' ),
+			$first->format( 'Y-m-t' )
+		);
+
 		for ( $day = 1; $day <= $days; $day++ ) {
 			$date = $first->setDate(
 				(int) $first->format( 'Y' ),
@@ -237,7 +258,55 @@ final class AvailabilityService {
 			$result[ $date ] = $this->has_any_slot( $staff_id, $service_id, $date );
 		}
 
+		$this->interval_cache = null;
+
 		return $result;
+	}
+
+	/**
+	 * Bir tarih aralığı için meşgul aralık önbelleğini doldurur.
+	 *
+	 * @param int    $staff_id   Personel kimliği (0 = hizmeti veren tüm personel).
+	 * @param int    $service_id Hizmet kimliği.
+	 * @param string $from       Başlangıç tarihi.
+	 * @param string $to         Bitiş tarihi.
+	 * @return void
+	 */
+	private function prime_interval_cache( int $staff_id, int $service_id, string $from, string $to ): void {
+		$staff_ids = array();
+
+		if ( $staff_id > 0 ) {
+			$staff_ids[] = $staff_id;
+		} else {
+			foreach ( $this->staff->get_by_service( $service_id ) as $member ) {
+				$staff_ids[] = $member->id();
+			}
+		}
+
+		if ( empty( $staff_ids ) ) {
+			$this->interval_cache = array();
+
+			return;
+		}
+
+		$this->interval_cache = $this->appointments->get_blocking_intervals_range( $staff_ids, $from, $to );
+	}
+
+	/**
+	 * Personelin belirli gündeki meşgul aralıklarını döndürür.
+	 *
+	 * Önbellek doluysa oradan okur, aksi hâlde tek günlük sorgu atar.
+	 *
+	 * @param int    $staff_id Personel kimliği.
+	 * @param string $date     Tarih.
+	 * @return array<int, array{start_datetime: string, end_datetime: string}>
+	 */
+	private function get_busy_intervals( int $staff_id, string $date ): array {
+		if ( null !== $this->interval_cache ) {
+			return $this->interval_cache[ $staff_id . '|' . $date ] ?? array();
+		}
+
+		return $this->appointments->get_blocking_intervals( $staff_id, $date, 0 );
 	}
 
 	/**
@@ -372,7 +441,7 @@ final class AvailabilityService {
 		// Mevcut randevuları dakika aralıklarına çevir.
 		$busy = array();
 
-		foreach ( $this->appointments->get_blocking_intervals( $staff_id, $date, 0 ) as $interval_row ) {
+		foreach ( $this->get_busy_intervals( $staff_id, $date ) as $interval_row ) {
 			$busy[] = array(
 				DateTimeHelper::time_to_minutes( substr( (string) $interval_row['start_datetime'], 11, 5 ) ),
 				DateTimeHelper::time_to_minutes( substr( (string) $interval_row['end_datetime'], 11, 5 ) ),

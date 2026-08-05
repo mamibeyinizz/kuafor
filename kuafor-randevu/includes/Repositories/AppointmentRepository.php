@@ -101,6 +101,58 @@ class AppointmentRepository extends AbstractRepository {
 	}
 
 	/**
+	 * Bir tarih aralığındaki tüm meşgul aralıkları tek sorguda döndürür.
+	 *
+	 * Ay görünümü hesaplanırken gün gün sorgu atmak yerine kullanılır;
+	 * 30 gün × N personel yerine tek sorgu yapılır.
+	 *
+	 * @param int[]  $staff_ids Personel kimlikleri.
+	 * @param string $from      Başlangıç tarihi (Y-m-d).
+	 * @param string $to        Bitiş tarihi (Y-m-d).
+	 * @return array<string, array<int, array{start_datetime: string, end_datetime: string}>>
+	 *         "staffId|date" => aralıklar.
+	 */
+	public function get_blocking_intervals_range( array $staff_ids, string $from, string $to ): array {
+		$staff_ids = array_values( array_filter( array_map( 'absint', $staff_ids ) ) );
+
+		if ( empty( $staff_ids ) ) {
+			return array();
+		}
+
+		$table    = $this->table();
+		$statuses = Appointment::BLOCKING_STATUSES;
+
+		$staff_placeholders  = implode( ', ', array_fill( 0, count( $staff_ids ), '%d' ) );
+		$status_placeholders = implode( ', ', array_fill( 0, count( $statuses ), '%s' ) );
+
+		$values = array_merge( $staff_ids, array( $from, $to ), $statuses );
+
+		$sql = "SELECT staff_id, appointment_date, start_datetime, end_datetime
+			FROM {$table}
+			WHERE staff_id IN ({$staff_placeholders})
+			  AND appointment_date BETWEEN %s AND %s
+			  AND status IN ({$status_placeholders})
+			ORDER BY start_datetime ASC";
+
+		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
+		$rows = $this->db->get_results( $this->db->prepare( $sql, $values ), ARRAY_A );
+		// phpcs:enable
+
+		$grouped = array();
+
+		foreach ( (array) $rows as $row ) {
+			$key = (int) $row['staff_id'] . '|' . (string) $row['appointment_date'];
+
+			$grouped[ $key ][] = array(
+				'start_datetime' => (string) $row['start_datetime'],
+				'end_datetime'   => (string) $row['end_datetime'],
+			);
+		}
+
+		return $grouped;
+	}
+
+	/**
 	 * Bir tarih aralığında personelin dolu olduğu günleri döndürür.
 	 *
 	 * Takvimde ay görünümünü boyamak için toplu sorgu — gün gün sorgu

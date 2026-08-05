@@ -43,6 +43,20 @@ class StaffRepository extends AbstractRepository {
 	protected array $sortable = array( 'id', 'first_name', 'last_name', 'sort_order', 'created_at' );
 
 	/**
+	 * İstek ömrü boyunca geçerli önbellekler.
+	 *
+	 * Ay görünümü hesaplanırken aynı personelin mesaisi ve izinleri
+	 * onlarca kez sorulur; bu önbellek sorgu sayısını sabitler.
+	 *
+	 * @var array<string, array<int, mixed>>
+	 */
+	private array $cache = array(
+		'schedule'    => array(),
+		'services'    => array(),
+		'timeoff'     => array(),
+	);
+
+	/**
 	 * Aktif personel listesi.
 	 *
 	 * @param int $branch_id Şube kimliği.
@@ -103,6 +117,10 @@ class StaffRepository extends AbstractRepository {
 	 * @return int[]
 	 */
 	public function get_service_ids( int $staff_id ): array {
+		if ( isset( $this->cache['services'][ $staff_id ] ) ) {
+			return $this->cache['services'][ $staff_id ];
+		}
+
 		$pivot = Installer::table( 'staff_services' );
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
@@ -111,7 +129,9 @@ class StaffRepository extends AbstractRepository {
 		);
 		// phpcs:enable
 
-		return array_map( 'intval', is_array( $ids ) ? $ids : array() );
+		$this->cache['services'][ $staff_id ] = array_map( 'intval', is_array( $ids ) ? $ids : array() );
+
+		return $this->cache['services'][ $staff_id ];
 	}
 
 	/**
@@ -122,19 +142,7 @@ class StaffRepository extends AbstractRepository {
 	 * @return bool
 	 */
 	public function can_perform( int $staff_id, int $service_id ): bool {
-		$pivot = Installer::table( 'staff_services' );
-
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
-		$found = $this->db->get_var(
-			$this->db->prepare(
-				"SELECT id FROM {$pivot} WHERE staff_id = %d AND service_id = %d LIMIT 1",
-				$staff_id,
-				$service_id
-			)
-		);
-		// phpcs:enable
-
-		return null !== $found;
+		return in_array( $service_id, $this->get_service_ids( $staff_id ), true );
 	}
 
 	/**
@@ -183,6 +191,9 @@ class StaffRepository extends AbstractRepository {
 
 		$pivot = Installer::table( 'staff_services' );
 
+		// Önbelleği geçersiz kıl: veri değişti.
+		unset( $this->cache['services'][ $staff_id ] );
+
 		$this->db->delete( $pivot, array( 'staff_id' => $staff_id ), array( '%d' ) );
 
 		foreach ( array_unique( array_map( 'absint', $service_ids ) ) as $service_id ) {
@@ -208,6 +219,10 @@ class StaffRepository extends AbstractRepository {
 	 * @return array<int, array<string, mixed>> Gün (0-6) => program.
 	 */
 	public function get_schedule( int $staff_id ): array {
+		if ( isset( $this->cache['schedule'][ $staff_id ] ) ) {
+			return $this->cache['schedule'][ $staff_id ];
+		}
+
 		$table = Installer::table( 'staff_schedules' );
 
 		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
@@ -229,6 +244,8 @@ class StaffRepository extends AbstractRepository {
 			);
 		}
 
+		$this->cache['schedule'][ $staff_id ] = $schedule;
+
 		return $schedule;
 	}
 
@@ -245,6 +262,8 @@ class StaffRepository extends AbstractRepository {
 		}
 
 		$table = Installer::table( 'staff_schedules' );
+
+		unset( $this->cache['schedule'][ $staff_id ] );
 
 		for ( $day = 0; $day <= 6; $day++ ) {
 			$config = $schedule[ $day ] ?? array();
@@ -317,23 +336,36 @@ class StaffRepository extends AbstractRepository {
 	 * @return bool
 	 */
 	public function is_on_leave( int $staff_id, string $date ): bool {
-		$table = Installer::table( 'staff_timeoff' );
+		foreach ( $this->get_cached_timeoff( $staff_id ) as $leave ) {
+			// start_time boşsa izin tüm günü kapsar.
+			if ( null !== $leave['start_time'] && '' !== $leave['start_time'] ) {
+				continue;
+			}
 
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
-		$found = $this->db->get_var(
-			$this->db->prepare(
-				"SELECT id FROM {$table}
-				WHERE staff_id = %d AND start_date <= %s AND end_date >= %s
-				  AND start_time IS NULL
-				LIMIT 1",
-				$staff_id,
-				$date,
-				$date
-			)
-		);
-		// phpcs:enable
+			if ( $date >= $leave['start_date'] && $date <= $leave['end_date'] ) {
+				return true;
+			}
+		}
 
-		return null !== $found;
+		return false;
+	}
+
+	/**
+	 * Personelin tüm izin kayıtlarını önbellekli olarak döndürür.
+	 *
+	 * Ay görünümü hesaplanırken gün başına sorgu atılmasını engeller.
+	 *
+	 * @param int $staff_id Personel kimliği.
+	 * @return array<int, array<string, mixed>>
+	 */
+	private function get_cached_timeoff( int $staff_id ): array {
+		if ( isset( $this->cache['timeoff'][ $staff_id ] ) ) {
+			return $this->cache['timeoff'][ $staff_id ];
+		}
+
+		$this->cache['timeoff'][ $staff_id ] = $this->get_timeoff( $staff_id );
+
+		return $this->cache['timeoff'][ $staff_id ];
 	}
 
 	/**
@@ -344,28 +376,20 @@ class StaffRepository extends AbstractRepository {
 	 * @return array<int, array{start: string, end: string}>
 	 */
 	public function get_partial_leaves( int $staff_id, string $date ): array {
-		$table = Installer::table( 'staff_timeoff' );
-
-		// phpcs:disable WordPress.DB.DirectDatabaseQuery, WordPress.DB.PreparedSQL
-		$rows = $this->db->get_results(
-			$this->db->prepare(
-				"SELECT start_time, end_time FROM {$table}
-				WHERE staff_id = %d AND start_date <= %s AND end_date >= %s
-				  AND start_time IS NOT NULL AND end_time IS NOT NULL",
-				$staff_id,
-				$date,
-				$date
-			),
-			ARRAY_A
-		);
-		// phpcs:enable
-
 		$out = array();
 
-		foreach ( (array) $rows as $row ) {
+		foreach ( $this->get_cached_timeoff( $staff_id ) as $leave ) {
+			if ( empty( $leave['start_time'] ) || empty( $leave['end_time'] ) ) {
+				continue;
+			}
+
+			if ( $date < $leave['start_date'] || $date > $leave['end_date'] ) {
+				continue;
+			}
+
 			$out[] = array(
-				'start' => substr( (string) $row['start_time'], 0, 5 ),
-				'end'   => substr( (string) $row['end_time'], 0, 5 ),
+				'start' => substr( (string) $leave['start_time'], 0, 5 ),
+				'end'   => substr( (string) $leave['end_time'], 0, 5 ),
 			);
 		}
 
@@ -381,6 +405,8 @@ class StaffRepository extends AbstractRepository {
 	public function add_timeoff( array $data ): int {
 		$data['created_at'] = current_time( 'mysql' );
 
+		unset( $this->cache['timeoff'][ (int) ( $data['staff_id'] ?? 0 ) ] );
+
 		$result = $this->db->insert( Installer::table( 'staff_timeoff' ), $data );
 
 		return false === $result ? 0 : (int) $this->db->insert_id;
@@ -394,6 +420,8 @@ class StaffRepository extends AbstractRepository {
 	 * @return bool
 	 */
 	public function delete_timeoff( int $id, int $staff_id ): bool {
+		unset( $this->cache['timeoff'][ $staff_id ] );
+
 		$result = $this->db->delete(
 			Installer::table( 'staff_timeoff' ),
 			array(

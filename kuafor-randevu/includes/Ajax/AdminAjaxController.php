@@ -1495,8 +1495,12 @@ final class AdminAjaxController extends AbstractAjaxController {
 		for ( $day = 0; $day <= 6; $day++ ) {
 			$config = isset( $raw[ $day ] ) && is_array( $raw[ $day ] ) ? $raw[ $day ] : array();
 
+			/*
+			 * Form "open_day" anahtarını gönderir (açık = 1). Şemada ise
+			 * "closed" tutulur; burada tersine çevrilir.
+			 */
 			$hours[ $day ] = array(
-				'closed'      => ! empty( $config['closed'] ) && 'false' !== $config['closed'],
+				'closed'      => ! Sanitizer::bool( $config, 'open_day' ),
 				'open'        => Sanitizer::time( $config, 'open' ) ?: '09:00',
 				'close'       => Sanitizer::time( $config, 'close' ) ?: '19:00',
 				'break_start' => Sanitizer::time( $config, 'break_start' ),

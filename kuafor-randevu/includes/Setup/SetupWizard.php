@@ -309,8 +309,9 @@ final class SetupWizard {
 					? $request['hours'][ $day ]
 					: array();
 
+				// Form açık günü "open_day" ile bildirir; şema "closed" tutar.
 				$hours[ $day ] = array(
-					'closed'      => ! empty( $config['closed'] ) && 'false' !== $config['closed'],
+					'closed'      => ! Sanitizer::bool( $config, 'open_day' ),
 					'open'        => Sanitizer::time( $config, 'open' ) ?: '09:00',
 					'close'       => Sanitizer::time( $config, 'close' ) ?: '19:00',
 					'break_start' => Sanitizer::time( $config, 'break_start' ),
