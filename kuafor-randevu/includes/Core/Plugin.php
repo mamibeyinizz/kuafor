@@ -11,6 +11,7 @@ namespace KuaforRandevu\Core;
 
 use KuaforRandevu\Admin\AdminMenu;
 use KuaforRandevu\Admin\AdminNotices;
+use KuaforRandevu\Admin\Exporter;
 use KuaforRandevu\Ajax\AdminAjaxController;
 use KuaforRandevu\Ajax\PublicAjaxController;
 use KuaforRandevu\Frontend\Elementor\ElementorLoader;
@@ -230,6 +231,7 @@ final class Plugin {
 		$c->set( Shortcode::class, static fn ( Container $c ) => new Shortcode( $c ) );
 		$c->set( AdminMenu::class, static fn ( Container $c ) => new AdminMenu( $c ) );
 		$c->set( AdminNotices::class, static fn ( Container $c ) => new AdminNotices( $c ) );
+		$c->set( Exporter::class, static fn ( Container $c ) => new Exporter( $c ) );
 		$c->set( SetupWizard::class, static fn ( Container $c ) => new SetupWizard( $c ) );
 		$c->set( PublicAjaxController::class, static fn ( Container $c ) => new PublicAjaxController( $c ) );
 		$c->set( AdminAjaxController::class, static fn ( Container $c ) => new AdminAjaxController( $c ) );
@@ -274,6 +276,7 @@ final class Plugin {
 			$this->get( AdminMenu::class )->register();
 			$this->get( AdminNotices::class )->register();
 			$this->get( SetupWizard::class )->register();
+			$this->get( Exporter::class )->register();
 
 			add_action( 'admin_init', array( Migrator::class, 'maybe_migrate' ) );
 		}

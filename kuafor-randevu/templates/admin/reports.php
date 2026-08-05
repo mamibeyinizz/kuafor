@@ -39,6 +39,11 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 				<?php echo esc_html( Formatter::date( $from, false ) . ' – ' . Formatter::date( $to, false ) ); ?>
 			</p>
 		</div>
+		<div class="kfr-page-head__actions">
+			<a class="kfr-btn" href="<?php echo esc_url( \KuaforRandevu\Admin\Exporter::url( $from, $to ) ); ?>">
+				⭳ <?php esc_html_e( 'CSV İndir', 'kuafor-randevu' ); ?>
+			</a>
+		</div>
 	</div>
 
 	<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="kfr-filters">

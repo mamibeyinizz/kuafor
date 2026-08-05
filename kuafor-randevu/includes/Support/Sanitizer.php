@@ -107,8 +107,42 @@ final class Sanitizer {
 			return $default;
 		}
 
-		// Türkçe girdide ondalık ayırıcı virgül olabilir.
-		$raw = str_replace( array( ' ', ',' ), array( '', '.' ), (string) $source[ $key ] );
+		return self::to_float( (string) $source[ $key ], $default );
+	}
+
+	/**
+	 * Metni ondalık sayıya çevirir.
+	 *
+	 * Hem "1250.50" hem de Türkçe biçimdeki "1.250,50" kabul edilir.
+	 * Kural: son görülen ayırıcı ondalık ayırıcıdır, diğerleri binlik
+	 * ayırıcı sayılıp atılır. Böylece "1,250.50" da doğru okunur.
+	 *
+	 * @param string $value   Ham değer.
+	 * @param float  $default Geçersizse dönecek değer.
+	 * @return float
+	 */
+	public static function to_float( string $value, float $default = 0.0 ): float {
+		$raw = preg_replace( '/[^0-9,.\-]/', '', $value );
+
+		if ( null === $raw || '' === $raw ) {
+			return $default;
+		}
+
+		$last_comma = strrpos( $raw, ',' );
+		$last_dot   = strrpos( $raw, '.' );
+
+		if ( false !== $last_comma && false !== $last_dot ) {
+			// İki ayırıcı da var: sonda olan ondalık ayırıcıdır.
+			if ( $last_comma > $last_dot ) {
+				$raw = str_replace( '.', '', $raw );
+				$raw = str_replace( ',', '.', $raw );
+			} else {
+				$raw = str_replace( ',', '', $raw );
+			}
+		} elseif ( false !== $last_comma ) {
+			// Yalnızca virgül var: ondalık ayırıcı kabul edilir.
+			$raw = str_replace( ',', '.', $raw );
+		}
 
 		return round( (float) $raw, 2 );
 	}

@@ -37,6 +37,10 @@ $kfr_total_all = array_sum( $counts );
 			</p>
 		</div>
 		<div class="kfr-page-head__actions">
+			<a class="kfr-btn"
+				href="<?php echo esc_url( \KuaforRandevu\Admin\Exporter::url( $filters['date_from'], $filters['date_to'] ) ); ?>">
+				⭳ <?php esc_html_e( 'CSV İndir', 'kuafor-randevu' ); ?>
+			</a>
 			<a class="kfr-btn kfr-btn--primary" href="<?php echo esc_url( admin_url( 'admin.php?page=kfr-calendar' ) ); ?>">
 				<?php esc_html_e( 'Takvimde Aç', 'kuafor-randevu' ); ?>
 			</a>

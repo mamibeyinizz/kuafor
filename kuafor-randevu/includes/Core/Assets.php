@@ -222,6 +222,25 @@ final class Assets {
 			'slotTaken'       => __( 'Seçtiğiniz saat az önce dolmuş. Lütfen başka bir saat seçiniz.', 'kuafor-randevu' ),
 			'booked'          => __( 'Dolu', 'kuafor-randevu' ),
 			'available'       => __( 'Müsait', 'kuafor-randevu' ),
+
+			// Buton ve özet etiketleri.
+			'continueLabel'      => __( 'Devam Et', 'kuafor-randevu' ),
+			'createAppointment'  => __( 'Randevu Oluştur', 'kuafor-randevu' ),
+			'serviceCount'       => __( 'hizmet', 'kuafor-randevu' ),
+			'categoryLabel'      => __( 'Kategori', 'kuafor-randevu' ),
+			'serviceLabel'       => __( 'Hizmet', 'kuafor-randevu' ),
+			'staffLabel'         => __( 'Personel', 'kuafor-randevu' ),
+			'dateLabel'          => __( 'Tarih', 'kuafor-randevu' ),
+			'timeLabel'          => __( 'Saat', 'kuafor-randevu' ),
+			'durationLabel'      => __( 'Süre', 'kuafor-randevu' ),
+			'priceLabel'         => __( 'Ücret', 'kuafor-randevu' ),
+			'nameLabel'          => __( 'Ad Soyad', 'kuafor-randevu' ),
+			'phoneLabel'         => __( 'Telefon', 'kuafor-randevu' ),
+			'emailLabel'         => __( 'E-Posta', 'kuafor-randevu' ),
+			'noteLabel'          => __( 'Not', 'kuafor-randevu' ),
+			'statusLabel'        => __( 'Durum', 'kuafor-randevu' ),
+			'referenceLabel'     => __( 'Takip Kodu', 'kuafor-randevu' ),
+			'approvalNotice'     => __( 'Randevunuz onay bekleyecek; onaylandığında sizinle iletişime geçilecektir.', 'kuafor-randevu' ),
 		);
 	}
 

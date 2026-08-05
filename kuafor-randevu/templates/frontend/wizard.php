@@ -56,8 +56,15 @@ $kfr_title = '' !== trim( $heading ) ? $heading : __( 'Online Randevu', 'kuafor-
 		--kfr-radius: <?php echo esc_attr( (string) $radius ); ?>px;
 	"
 >
+	<?php
+	/*
+	 * Ön yüklenen veri. JSON_HEX_* bayrakları, veride bulunabilecek
+	 * "</script>" gibi dizilerin script bloğunu kapatmasını engeller
+	 * (derinlemesine savunma).
+	 */
+	?>
 	<script type="application/json" data-kfr-bootstrap>
-		<?php echo wp_json_encode( $bootstrap ); ?>
+		<?php echo wp_json_encode( $bootstrap, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT ); ?>
 	</script>
 
 	<?php if ( $show_title ) : ?>
