@@ -71,7 +71,8 @@ kuafor-randevu/
 │   ├── Services/
 │   │   ├── SettingsService.php         # Ayarların tek doğruluk kaynağı
 │   │   ├── ScheduleService.php         # Salon + personel çalışma takvimi çözümleme
-│   │   ├── AvailabilityService.php     # Slot üretimi, dolu/boş hesabı
+│   │   ├── AvailabilityService.php     # Slot üretimi, dolu/boş hesabı (tekil + sepet)
+│   │   ├── CartService.php             # Çoklu hizmet sepeti: doğrulama + sıralı planlama
 │   │   ├── BookingService.php          # Randevu oluştur/onayla/reddet (transaction)
 │   │   ├── CustomerService.php         # Müşteri eşleştirme/oluşturma, istatistik
 │   │   ├── ReportService.php           # Dashboard & rapor sorguları
@@ -90,6 +91,7 @@ kuafor-randevu/
 │   ├── Admin/
 │   │   ├── AdminMenu.php               # Menü + sayfa yönlendirme
 │   │   ├── AdminNotices.php            # Kurulum uyarısı, bekleyen randevu rozeti
+│   │   ├── Exporter.php                # CSV dışa aktarma (randevu, müşteri, hizmet)
 │   │   └── Pages/
 │   │       ├── AbstractPage.php
 │   │       ├── DashboardPage.php
@@ -98,15 +100,18 @@ kuafor-randevu/
 │   │       ├── CustomersPage.php
 │   │       ├── StaffPage.php
 │   │       ├── ServicesPage.php
+│   │       ├── ServiceDesignPage.php
 │   │       ├── ReportsPage.php
 │   │       └── SettingsPage.php
 │   │
 │   ├── Frontend/
 │   │   ├── Shortcode.php               # [kuafor_randevu]
+│   │   ├── ServicesShortcode.php       # [krs_services] — hizmet vitrini
 │   │   ├── WizardRenderer.php          # Adım HTML üretimi
 │   │   └── Elementor/
 │   │       ├── ElementorLoader.php     # Widget kaydı + kategori
-│   │       └── BookingWidget.php       # Elementor widget sarmalayıcı
+│   │       ├── BookingWidget.php       # Sihirbaz widget sarmalayıcı
+│   │       └── ServicesWidget.php      # Vitrin widget sarmalayıcı
 │   │
 │   ├── Ajax/
 │   │   ├── AbstractAjaxController.php  # nonce + cap + rate-limit + JSON zarfı
@@ -127,18 +132,23 @@ kuafor-randevu/
 │       └── Logger.php                  # Denetim kaydı (appointment_logs)
 │
 ├── assets/
-│   ├── css/
-│   │   ├── wizard.css                  # Frontend sihirbaz (izole, ~1200 satır)
-│   │   ├── admin.css                   # SaaS panel
+│   ├── css/                            # ── FRONTEND ──
+│   │   ├── frontend.css                # Tasarım belirteçleri + scope reset + dark mode
+│   │   ├── wizard.css                  # Randevu sihirbazı (BEM)
+│   │   ├── services.css                # Hizmet vitrini + 3 ayrı şablon bloğu (BEM)
+│   │   │                               # ── ADMIN ──
+│   │   ├── admin.css                   # SaaS panel (modal, tablo, takvim, toplu işlem)
 │   │   └── setup.css                   # Kurulum sihirbazı
 │   └── js/
-│       ├── wizard.js                   # Frontend state machine + AJAX
-│       ├── admin.js                    # Panel etkileşimleri
+│       ├── wizard.js                   # Sepet state machine + AJAX
+│       ├── services.js                 # Vitrin → sihirbaz köprüsü (CustomEvent)
+│       ├── admin.js                    # Panel etkileşimleri + modal + hizmet yönetimi
 │       ├── calendar.js                 # Gün/Hafta/Ay takvimi (bağımlılıksız)
 │       └── setup.js                    # Kurulum sihirbazı
 │
 ├── templates/
 │   ├── frontend/wizard.php             # Sihirbaz kabuğu (tema override edilebilir)
+│   ├── frontend/services.php           # Vitrin kabuğu (tema override edilebilir)
 │   ├── admin/*.php                     # Panel ekranları
 │   └── setup/*.php                     # Kurulum adımları
 │
@@ -462,6 +472,8 @@ kfr_daily_maintenance (cron)→ Cron::daily
 [kuafor_randevu]
 ```
 
+### 6.1 Randevu sihirbazı
+
 **Desteklenen öznitelikler (hepsi opsiyonel):**
 
 | Öznitelik | Varsayılan | Açıklama |
@@ -486,7 +498,52 @@ Shortcode::render($atts)
   └─ Template::render('frontend/wizard', $context)  # tema override: yourtheme/kuafor-randevu/frontend/wizard.php
 ```
 
-**Elementor entegrasyonu:** `BookingWidget` aynı `Shortcode::render()` çıktısını kullanır → tek kaynak, çift bakım yok. Widget kontrolleri (kategori/hizmet ön seçimi, renk, tema) shortcode özniteliklerine map'lenir.
+### 6.2 Hizmet vitrini
+
+```
+[krs_services]
+```
+
+Randevu sihirbazından **bağımsız** çalışır; yalnızca hizmetleri listeler. Görünümün tamamı yönetim panelindeki **Hizmet Tasarımı** ekranından yönetilir, kısa kod öznitelikleri bu ayarları tek tek geçersiz kılar. Boş bırakılan her öznitelik panel ayarını korur.
+
+| Öznitelik | Değer | Açıklama |
+|---|---|---|
+| `template` | `1` \| `2` \| `3` | Premium Card · Minimal Grid · Luxury Beauty |
+| `category` | slug, ad veya ID (virgüllü) | `category="sac"`, `category="sac,tirnak"` |
+| `ids` | `3,7,8` | Yalnızca bu hizmetler, verilen sırayla |
+| `limit` | `0`–`200` | `0` = sınırsız |
+| `columns` / `columns_mobile` | `1`–`6` / `1`–`3` | Izgara sütun sayısı |
+| `show_image` / `show_category` / `show_price` / `show_duration` / `show_staff` / `show_description` / `show_header` / `show_button` | `yes` \| `no` | Alan görünürlüğü |
+| `button_text` / `button_link` | metin / URL | Link boşsa buton hizmeti aynı sayfadaki sihirbaza ekler |
+| `title` / `subtitle` / `description` | metin | Başlık bloğu |
+| `orderby` | `sort_order` \| `title` \| `price` \| `duration` \| `id` | `title`, `name` sütununun takma adıdır |
+| `order` | `ASC` \| `DESC` | Yön |
+| `hover` | `none` \| `lift` \| `zoom` \| `glow` | Hover efekti |
+| `animation` | `none` \| `fade` \| `fade-up` \| `scale` | Kademeli giriş animasyonu |
+| `radius` / `padding` / `margin` | px | En yakın önceden tanımlı adıma yuvarlanır → sınıf değiştirici |
+| `shadow` | `none` \| `soft` \| `medium` \| `strong` | Kart gölgesi |
+
+**Şablonlar** — üçü de **tamamen ayrı CSS blokları** kullanır; ortak olan yalnızca iskelet sınıflarıdır:
+
+| # | Slug | Karakter |
+|---|---|---|
+| 1 | `premium-card` | Büyük 3:2 görsel, üstünde degrade, cam efektli kategori çipi, geniş dolu buton |
+| 2 | `minimal-grid` | Görselsiz satır düzeni, noktalı ayraç, sağa hizalı fiyat, tek sütuna zorlar |
+| 3 | `luxury-beauty` | `::before` ile altın iç çerçeve, serif başlık, ortalanmış içerik, altın ayraç |
+
+**Render akışı:**
+```
+ServicesShortcode::render($atts)
+  ├─ Assets::enqueue_services()          # frontend.css + services.css + services.js
+  ├─ shortcode_atts(defaults())
+  ├─ resolve_config($atts, $settings)    # kısa kod > panel ayarı > varsayılan
+  ├─ query_services()                    # ids / category filtresi, sıralama, limit
+  └─ Template::get('frontend/services', …)
+```
+
+**Değer → sınıf dönüşümü:** şablonda `style=""` kullanılmaz. Sayısal ayarlar (`radius`, `padding`, `margin`) önceden tanımlı adımlara yuvarlanıp `krs-services--radius-16` gibi değiştirici sınıflara çevrilir; sayım/efekt ayarları doğrudan sınıf olur.
+
+**Elementor entegrasyonu:** `BookingWidget` → `Shortcode::render()`, `ServicesWidget` → `ServicesShortcode::render()`. İkisi de kendi HTML'ini üretmez, kısa kodun render'ını çağırır → tek kaynak, çift bakım yok. Widget kontrolleri (kategori/hizmet ön seçimi, şablon, görünürlük, renk, tema) shortcode özniteliklerine map'lenir; "Panel ayarı" seçeneği boş dize göndererek ayarı korur.
 
 ---
 
@@ -514,6 +571,12 @@ Tüm uçlar `admin-ajax.php` üzerinden, `kfr_` önekli. Ortak zarf:
 | `kfr_get_available_dates` | `staff_id, service_id, month` | `{ "2026-08-12": true, … }` | Ay bazlı takvim boyama |
 | `kfr_get_time_slots` | `staff_id, service_id, date` | `[{time,label,available,reason}]` | Beklemede olanlar `available:false` |
 | `kfr_create_appointment` | tüm form + `nonce` + `kvkk` | `{reference_code, summary}` | Transaction + kilit |
+| `kfr_cart_validate` | `items[i][service_id\|staff_id]` | `{items, total_duration, total_price}` | Sepeti doğrular, süre/ücret toplar |
+| `kfr_cart_dates` | `items[…], month` | `{ "2026-08-12": true, … }` | Sepetin **tamamının** sığdığı günler |
+| `kfr_cart_slots` | `items[…], date` | `[{time,label,available}]` | Sunucu ataması yanıttan **çıkarılır** |
+| `kfr_cart_create` | `items[…]` + form + `kvkk` | `{reference_code, summary}` | Grup randevu, tek transaction |
+
+**Sepet güven sınırı:** `kfr_cart_slots` istemciye personel atamasını sızdırmaz, `kfr_cart_create` istemciden gelen atamayı **atar** (`unset( $assign )`) ve sunucuda yeniden hesaplar. İstemci yalnızca hizmet ve (varsa) tercih edilen personeli belirtebilir.
 
 ### 7.2 Randevu oluşturma — ayrıntılı akış
 
@@ -565,6 +628,10 @@ Tarayıcı                          Sunucu (BookingService::create)
 | `kfr_admin_get_calendar` | Gün/hafta/ay verisi |
 | `kfr_admin_get_dashboard_stats` | Kart metrikleri |
 | `kfr_admin_save_service` / `_delete_service` | Hizmet CRUD |
+| `kfr_admin_search_services` | Canlı arama + kategori/durum süzgeci (tek sorguda personel haritası) |
+| `kfr_admin_bulk_services` | Toplu sil / aktif / pasif / fiyat / süre (`set`, `increase`, `decrease`, yüzde) |
+| `kfr_admin_import_services` | CSV içe aktarma (`;` veya `,` otomatik algılanır, kategori otomatik oluşur) |
+| `kfr_admin_save_services_module` | Hizmet Tasarımı ayarları (~24 alan) |
 | `kfr_admin_save_category` / `_delete_category` | Kategori CRUD |
 | `kfr_admin_save_staff` / `_delete_staff` | Personel CRUD + yetkili hizmetler + mesai |
 | `kfr_admin_save_customer` | Müşteri düzenle |
@@ -588,9 +655,10 @@ Menü: **Randevular** (dashicons-calendar-alt) — bekleyen sayısı rozet olara
 | 3 | **Takvim** | Google Calendar benzeri. **Gün** (personel sütunlu kaynak görünümü) · **Hafta** (7 sütun × saat ızgarası) · **Ay** (klasik grid). Randevular personel/hizmet rengiyle. Tıkla → detay popover; boş slota tıkla → hızlı randevu oluştur. Bekleyenler çizgili desen, onaylılar dolu renk. |
 | 4 | **Müşteriler** | Liste: ad, telefon, e-posta, toplam randevu, son randevu, durum. Detay drawer'ı: iletişim, istatistikler (toplam/tamamlanan/gelmedi/harcama), randevu geçmişi, **gizli notlar** (tip etiketli: alerji, boya formülü, davranış, indirim; sabitlenebilir), kara listeye alma. |
 | 5 | **Personeller** | Kart ızgarası + düzenleme modalı: kimlik, foto, ünvan, uzmanlık, iletişim, **yetkili hizmetler** (kategori gruplu checkbox), **haftalık mesai** (gün bazlı açılış/kapanış + mola), **izin günleri** (tarih aralığı ekle/sil), renk. |
-| 6 | **Hizmetler** | Sol: kategoriler (sürükle-sırala, renk, görsel). Sağ: seçili kategorinin hizmetleri — ad, süre, tampon süre, fiyat, indirimli fiyat, görsel, aktif/pasif. |
-| 7 | **Raporlar** | Tarih aralığı seçici. Metrikler: randevu sayısı & durum dağılımı (donut), ciro trendi (çizgi), personel performansı (bar + tablo), hizmet dağılımı, doluluk oranı, yeni vs. tekrar eden müşteri, gelmeme oranı, en yoğun saat/gün ısı haritası. CSV dışa aktarma. |
-| 8 | **Ayarlar** | Sekmeler: *İşletme* (salon bilgisi, logo, harita, çalışma saatleri, tatiller) · *Randevu Kuralları* (min/maks gün, aynı gün, slot aralığı, onay zorunluluğu, iptal/değişiklik izni, bekleyen limiti) · *Sihirbaz* (adımlar, KVKK metni, renkler, başarı mesajı) · *Bildirimler* (panel aktif; e-posta/SMS/WhatsApp kartları "yakında" durumunda, API anahtarı alanları hazır) · *Gelişmiş* (veri silme, dışa aktarma, sistem durumu). |
+| 6 | **Hizmetler** | Sol: kategoriler (renk, görsel, satır içi ekle/düzenle). Sağ: **canlı arama** (280 ms debounce, AJAX), kategori ve durum süzgeci, satır seçimi + **toplu işlem çubuğu** (aktif/pasif/sil/fiyat/süre), **CSV içe & dışa aktarma**. Düzenleme **modalda** açılır: masaüstünde ortalanmış iki sütun, mobilde tam ekran sayfa, gövde kendi içinde kaydırılır, kaydet butonu her zaman görünür, ESC ile kapanır, odak tuzağı vardır. |
+| 7 | **Hizmet Tasarımı** | `[krs_services]` vitrininin tüm görünümü: 3 şablon seçici (saf CSS önizlemeli), başlık/alt başlık/açıklama, alan görünürlüğü (fotoğraf, kategori, fiyat, süre, açıklama, personel), buton (yazı, link, sayfa seçici, tamamen kapatılabilir), düzen (sütun sayısı masaüstü/mobil, yuvarlaklık, gölge, padding, margin), efektler (hover, giriş animasyonu), sıralama ve limit. Altında kısa kod parametre referansı ve kategori slug listesi. |
+| 8 | **Raporlar** | Tarih aralığı seçici. Metrikler: randevu sayısı & durum dağılımı (donut), ciro trendi (çizgi), personel performansı (bar + tablo), hizmet dağılımı, doluluk oranı, yeni vs. tekrar eden müşteri, gelmeme oranı, en yoğun saat/gün ısı haritası. CSV dışa aktarma. |
+| 9 | **Ayarlar** | Sekmeler: *İşletme* (salon bilgisi, logo, harita, çalışma saatleri, tatiller) · *Randevu Kuralları* (min/maks gün, aynı gün, slot aralığı, onay zorunluluğu, iptal/değişiklik izni, bekleyen limiti) · *Sihirbaz* (adımlar, KVKK metni, renkler, başarı mesajı) · *Bildirimler* (panel aktif; e-posta/SMS/WhatsApp kartları "yakında" durumunda, API anahtarı alanları hazır) · *Gelişmiş* (veri silme, dışa aktarma, sistem durumu). |
 
 **Kurulum Sihirbazı** (`admin.php?page=kfr-setup`, ilk aktivasyonda otomatik yönlendirme):
 Hoş Geldiniz → 1. İşletme Bilgileri → 2. Hizmet Kategorileri & Hizmetler → 3. Personeller → 4. Randevu Kuralları → 5. Bildirimler → Tamamlandı (shortcode kopyalama ekranı).
@@ -618,15 +686,61 @@ Hoş Geldiniz → 1. İşletme Bilgileri → 2. Hizmet Kategorileri & Hizmetler 
 | Adım | Ekran | Etkileşim |
 |---|---|---|
 | 1 | **Kategori Seç** | Görsel + ad + hizmet sayısı kartları; hover yükselme, seçimde vurgu çerçevesi |
-| 2 | **Hizmet Seç** | Kart: görsel, ad, açıklama, ⏱ süre rozeti, ₺ fiyat rozeti (indirimliyse üstü çizili) |
-| 3 | **Personel Seç** | Kart: yuvarlak foto, ad soyad, ünvan, uzmanlık. "Fark etmez" seçeneği (ilk müsait personel) |
-| 4 | **Tarih Seç** | Özel takvim: geçmiş/tatil/izin/dolu günler pasif ve gri, uygun günler tıklanabilir; ay ileri-geri; min/maks aralık dışı kilitli. Mobilde tam genişlik. |
-| 5 | **Saat Seç** | Saat ızgarası — **yeşil** müsait, **gri/çizgili** dolu (beklemede olanlar dahil), seçilen dolu vurgulu. Sabah/Öğle/Akşam gruplaması. |
+| 2 | **Hizmet Seç (sepet)** | Kart: görsel, ad, açıklama, ⏱ süre rozeti, ₺ fiyat rozeti (indirimliyse üstü çizili). Kart **eklenip çıkarılabilir** — seçilenler sağdaki sepette listelenir, **toplam süre ve toplam ücret anlık hesaplanır**. Kategori değiştirilip başka kategoriden hizmet eklenebilir; en fazla `CartService::MAX_ITEMS` (8) hizmet. |
+| 3 | **Personel Seç** | Sepetteki **her hizmet için ayrı** personel seçimi. Kart: yuvarlak foto, ad soyad, ünvan, uzmanlık. "Fark etmez" seçeneği (o hizmet için ilk müsait personel). |
+| 4 | **Tarih Seç** | Özel takvim: geçmiş/tatil/izin/dolu günler pasif ve gri, uygun günler tıklanabilir; ay ileri-geri; min/maks aralık dışı kilitli. **Sepetin tamamının** sığdığı günler açık kalır. Mobilde tam genişlik. |
+| 5 | **Saat Seç** | Saat ızgarası — **yeşil** müsait, **gri/çizgili** dolu (beklemede olanlar dahil), seçilen dolu vurgulu. Sabah/Öğle/Akşam gruplaması. Bir saat, ancak sepetteki **tüm** hizmetler arka arkaya yerleştirilebiliyorsa müsait sayılır. |
 | 6 | **Bilgiler** | Ad Soyad, Telefon (TR maskesi), E-Posta, Not, **KVKK onay kutusu** (metin/link ayarlardan). Anlık doğrulama. |
-| 7 | **Onay** | Özet kartı: kategori, hizmet, personel, tarih, saat, süre, ücret, müşteri bilgileri → **"Randevu Oluştur"**. Gönderim sırasında buton spinner'a döner, çift gönderim engellenir. |
+| 7 | **Onay** | Özet kartı: **hizmet listesi** (her satırda personel, süre, ücret), toplam süre, toplam ücret, tarih, saat aralığı, müşteri bilgileri → **"Randevu Oluştur"**. Gönderim sırasında buton spinner'a döner, çift gönderim engellenir. |
 | ✓ | **Başarılı** | Onay animasyonu, takip kodu, "randevunuz onay bekliyor" bilgisi, salon iletişim bilgileri, WhatsApp/telefon butonları. |
 
-**Tasarım sistemi:** CSS değişkenleri (`--kfr-primary`, `--kfr-radius`, `--kfr-shadow`…), 16px taban, 8px ızgara, kart tabanlı, `border-radius: 16px`, yumuşak katmanlı gölgeler, `cubic-bezier` geçişler, skeleton loading, mobil öncelikli (`min-width` breakpoint'ler), `prefers-reduced-motion` desteği, tam klavye erişilebilirliği (`role`, `aria-*`, focus halkaları).
+### 9.1 Çoklu hizmet (sepet) — veri modeli
+
+Kullanıcı N hizmet seçtiğinde, **her hizmet için ayrı bir randevu satırı** oluşur; çünkü her hizmetin personeli farklı olabilir ve her personelin takvimi ayrı bloke edilmelidir. Satırlar **veritabanı şeması değiştirilmeden** `reference_code` öneki ile gruplanır:
+
+```
+KFR-A1B2C3      → 1. hizmet   (Saç Kesimi   · Ayşe · 14:00–14:45)
+KFR-A1B2C3.2    → 2. hizmet   (Fön          · Ayşe · 14:45–15:15)
+KFR-A1B2C3.3    → 3. hizmet   (Manikür      · Elif · 15:15–15:45)
+```
+
+* Müşteriye **tek** takip kodu (`KFR-A1B2C3`) gösterilir.
+* Mevcut çakışma, takvim, rapor ve durum sorguları **değişmeden** çalışmayı sürdürür.
+* `kfr_appointment_items` tablosuna hizmet başına bir satır yazılır (anlık görüntü: ad, süre, ücret).
+* Planlama sıralıdır: her hizmet, bir öncekinin bitişi + `buffer_after` anından başlar.
+* Tüm ekleme işlemleri **tek transaction** içinde, her satır için `SELECT … FOR UPDATE` çakışma kontrolüyle yapılır; biri başarısız olursa tamamı geri alınır.
+* Grup için **tek** bildirim gönderilir (`kfr_appointment_group_created`).
+
+### 9.2 Vitrin → sihirbaz köprüsü
+
+`[krs_services]` kartındaki butona `button_link` verilmemişse, `services.js` aynı sayfadaki `[data-kfr-wizard]` öğesine `kfr:add-service` CustomEvent'i gönderir; sihirbaz hizmeti sepete ekleyip kendine kaydırır. Sayfada sihirbaz yoksa buton varsayılan bağlantı davranışına düşer.
+
+### 9.3 Tasarım sistemi
+
+**Palet (tasarım belirteçleri, `frontend.css` → `.kfr-scope`):**
+
+| Belirteç | Değer | Kullanım |
+|---|---|---|
+| `--kfr-primary` | `#C2185B` | Ana eylem, vurgu, seçim |
+| `--kfr-secondary` | `#F8F5F2` | Yumuşak zemin |
+| `--kfr-accent` | `#D4AF37` | Altın detay, lüks şablon |
+| `--kfr-text` | `#1F2937` | Gövde metni |
+| `--kfr-border` | `#E5E7EB` | Kenarlıklar |
+| `--kfr-success` / `--kfr-warning` / `--kfr-danger` | `#16A34A` / `#F59E0B` / `#DC2626` | Durum renkleri |
+
+**İlkeler:** mobil öncelikli, kartlar tamamen beyaz, 4px boşluk ızgarası, katmanlı gölgeler, `cubic-bezier` geçişler, skeleton loading, `prefers-reduced-motion` desteği, tam klavye erişilebilirliği (`role`, `aria-*`, focus halkaları).
+
+**Karanlık mod altyapısı:** `.kfr-scope--dark` sınıfı belirteçleri koyu palete çevirir; `.kfr-scope--auto` ise `@media (prefers-color-scheme: dark)` altında aynı değerleri uygular. Kısa kodun `theme` özniteliği `light` \| `dark` \| `auto` kabul eder.
+
+**CSS kuralları:**
+
+| Kural | Uygulama |
+|---|---|
+| **Inline CSS yok** | Şablonlarda tek bir `style=""` yok. Statik değerler → yardımcı/BEM sınıfı; marka renkleri → `wp_add_inline_style()` ile CSS özel değişkeni; kayda özel/hesaplanmış değerler → `data-kfr-*` özniteliği + JS `style.setProperty()`. |
+| **BEM** | `blok__eleman--degistirici`. Örn. `krs-card__price`, `krs-services--cols-4`, `kfr-modal__footer`. |
+| **Admin / Frontend ayrımı** | `frontend.css` + `wizard.css` + `services.css` yalnızca ön yüzde; `admin.css` + `setup.css` yalnızca panelde yüklenir. Ortak dosya, ortak sınıf ve çapraz bağımlılık yoktur. |
+| **İzolasyon** | Ön yüzdeki her kök `.kfr-scope` sınıfını taşır; tüm belirteçler ve reset bu kapsam altında tanımlıdır. Tema çakışması yok, Tailwind kullanılmaz. |
+| **CSS enjeksiyonu koruması** | `data-kfr-color` değerleri JS tarafında `/^#([0-9a-f]{3}\|[0-9a-f]{6})$/i` ile doğrulanmadan özel değişkene yazılmaz. |
 
 ---
 

@@ -49,13 +49,13 @@ $kfr_total_all = array_sum( $counts );
 
 	<!-- Durum sekmeleri -->
 	<div class="kfr-tabs">
-		<a class="kfr-tab<?php echo '' === $filters['status'] ? ' is-active' : ''; ?>"
+		<a class="kfr-tab<?php echo '' === $filters['status'] ? ' kfr-tab--active' : ''; ?>"
 			href="<?php echo esc_url( $kfr_base ); ?>">
 			<?php esc_html_e( 'Tümü', 'kuafor-randevu' ); ?>
 			<span class="kfr-tab__count"><?php echo esc_html( (string) $kfr_total_all ); ?></span>
 		</a>
 		<?php foreach ( $statuses as $kfr_key => $kfr_label ) : ?>
-			<a class="kfr-tab<?php echo $filters['status'] === $kfr_key ? ' is-active' : ''; ?>"
+			<a class="kfr-tab<?php echo $filters['status'] === $kfr_key ? ' kfr-tab--active' : ''; ?>"
 				href="<?php echo esc_url( add_query_arg( 'status', $kfr_key, $kfr_base ) ); ?>">
 				<?php echo esc_html( $kfr_label ); ?>
 				<span class="kfr-tab__count"><?php echo esc_html( (string) ( $counts[ $kfr_key ] ?? 0 ) ); ?></span>
@@ -157,7 +157,7 @@ $kfr_total_all = array_sum( $counts );
 							<td class="kfr-mono kfr-nowrap"><?php echo esc_html( (string) $kfr_row['reference_code'] ); ?></td>
 
 							<td>
-								<button type="button" class="kfr-person" style="border:none;background:none;cursor:pointer;padding:0"
+								<button type="button" class="kfr-person kfr-plain"
 									data-kfr-customer="<?php echo esc_attr( (string) $kfr_row['customer_id'] ); ?>">
 									<span class="kfr-avatar">
 										<?php
@@ -169,7 +169,7 @@ $kfr_total_all = array_sum( $counts );
 										);
 										?>
 									</span>
-									<span style="text-align:left">
+									<span class="kfr-text-left">
 										<span class="kfr-person__name"><?php echo esc_html( $kfr_name ); ?></span><br>
 										<span class="kfr-muted">
 											<?php echo esc_html( Formatter::phone( (string) ( $kfr_row['customer_phone'] ?? '' ) ) ); ?>
@@ -251,9 +251,9 @@ $kfr_total_all = array_sum( $counts );
 					);
 					?>
 					<?php if ( $kfr_page === (int) $result['page'] ) : ?>
-						<span class="is-current"><?php echo esc_html( (string) $kfr_page ); ?></span>
+						<span class="kfr-pagination__item kfr-pagination__item--current"><?php echo esc_html( (string) $kfr_page ); ?></span>
 					<?php else : ?>
-						<a href="<?php echo esc_url( $kfr_url ); ?>"><?php echo esc_html( (string) $kfr_page ); ?></a>
+						<a class="kfr-pagination__item" href="<?php echo esc_url( $kfr_url ); ?>"><?php echo esc_html( (string) $kfr_page ); ?></a>
 					<?php endif; ?>
 				<?php endfor; ?>
 			</div>

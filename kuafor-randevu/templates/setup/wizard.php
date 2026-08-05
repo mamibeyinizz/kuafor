@@ -129,7 +129,7 @@ $kfr_book  = $settings['booking'];
 							$kfr_config = $kfr_hours[ $kfr_day ] ?? array();
 							$kfr_closed = ! empty( $kfr_config['closed'] );
 							?>
-							<div class="kfr-schedule__row<?php echo $kfr_closed ? ' is-off' : ''; ?>">
+							<div class="kfr-schedule__row<?php echo $kfr_closed ? ' kfr-schedule__row--off' : ''; ?>">
 								<label class="kfr-switch">
 									<input type="checkbox" name="hours[<?php echo esc_attr( (string) $kfr_day ); ?>][open_day]"
 										value="1" data-kfr-day-toggle <?php checked( ! $kfr_closed ); ?>>
@@ -331,7 +331,7 @@ $kfr_book  = $settings['booking'];
 					<?php esc_html_e( 'Yeni randevulardan nasıl haberdar olmak istersiniz?', 'kuafor-randevu' ); ?>
 				</p>
 
-				<div class="kfr-setup__channel is-active">
+				<div class="kfr-setup__channel kfr-setup__channel--active">
 					<div class="kfr-setup__channel-head">
 						<span class="kfr-setup__channel-icon">🔔</span>
 						<div>
@@ -368,7 +368,7 @@ $kfr_book  = $settings['booking'];
 					</div>
 				</div>
 
-				<div class="kfr-setup__channel is-disabled">
+				<div class="kfr-setup__channel kfr-setup__channel--disabled">
 					<div class="kfr-setup__channel-head">
 						<span class="kfr-setup__channel-icon">💬</span>
 						<div>
@@ -406,7 +406,7 @@ $kfr_book  = $settings['booking'];
 					<?php esc_html_e( 'Elementor kullanıyorsanız "Kuaför Randevu" kategorisindeki "Randevu Formu" widget\'ını sürükleyip bırakabilirsiniz.', 'kuafor-randevu' ); ?>
 				</p>
 
-				<div class="kfr-flex kfr-gap kfr-wrap kfr-mt" style="justify-content:center">
+				<div class="kfr-flex kfr-gap kfr-wrap kfr-mt kfr-center">
 					<a class="kfr-btn kfr-btn--primary" href="<?php echo esc_url( $dashboard_url ); ?>">
 						<?php esc_html_e( 'Panele Git', 'kuafor-randevu' ); ?>
 					</a>
@@ -493,7 +493,7 @@ $kfr_book  = $settings['booking'];
 			<div class="kfr-setup__subtitle"><?php esc_html_e( 'Çalışma günleri ve saatleri', 'kuafor-randevu' ); ?></div>
 			<div class="kfr-schedule" data-kfr-staff-schedule>
 				<?php foreach ( $day_names as $kfr_day => $kfr_day_name ) : ?>
-					<div class="kfr-schedule__row<?php echo 0 === $kfr_day ? ' is-off' : ''; ?>" data-day="<?php echo esc_attr( (string) $kfr_day ); ?>">
+					<div class="kfr-schedule__row<?php echo 0 === $kfr_day ? ' kfr-schedule__row--off' : ''; ?>" data-day="<?php echo esc_attr( (string) $kfr_day ); ?>">
 						<label class="kfr-switch">
 							<input type="checkbox" data-schedule="is_working" data-kfr-day-toggle
 								<?php checked( 0 !== $kfr_day ); ?>>

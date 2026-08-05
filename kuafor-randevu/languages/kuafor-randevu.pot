@@ -3,7 +3,7 @@
 # This file is distributed under the GPL-2.0-or-later license.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kuafor Randevu 1.0.0\n"
+"Project-Id-Version: Kuafor Randevu 1.1.0\n"
 "Report-Msgid-Bugs-To: https://example.com/kuafor-randevu\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -12,692 +12,12 @@ msgstr ""
 "X-Domain: kuafor-randevu\n"
 
 
-#: includes/Admin/AdminMenu.php:93 includes/Admin/AdminNotices.php:88 includes/Admin/AdminNotices.php:124 includes/Admin/AdminNotices.php:167 includes/Frontend/Elementor/ElementorLoader.php:77
-msgid "Kuaför Randevu"
+#: includes/Ajax/AdminAjaxController.php:1338
+msgid "%1$d hizmet eklendi, %2$d hizmet güncellendi, %3$d yeni kategori oluşturuldu, %4$d satır atlandı."
 msgstr ""
 
-#: includes/Admin/AdminMenu.php:103 templates/admin/dashboard.php:33
-msgid "Gösterge Paneli"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:104 includes/Admin/AdminMenu.php:146 templates/admin/appointments.php:28
-msgid "Randevular"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:105 templates/admin/calendar.php:21
-msgid "Takvim"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:106 templates/admin/customers.php:24
-msgid "Müşteriler"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:107 includes/Setup/SetupWizard.php:122 templates/admin/staff.php:22 templates/setup/wizard.php:194
-msgid "Personeller"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:108 includes/Setup/SetupWizard.php:117 templates/admin/services.php:40
-msgid "Hizmetler"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:109 templates/admin/reports.php:37
-msgid "Raporlar"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:110 includes/Core/Plugin.php:330 templates/admin/settings.php:42
-msgid "Ayarlar"
-msgstr ""
-
-#: includes/Admin/AdminMenu.php:132 includes/Admin/AdminMenu.php:133 templates/admin/settings.php:49
-msgid "Kurulum Sihirbazı"
-msgstr ""
-
-#: includes/Admin/AdminNotices.php:89
-msgid "Sisteminizi kullanmaya başlamak için kurulum sihirbazını tamamlayınız."
-msgstr ""
-
-#: includes/Admin/AdminNotices.php:91
-msgid "Kurulumu Başlat"
-msgstr ""
-
-#: includes/Admin/AdminNotices.php:138
-msgid "Randevuları görüntüle"
-msgstr ""
-
-#: includes/Admin/AdminNotices.php:168
-msgid "Aktif personeliniz bulunmuyor. Personel eklenmeden randevu formunda müsait saat görüntülenemez."
-msgstr ""
-
-#: includes/Admin/AdminNotices.php:170
-msgid "Personel ekle"
-msgstr ""
-
-#: includes/Admin/Exporter.php:93
-msgid "Güvenlik doğrulaması başarısız."
-msgstr ""
-
-#: includes/Admin/Exporter.php:94
-msgid "Hata"
-msgstr ""
-
-#: includes/Admin/Exporter.php:101 includes/Ajax/AbstractAjaxController.php:107 includes/Setup/SetupWizard.php:628
-msgid "Bu işlem için yetkiniz bulunmuyor."
-msgstr ""
-
-#: includes/Admin/Exporter.php:102 includes/Admin/Pages/AbstractPage.php:76 includes/Setup/SetupWizard.php:147
-msgid "Yetkisiz erişim"
-msgstr ""
-
-#: includes/Admin/Pages/AbstractPage.php:75 includes/Setup/SetupWizard.php:146
-msgid "Bu sayfayı görüntüleme yetkiniz bulunmuyor."
-msgstr ""
-
-#: includes/Admin/Pages/StaffPage.php:67 templates/admin/services.php:190 templates/admin/services.php:277
-msgid "Kategorisiz"
-msgstr ""
-
-#: includes/Ajax/AbstractAjaxController.php:90
-msgid "Güvenlik doğrulaması başarısız. Lütfen sayfayı yenileyip tekrar deneyiniz."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:139
-msgid "Geçersiz istek."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:196
-msgid "Randevu oluşturuldu."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:215 includes/Ajax/AdminAjaxController.php:256
-msgid "Geçersiz randevu."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:264
-msgid "Not kaydedildi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:286 includes/Services/BookingService.php:386 includes/Services/BookingService.php:518
-msgid "Randevu bulunamadı."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:381
-msgid "Geçerli bir tarih aralığı belirtiniz."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:542
-msgid "Müşteri bulunamadı."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:602
-msgid "Geçersiz müşteri."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:626
-msgid "Müşteri güncellenemedi. Bu telefon numarası başka bir müşteriye ait olabilir."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:629
-msgid "Müşteri bilgileri güncellendi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:653
-msgid "Müşteri kara listeye alındı."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:654
-msgid "Müşteri kara listeden çıkarıldı."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:680
-msgid "Not metni boş olamaz."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:689
-msgid "Not kaydedilemedi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:696
-msgid "Not eklendi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:726
-msgid "Not silindi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:747 includes/Ajax/AdminAjaxController.php:747
-msgid "Kategori adı zorunludur."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:773
-msgid "Kategori kaydedilemedi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:778
-msgid "Kategori kaydedildi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:800
-msgid "Kategori silindi. Bağlı hizmetler kategorisiz olarak korundu."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:819
-msgid "Hizmet adı zorunludur."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:859
-msgid "Hizmet kaydedilemedi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:888
-msgid "Hizmet kaydedildi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:917
-msgid "Bu hizmete ait randevu kayıtları bulunduğu için hizmet silinmedi, pasife alındı."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:927
-msgid "Hizmet silindi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:955 includes/Ajax/AdminAjaxController.php:956
-msgid "Personel adı zorunludur."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:987
-msgid "Personel kaydedilemedi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1002
-msgid "Personel kaydedildi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1027
-msgid "Bu personele ait randevu kayıtları bulunduğu için personel silinmedi, pasife alındı."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1037
-msgid "Personel silindi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1060
-msgid "Personel bulunamadı."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1098
-msgid "Geçerli bir izin tarihi giriniz."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1124
-msgid "İzin kaydedilemedi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1129
-msgid "İzin eklendi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1154
-msgid "İzin silindi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1176
-msgid "Tatil adı ve tarihi zorunludur."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1203
-msgid "Tatil günü kaydedildi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1223
-msgid "Tatil günü silindi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1246
-msgid "%d resmi tatil günü eklendi."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1271
-msgid "Geçersiz ayar bölümü."
-msgstr ""
-
-#: includes/Ajax/AdminAjaxController.php:1346
-msgid "Ayarlar kaydedildi."
-msgstr ""
-
-#: includes/Ajax/PublicAjaxController.php:99
-msgid "Geçerli bir kategori seçiniz."
-msgstr ""
-
-#: includes/Ajax/PublicAjaxController.php:136 includes/Ajax/PublicAjaxController.php:173
-msgid "Geçerli bir hizmet seçiniz."
-msgstr ""
-
-#: includes/Ajax/PublicAjaxController.php:210
-msgid "Lütfen hizmet ve tarih seçiniz."
-msgstr ""
-
-#: includes/Ajax/PublicAjaxController.php:285
-msgid "Randevu talebiniz alınmıştır. Onaylandığında sizinle iletişime geçilecektir."
-msgstr ""
-
-#: includes/Ajax/PublicAjaxController.php:286
-msgid "Randevunuz oluşturulmuştur. Sizi aramızda görmekten mutluluk duyacağız."
-msgstr ""
-
-#: includes/Core/Assets.php:203 includes/Core/Assets.php:254 templates/frontend/wizard.php:256
-msgid "Yükleniyor…"
-msgstr ""
-
-#: includes/Core/Assets.php:204
-msgid "Bir hata oluştu. Lütfen tekrar deneyiniz."
-msgstr ""
-
-#: includes/Core/Assets.php:205
-msgid "Bağlantı hatası. İnternet bağlantınızı kontrol ediniz."
-msgstr ""
-
-#: includes/Core/Assets.php:206
-msgid "Şu anda görüntülenecek kategori bulunmuyor."
-msgstr ""
-
-#: includes/Core/Assets.php:207 templates/admin/services.php:166
-msgid "Bu kategoride hizmet bulunmuyor."
-msgstr ""
-
-#: includes/Core/Assets.php:208
-msgid "Bu hizmeti veren personel bulunmuyor."
-msgstr ""
-
-#: includes/Core/Assets.php:209
-msgid "Seçtiğiniz tarihte müsait saat bulunmuyor. Lütfen başka bir gün seçiniz."
-msgstr ""
-
-#: includes/Core/Assets.php:210
-msgid "Lütfen bir tarih seçiniz."
-msgstr ""
-
-#: includes/Core/Assets.php:211
-msgid "Lütfen bir saat seçiniz."
-msgstr ""
-
-#: includes/Core/Assets.php:212
-msgid "Fark etmez"
-msgstr ""
-
-#: includes/Core/Assets.php:213
-msgid "İlk müsait personel atanır"
-msgstr ""
-
-#: includes/Core/Assets.php:214
-msgid "Randevunuz oluşturuluyor…"
-msgstr ""
-
-#: includes/Core/Assets.php:215
-msgid "Sabah"
-msgstr ""
-
-#: includes/Core/Assets.php:216
-msgid "Öğleden Sonra"
-msgstr ""
-
-#: includes/Core/Assets.php:217
-msgid "Akşam"
-msgstr ""
-
-#: includes/Core/Assets.php:218
-msgid "Bu alan zorunludur."
-msgstr ""
-
-#: includes/Core/Assets.php:219
-msgid "Geçerli bir telefon numarası giriniz."
-msgstr ""
-
-#: includes/Core/Assets.php:220 includes/Support/Validator.php:137
-msgid "Geçerli bir e-posta adresi giriniz."
-msgstr ""
-
-#: includes/Core/Assets.php:221
-msgid "Devam etmek için KVKK metnini onaylamanız gerekmektedir."
-msgstr ""
-
-#: includes/Core/Assets.php:222 includes/Services/BookingService.php:758
-msgid "Seçtiğiniz saat az önce dolmuş. Lütfen başka bir saat seçiniz."
-msgstr ""
-
-#: includes/Core/Assets.php:223 templates/frontend/wizard.php:150
-msgid "Dolu"
-msgstr ""
-
-#: includes/Core/Assets.php:224 templates/frontend/wizard.php:148
-msgid "Müsait"
-msgstr ""
-
-#: includes/Core/Assets.php:227 templates/frontend/wizard.php:269 templates/setup/wizard.php:431
-msgid "Devam Et"
-msgstr ""
-
-#: includes/Core/Assets.php:228
-msgid "Randevu Oluştur"
-msgstr ""
-
-#: includes/Core/Assets.php:229 includes/Services/BookingService.php:660
-msgid "hizmet"
-msgstr ""
-
-#: includes/Core/Assets.php:230 includes/Frontend/Shortcode.php:170 templates/admin/services.php:154 templates/admin/services.php:275
-msgid "Kategori"
-msgstr ""
-
-#: includes/Core/Assets.php:231 includes/Frontend/Shortcode.php:177 includes/Notifications/Channels/EmailChannel.php:219 includes/Services/ReportService.php:362 templates/admin/appointments.php:94 templates/admin/calendar.php:88
-msgid "Hizmet"
-msgstr ""
-
-#: includes/Core/Assets.php:232 includes/Frontend/Shortcode.php:184 includes/Notifications/Channels/EmailChannel.php:220 includes/Services/ReportService.php:363 templates/admin/appointments.php:81 templates/admin/calendar.php:104
-msgid "Personel"
-msgstr ""
-
-#: includes/Core/Assets.php:233 includes/Frontend/Shortcode.php:190 includes/Notifications/Channels/EmailChannel.php:221 includes/Services/BookingService.php:667 includes/Services/ReportService.php:358 templates/admin/calendar.php:116
-msgid "Tarih"
-msgstr ""
-
-#: includes/Core/Assets.php:234 includes/Frontend/Shortcode.php:194 includes/Notifications/Channels/EmailChannel.php:222 includes/Services/BookingService.php:669 includes/Services/ReportService.php:359 templates/admin/calendar.php:121
-msgid "Saat"
-msgstr ""
-
-#: includes/Core/Assets.php:235 includes/Notifications/Channels/EmailChannel.php:223 templates/admin/services.php:155 templates/setup/wizard.php:460
-msgid "Süre"
-msgstr ""
-
-#: includes/Core/Assets.php:236 includes/Notifications/Channels/EmailChannel.php:224 includes/Services/ReportService.php:365 templates/admin/appointments.php:132
-msgid "Ücret"
-msgstr ""
-
-#: includes/Core/Assets.php:237
-msgid "Ad Soyad"
-msgstr ""
-
-#: includes/Core/Assets.php:238 includes/Services/BookingService.php:665 includes/Services/ReportService.php:361 templates/admin/calendar.php:138 templates/admin/settings.php:103 templates/admin/staff.php:180
-msgid "Telefon"
-msgstr ""
-
-#: includes/Core/Assets.php:239 templates/admin/calendar.php:143 templates/admin/settings.php:97 templates/admin/staff.php:184 templates/frontend/wizard.php:196 templates/setup/wizard.php:107
-msgid "E-Posta"
-msgstr ""
-
-#: includes/Core/Assets.php:240
-msgid "Not"
-msgstr ""
-
-#: includes/Core/Assets.php:241 includes/Notifications/Channels/EmailChannel.php:225 includes/Services/ReportService.php:366 templates/admin/appointments.php:133 templates/admin/dashboard.php:154 templates/admin/services.php:119
-msgid "Durum"
-msgstr ""
-
-#: includes/Core/Assets.php:242 includes/Notifications/Channels/EmailChannel.php:218 includes/Services/ReportService.php:357
-msgid "Takip Kodu"
-msgstr ""
-
-#: includes/Core/Assets.php:243
-msgid "Randevunuz onay bekleyecek; onaylandığında sizinle iletişime geçilecektir."
-msgstr ""
-
-#: includes/Core/Assets.php:255
-msgid "Kaydediliyor…"
-msgstr ""
-
-#: includes/Core/Assets.php:256 includes/Setup/SetupWizard.php:235
-msgid "Kaydedildi."
-msgstr ""
-
-#: includes/Core/Assets.php:257
-msgid "Bir hata oluştu."
-msgstr ""
-
-#: includes/Core/Assets.php:258
-msgid "Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz."
-msgstr ""
-
-#: includes/Core/Assets.php:259
-msgid "Randevuyu onaylamak istediğinize emin misiniz?"
-msgstr ""
-
-#: includes/Core/Assets.php:260
-msgid "Randevuyu reddetmek istediğinize emin misiniz? Saat yeniden müsait hâle gelecektir."
-msgstr ""
-
-#: includes/Core/Assets.php:261
-msgid "Red sebebi (isteğe bağlı):"
-msgstr ""
-
-#: includes/Core/Assets.php:262
-msgid "İptal sebebi (isteğe bağlı):"
-msgstr ""
-
-#: includes/Core/Assets.php:263
-msgid "Kayıt bulunamadı."
-msgstr ""
-
-#: includes/Core/Assets.php:264 templates/admin/services.php:261
-msgid "Görsel Seç"
-msgstr ""
-
-#: includes/Core/Assets.php:265
-msgid "Bu görseli kullan"
-msgstr ""
-
-#: includes/Core/Assets.php:266 templates/admin/calendar.php:35
-msgid "Bugün"
-msgstr ""
-
-#: includes/Core/Assets.php:267 templates/admin/calendar.php:54
-msgid "Gün"
-msgstr ""
-
-#: includes/Core/Assets.php:268 templates/admin/calendar.php:57
-msgid "Hafta"
-msgstr ""
-
-#: includes/Core/Assets.php:269 templates/admin/calendar.php:60
-msgid "Ay"
-msgstr ""
-
-#: includes/Core/Assets.php:270
-msgid "Randevu yok"
-msgstr ""
-
-#: includes/Core/Assets.php:271
-msgid "Yeni Randevu"
-msgstr ""
-
-#: includes/Core/Assets.php:272
-msgid "Lütfen zorunlu alanları doldurunuz."
-msgstr ""
-
-#: includes/Core/Capabilities.php:85
-msgid "Salon Yöneticisi"
-msgstr ""
-
-#: includes/Core/Capabilities.php:104
-msgid "Salon Resepsiyon"
-msgstr ""
-
-#: includes/Core/Plugin.php:335
-msgid "Panel"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:46 templates/admin/settings.php:33
-msgid "Randevu Formu"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:103
-msgid "Randevu Ayarları"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:111
-msgid "Başlık"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:113 includes/Frontend/Elementor/BookingWidget.php:114 templates/frontend/wizard.php:36
-msgid "Online Randevu"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:121
-msgid "Başlığı Göster"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:123
-msgid "Evet"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:124
-msgid "Hayır"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:133
-msgid "Ön Seçili Kategori"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:137
-msgid "Kategori seçilirse sihirbaz doğrudan hizmet adımından başlar."
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:144
-msgid "Ön Seçili Hizmet"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:148
-msgid "Tek hizmete özel sayfa oluşturmak için kullanınız."
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:155
-msgid "Ön Seçili Personel"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:165
-msgid "Fiyatları Gizle"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:167 includes/Frontend/Elementor/BookingWidget.php:179
-msgid "Gizle"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:168 includes/Frontend/Elementor/BookingWidget.php:180
-msgid "Göster"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:177
-msgid "Personel Adımını Gizle"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:183
-msgid "Gizlendiğinde ilk müsait personel otomatik atanır."
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:192
-msgid "Görünüm"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:200 templates/admin/settings.php:412
-msgid "Tema"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:203
-msgid "Ayarlardaki tema"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:204 templates/admin/settings.php:415
-msgid "Açık"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:205 templates/admin/settings.php:418
-msgid "Koyu"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:214
-msgid "Vurgu Rengi"
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:217
-msgid "Boş bırakılırsa eklenti ayarlarındaki renk kullanılır."
-msgstr ""
-
-#: includes/Frontend/Elementor/BookingWidget.php:258 includes/Frontend/Elementor/BookingWidget.php:280 includes/Frontend/Elementor/BookingWidget.php:301 templates/admin/settings.php:466
-msgid "— Seçilmedi —"
-msgstr ""
-
-#: includes/Frontend/Shortcode.php:198
-msgid "Bilgiler"
-msgstr ""
-
-#: includes/Frontend/Shortcode.php:202
-msgid "Onay"
-msgstr ""
-
-#: includes/Models/CustomerNote.php:60
-msgid "Sistem"
-msgstr ""
-
-#: includes/Notifications/Channels/AdminPanelChannel.php:60 templates/setup/wizard.php:338
-msgid "Panel Bildirimi"
-msgstr ""
-
-#: includes/Notifications/Channels/AdminPanelChannel.php:69
-msgid "Yeni randevular yönetim panelinde bildirim olarak gösterilir. Ek bir yapılandırma gerektirmez."
-msgstr ""
-
-#: includes/Notifications/Channels/AdminPanelChannel.php:109 includes/Notifications/Channels/EmailChannel.php:196
-msgid "Yeni randevu talebi"
-msgstr ""
-
-#: includes/Notifications/Channels/AdminPanelChannel.php:110 includes/Notifications/NotificationEvent.php:130
-msgid "Randevu iptal edildi"
-msgstr ""
-
-#: includes/Notifications/Channels/AdminPanelChannel.php:111
-msgid "Müşteri randevuya gelmedi"
-msgstr ""
-
-#: includes/Notifications/Channels/AdminPanelChannel.php:116
-msgid "%1$s · %2$s · %3$s %4$s"
-msgstr ""
-
-#: includes/Notifications/Channels/AdminPanelChannel.php:126 includes/Notifications/Channels/EmailChannel.php:203
-msgid "Randevu bildirimi"
-msgstr ""
-
-#: includes/Notifications/Channels/EmailChannel.php:70 templates/setup/wizard.php:351
-msgid "E-Posta Bildirimi"
-msgstr ""
-
-#: includes/Notifications/Channels/EmailChannel.php:79
-msgid "Randevu onay ve bilgilendirme e-postalarını WordPress e-posta sistemi üzerinden gönderir. Ek API anahtarı gerektirmez."
-msgstr ""
-
-#: includes/Notifications/Channels/EmailChannel.php:197
-msgid "Randevunuz onaylandı"
-msgstr ""
-
-#: includes/Notifications/Channels/EmailChannel.php:198
-msgid "Randevu talebiniz hakkında"
-msgstr ""
-
-#: includes/Notifications/Channels/EmailChannel.php:199
-msgid "Randevunuz iptal edildi"
-msgstr ""
-
-#: includes/Notifications/Channels/EmailChannel.php:200 includes/Notifications/NotificationEvent.php:133
-msgid "Randevu hatırlatması"
-msgstr ""
-
-#: includes/Notifications/Channels/SmsChannel.php:86
-msgid "SMS Bildirimi"
-msgstr ""
-
-#: includes/Notifications/Channels/SmsChannel.php:95
-msgid "Müşteriye randevu onay ve hatırlatma SMS'i gönderir. Kullanmak için SMS sağlayıcınızın API anahtarını giriniz."
-msgstr ""
-
-#: includes/Notifications/Channels/SmsChannel.php:182
-msgid "%1$s - Randevunuz onaylandı. %2$s %3$s, %4$s. Takip kodu: %5$s"
+#: includes/Support/Formatter.php:66
+msgid "%1$d sa %2$d dk"
 msgstr ""
 
 #: includes/Notifications/Channels/SmsChannel.php:183
@@ -708,440 +28,12 @@ msgstr ""
 msgid "%1$s - %2$s %3$s tarihli randevunuz iptal edilmiştir."
 msgstr ""
 
+#: includes/Notifications/Channels/SmsChannel.php:182
+msgid "%1$s - Randevunuz onaylandı. %2$s %3$s, %4$s. Takip kodu: %5$s"
+msgstr ""
+
 #: includes/Notifications/Channels/SmsChannel.php:185
 msgid "%1$s - Yarın %3$s saatinde %4$s randevunuz bulunmaktadır."
-msgstr ""
-
-#: includes/Notifications/Channels/WhatsAppChannel.php:74
-msgid "WhatsApp Bildirimi"
-msgstr ""
-
-#: includes/Notifications/Channels/WhatsAppChannel.php:83
-msgid "Randevu bilgilendirmelerini WhatsApp Business API üzerinden gönderir. Kullanmak için API anahtarı ve telefon numarası kimliği gereklidir."
-msgstr ""
-
-#: includes/Notifications/Channels/WhatsAppChannel.php:139
-msgid "*%1\\$s*\\n\\nRandevu bilgileriniz:\\n📅 %2\\$s\\n🕐 %3\\$s\\n💇 %4\\$s"
-msgstr ""
-
-#: includes/Notifications/NotificationEvent.php:127
-msgid "Yeni randevu oluşturuldu"
-msgstr ""
-
-#: includes/Notifications/NotificationEvent.php:128
-msgid "Randevu onaylandı"
-msgstr ""
-
-#: includes/Notifications/NotificationEvent.php:129
-msgid "Randevu reddedildi"
-msgstr ""
-
-#: includes/Notifications/NotificationEvent.php:131
-msgid "Randevu tamamlandı"
-msgstr ""
-
-#: includes/Notifications/NotificationEvent.php:132
-msgid "Müşteri gelmedi"
-msgstr ""
-
-#: includes/Repositories/AppointmentRepository.php:632
-msgid "Onaylanmadan süresi doldu"
-msgstr ""
-
-#: includes/Services/AvailabilityService.php:139
-msgid "Geçersiz tarih."
-msgstr ""
-
-#: includes/Services/AvailabilityService.php:149
-msgid "Geçmiş tarihlere randevu oluşturulamaz."
-msgstr ""
-
-#: includes/Services/AvailabilityService.php:159
-msgid "Aynı gün için randevu alınamaz."
-msgstr ""
-
-#: includes/Services/AvailabilityService.php:171
-msgid "Randevular en az %d gün öncesinden alınmalıdır."
-msgstr ""
-
-#: includes/Services/AvailabilityService.php:182
-msgid "En fazla %d gün sonrası için randevu alabilirsiniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:157
-msgid "Seçilen hizmet bulunamadı."
-msgstr ""
-
-#: includes/Services/BookingService.php:171
-msgid "Seçtiğiniz saat için müsait personel bulunmuyor."
-msgstr ""
-
-#: includes/Services/BookingService.php:178
-msgid "Seçilen personel bulunamadı."
-msgstr ""
-
-#: includes/Services/BookingService.php:183 includes/Services/BookingService.php:551
-msgid "Seçilen personel bu hizmeti vermemektedir."
-msgstr ""
-
-#: includes/Services/BookingService.php:190
-msgid "Seçtiğiniz saat maalesef dolmuş. Lütfen başka bir saat seçiniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:200
-msgid "Çok fazla randevu talebi gönderdiniz. Lütfen bir süre sonra tekrar deneyiniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:258
-msgid "Onay bekleyen en fazla %d randevunuz olabilir. Mevcut randevularınız onaylandıktan sonra yeni talep oluşturabilirsiniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:344
-msgid "Randevu oluşturuldu ancak okunamadı. Lütfen panelden kontrol ediniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:365
-msgid "Randevu talebiniz alındı."
-msgstr ""
-
-#: includes/Services/BookingService.php:397
-msgid "Randevu zaten bu durumda."
-msgstr ""
-
-#: includes/Services/BookingService.php:408
-msgid "\"%1$s\" durumundaki bir randevu \"%2$s\" durumuna geçirilemez."
-msgstr ""
-
-#: includes/Services/BookingService.php:447
-msgid "Randevu güncellenemedi."
-msgstr ""
-
-#: includes/Services/BookingService.php:494
-msgid "Randevu durumu güncellendi."
-msgstr ""
-
-#: includes/Services/BookingService.php:527
-msgid "İptal edilmiş veya reddedilmiş randevu taşınamaz."
-msgstr ""
-
-#: includes/Services/BookingService.php:540
-msgid "Geçerli bir tarih ve saat giriniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:602
-msgid "Seçtiğiniz saat dolu. Lütfen başka bir saat seçiniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:622
-msgid "Randevu güncellendi."
-msgstr ""
-
-#: includes/Services/BookingService.php:661 includes/Services/BookingService.php:662 templates/admin/calendar.php:128 templates/admin/staff.php:162 templates/frontend/wizard.php:164 templates/setup/wizard.php:473
-msgid "Ad"
-msgstr ""
-
-#: includes/Services/BookingService.php:663 includes/Services/BookingService.php:664 templates/admin/calendar.php:133 templates/admin/staff.php:166 templates/frontend/wizard.php:174 templates/setup/wizard.php:475
-msgid "Soyad"
-msgstr ""
-
-#: includes/Services/BookingService.php:681
-msgid "Devam edebilmek için KVKK aydınlatma metnini onaylamanız gerekmektedir."
-msgstr ""
-
-#: includes/Services/BookingService.php:759
-msgid "Müşteri kaydı oluşturulamadı. Lütfen bilgilerinizi kontrol ediniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:760 includes/Services/CustomerService.php:161 includes/Services/CustomerService.php:171
-msgid "Randevu talebiniz alınamadı. Lütfen salonumuzla iletişime geçiniz."
-msgstr ""
-
-#: includes/Services/BookingService.php:761
-msgid "Onay bekleyen randevu limitinize ulaştınız."
-msgstr ""
-
-#: includes/Services/BookingService.php:768
-msgid "Randevu oluşturulurken bir hata oluştu. Lütfen tekrar deneyiniz."
-msgstr ""
-
-#: includes/Services/HolidayService.php:51
-msgid "Yılbaşı"
-msgstr ""
-
-#: includes/Services/HolidayService.php:52
-msgid "Ulusal Egemenlik ve Çocuk Bayramı"
-msgstr ""
-
-#: includes/Services/HolidayService.php:53
-msgid "Emek ve Dayanışma Günü"
-msgstr ""
-
-#: includes/Services/HolidayService.php:54
-msgid "Atatürk'ü Anma, Gençlik ve Spor Bayramı"
-msgstr ""
-
-#: includes/Services/HolidayService.php:55
-msgid "Demokrasi ve Millî Birlik Günü"
-msgstr ""
-
-#: includes/Services/HolidayService.php:56
-msgid "Zafer Bayramı"
-msgstr ""
-
-#: includes/Services/HolidayService.php:57
-msgid "Cumhuriyet Bayramı"
-msgstr ""
-
-#: includes/Services/HolidayService.php:70
-msgid "Ramazan Bayramı"
-msgstr ""
-
-#: includes/Services/HolidayService.php:71
-msgid "Kurban Bayramı"
-msgstr ""
-
-#: includes/Services/ReportService.php:360 templates/admin/appointments.php:129 templates/admin/customers.php:67 templates/admin/dashboard.php:151
-msgid "Müşteri"
-msgstr ""
-
-#: includes/Services/ReportService.php:364
-msgid "Süre (dk)"
-msgstr ""
-
-#: includes/Services/ReportService.php:367
-msgid "Kaynak"
-msgstr ""
-
-#: includes/Services/ReportService.php:368
-msgid "Oluşturulma"
-msgstr ""
-
-#: includes/Services/SettingsService.php:288
-msgid "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin randevu işlemleri için işlenmesini onaylıyorum."
-msgstr ""
-
-#: includes/Services/SettingsService.php:293
-msgid "Kişisel verilerimin randevu oluşturma amacıyla işlenmesini onaylıyorum."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:112 templates/setup/wizard.php:61
-msgid "İşletme Bilgileri"
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:113
-msgid "Salonunuzun adı, iletişim bilgileri ve çalışma saatleri."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:118
-msgid "Kategoriler ve her kategorideki hizmetler."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:123
-msgid "Personel bilgileri, yetkili hizmetler ve mesai saatleri."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:127 templates/admin/settings.php:32 templates/setup/wizard.php:212
-msgid "Randevu Kuralları"
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:128
-msgid "Randevu alma süreleri ve onay kuralları."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:132 templates/admin/dashboard.php:41 templates/admin/settings.php:34
-msgid "Bildirimler"
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:133
-msgid "Bildirim tercihleri ve ileride eklenecek entegrasyonlar."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:205
-msgid "Geçersiz kurulum adımı."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:263
-msgid "Kurulum tamamlandı."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:296
-msgid "Salon adı zorunludur."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:556
-msgid "Maksimum randevu süresi, minimum süreden büyük olmalıdır."
-msgstr ""
-
-#: includes/Setup/SetupWizard.php:618
-msgid "Güvenlik doğrulaması başarısız. Sayfayı yenileyip tekrar deneyiniz."
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:206
-msgid "Pazar"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:207
-msgid "Pazartesi"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:208
-msgid "Salı"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:209
-msgid "Çarşamba"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:210
-msgid "Perşembe"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:211
-msgid "Cuma"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:212
-msgid "Cumartesi"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:223
-msgid "Paz"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:224
-msgid "Pzt"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:225
-msgid "Sal"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:226
-msgid "Çar"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:227
-msgid "Per"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:228
-msgid "Cum"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:229
-msgid "Cmt"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:240
-msgid "Ocak"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:241
-msgid "Şubat"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:242
-msgid "Mart"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:243
-msgid "Nisan"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:244
-msgid "Mayıs"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:245
-msgid "Haziran"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:246
-msgid "Temmuz"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:247
-msgid "Ağustos"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:248
-msgid "Eylül"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:249
-msgid "Ekim"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:250
-msgid "Kasım"
-msgstr ""
-
-#: includes/Support/DateTimeHelper.php:251
-msgid "Aralık"
-msgstr ""
-
-#: includes/Support/Formatter.php:57
-msgid "%d dk"
-msgstr ""
-
-#: includes/Support/Formatter.php:62
-msgid "%d sa"
-msgstr ""
-
-#: includes/Support/Formatter.php:66
-msgid "%1$d sa %2$d dk"
-msgstr ""
-
-#: includes/Support/Formatter.php:147
-msgid "Beklemede"
-msgstr ""
-
-#: includes/Support/Formatter.php:148 templates/admin/calendar.php:70
-msgid "Onaylandı"
-msgstr ""
-
-#: includes/Support/Formatter.php:149 templates/admin/appointments.php:224 templates/admin/calendar.php:76
-msgid "Tamamlandı"
-msgstr ""
-
-#: includes/Support/Formatter.php:150
-msgid "İptal Edildi"
-msgstr ""
-
-#: includes/Support/Formatter.php:151
-msgid "Reddedildi"
-msgstr ""
-
-#: includes/Support/Formatter.php:152 templates/admin/appointments.php:227 templates/admin/reports.php:165
-msgid "Gelmedi"
-msgstr ""
-
-#: includes/Support/Formatter.php:175
-msgid "Genel"
-msgstr ""
-
-#: includes/Support/Formatter.php:176
-msgid "Alerji / Hassasiyet"
-msgstr ""
-
-#: includes/Support/Formatter.php:177
-msgid "Boya Formülü"
-msgstr ""
-
-#: includes/Support/Formatter.php:178
-msgid "Davranış"
-msgstr ""
-
-#: includes/Support/Formatter.php:179
-msgid "İndirim"
-msgstr ""
-
-#: includes/Support/Formatter.php:180
-msgid "Tercih"
-msgstr ""
-
-#: includes/Support/Validator.php:45
-msgid "%s alanı zorunludur."
 msgstr ""
 
 #: includes/Support/Validator.php:72
@@ -1152,408 +44,1234 @@ msgstr ""
 msgid "%1$s en fazla %2$d karakter olabilir."
 msgstr ""
 
-#: includes/Support/Validator.php:109
-msgid "Geçerli bir telefon numarası giriniz. Örnek: 0532 123 45 67"
+#: includes/Notifications/Channels/AdminPanelChannel.php:116
+msgid "%1$s · %2$s · %3$s %4$s"
 msgstr ""
 
-#: includes/Support/Validator.php:130
-msgid "E-posta adresi zorunludur."
+#: includes/Support/Formatter.php:57
+msgid "%d dk"
 msgstr ""
 
-#: includes/Support/Validator.php:154
-msgid "Geçerli bir %s seçiniz."
+#: templates/setup/wizard.php:254
+msgid "%d gün sonrası"
 msgstr ""
 
-#: includes/Support/Validator.php:173
-msgid "Geçerli bir tarih seçiniz."
+#: templates/setup/wizard.php:232
+msgid "%d gün öncesi"
+msgid_plural "%d gün öncesi"
+msgstr[0] ""
+msgstr[1] ""
+
+#: templates/admin/staff.php:99
+msgid "%d hizmet"
 msgstr ""
 
-#: includes/Support/Validator.php:192
-msgid "Geçerli bir saat seçiniz."
+#: includes/Ajax/AdminAjaxController.php:1146
+msgid "%d hizmet aktifleştirildi."
 msgstr ""
 
-#: kuafor-randevu.php:57
-msgid "Kuaför Randevu en az PHP %1$s gerektirir. Sunucunuzda PHP %2$s çalışıyor."
+#: includes/Ajax/AdminAjaxController.php:1147
+msgid "%d hizmet pasife alındı."
 msgstr ""
 
-#: kuafor-randevu.php:66
-msgid "Kuaför Randevu en az WordPress %1$s gerektirir. Sitenizde WordPress %2$s kurulu."
+#: includes/Ajax/AdminAjaxController.php:1158
+msgid "%d hizmet randevu kaydı bulunduğu için silinmedi, pasife alındı."
 msgstr ""
 
-#: templates/admin/appointments.php:33
-msgid "Toplam %d randevu kaydı"
+#: includes/Ajax/AdminAjaxController.php:1145
+msgid "%d hizmet silindi."
 msgstr ""
 
-#: templates/admin/appointments.php:42 templates/admin/reports.php:44
-msgid "CSV İndir"
+#: includes/Ajax/AdminAjaxController.php:1148
+msgid "%d hizmetin fiyatı güncellendi."
 msgstr ""
 
-#: templates/admin/appointments.php:45
-msgid "Takvimde Aç"
-msgstr ""
-
-#: templates/admin/appointments.php:54 templates/admin/appointments.php:83 templates/admin/appointments.php:96 templates/admin/dashboard.php:143
-msgid "Tümü"
-msgstr ""
-
-#: templates/admin/appointments.php:74
-msgid "Arama"
-msgstr ""
-
-#: templates/admin/appointments.php:77
-msgid "Ad, telefon veya takip kodu"
-msgstr ""
-
-#: templates/admin/appointments.php:107 templates/admin/reports.php:53 templates/admin/settings.php:193 templates/admin/staff.php:263
-msgid "Başlangıç"
-msgstr ""
-
-#: templates/admin/appointments.php:113 templates/admin/reports.php:58 templates/admin/settings.php:197 templates/admin/staff.php:267
-msgid "Bitiş"
-msgstr ""
-
-#: templates/admin/appointments.php:118
-msgid "Filtrele"
-msgstr ""
-
-#: templates/admin/appointments.php:119 templates/admin/customers.php:57 templates/admin/services.php:133
-msgid "Temizle"
-msgstr ""
-
-#: templates/admin/appointments.php:128
-msgid "Kod"
-msgstr ""
-
-#: templates/admin/appointments.php:130
-msgid "Hizmet / Personel"
-msgstr ""
-
-#: templates/admin/appointments.php:131
-msgid "Tarih & Saat"
-msgstr ""
-
-#: templates/admin/appointments.php:134
-msgid "İşlemler"
-msgstr ""
-
-#: templates/admin/appointments.php:142
-msgid "Bu kriterlere uygun randevu bulunamadı."
-msgstr ""
-
-#: templates/admin/appointments.php:180 templates/admin/customers.php:106
-msgid "Kara liste"
-msgstr ""
-
-#: templates/admin/appointments.php:208
-msgid "Panelden"
-msgstr ""
-
-#: templates/admin/appointments.php:217 templates/admin/dashboard.php:219
-msgid "Onayla"
-msgstr ""
-
-#: templates/admin/appointments.php:220 templates/admin/dashboard.php:222
-msgid "Reddet"
-msgstr ""
-
-#: templates/admin/appointments.php:231 templates/admin/customers.php:153 templates/admin/dashboard.php:226
-msgid "Detay"
-msgstr ""
-
-#: templates/admin/calendar.php:23
-msgid "Boş bir saate tıklayarak hızlı randevu oluşturabilirsiniz."
-msgstr ""
-
-#: templates/admin/calendar.php:33
-msgid "Önceki"
-msgstr ""
-
-#: templates/admin/calendar.php:38
-msgid "Sonraki"
-msgstr ""
-
-#: templates/admin/calendar.php:43
-msgid "Personel filtresi"
-msgstr ""
-
-#: templates/admin/calendar.php:44
-msgid "Tüm personel"
-msgstr ""
-
-#: templates/admin/calendar.php:73
-msgid "Beklemede (çizgili)"
-msgstr ""
-
-#: templates/admin/calendar.php:79
-msgid "Tatil günü"
-msgstr ""
-
-#: templates/admin/calendar.php:90
-msgid "Seçiniz"
-msgstr ""
-
-#: templates/admin/calendar.php:106
-msgid "İlk müsait personel"
-msgstr ""
-
-#: templates/admin/calendar.php:123
-msgid "Önce hizmet ve tarih seçiniz"
-msgstr ""
-
-#: templates/admin/calendar.php:149
-msgid "Müşteri notu"
-msgstr ""
-
-#: templates/admin/calendar.php:154
-msgid "Personel notu"
-msgstr ""
-
-#: templates/admin/calendar.php:156
-msgid "Yalnızca panelde görünür"
-msgstr ""
-
-#: templates/admin/customers.php:29
-msgid "Kayıtlı %d müşteri"
-msgstr ""
-
-#: templates/admin/customers.php:39
-msgid "Gizli müşteri notlarını görüntüleme yetkiniz bulunmuyor. Notlar yalnızca yetkili yöneticilere gösterilir."
-msgstr ""
-
-#: templates/admin/customers.php:47
-msgid "Müşteri ara"
-msgstr ""
-
-#: templates/admin/customers.php:50
-msgid "Ad, soyad, telefon veya e-posta"
-msgstr ""
-
-#: templates/admin/customers.php:53
-msgid "Ara"
-msgstr ""
-
-#: templates/admin/customers.php:68
-msgid "İletişim"
-msgstr ""
-
-#: templates/admin/customers.php:69 templates/admin/reports.php:163
-msgid "Randevu"
-msgstr ""
-
-#: templates/admin/customers.php:70
-msgid "Son Randevu"
-msgstr ""
-
-#: templates/admin/customers.php:71
-msgid "Harcama"
-msgstr ""
-
-#: templates/admin/customers.php:72 templates/admin/dashboard.php:155 templates/admin/services.php:158
-msgid "İşlem"
-msgstr ""
-
-#: templates/admin/customers.php:80
-msgid "Henüz müşteri kaydı bulunmuyor."
-msgstr ""
-
-#: templates/admin/customers.php:123
-msgid "tamamlanan"
+#: includes/Ajax/AdminAjaxController.php:1149
+msgid "%d hizmetin süresi güncellendi."
 msgstr ""
 
 #: templates/admin/customers.php:130
 msgid "%d kez gelmedi"
 msgstr ""
 
-#: templates/admin/dashboard.php:51
-msgid "Takvimi Aç"
-msgstr ""
-
-#: templates/admin/dashboard.php:58
-msgid "Kurulum sihirbazını henüz tamamlamadınız."
-msgstr ""
-
-#: templates/admin/dashboard.php:60
-msgid "Kurulumu tamamla →"
-msgstr ""
-
-#: templates/admin/dashboard.php:68
-msgid "Bugünkü Randevular"
-msgstr ""
-
 #: templates/admin/dashboard.php:74
 msgid "%d onaylı"
-msgstr ""
-
-#: templates/admin/dashboard.php:82
-msgid "Bekleyen Onaylar"
-msgstr ""
-
-#: templates/admin/dashboard.php:87
-msgid "Onay bekliyor →"
-msgstr ""
-
-#: templates/admin/dashboard.php:90
-msgid "Bekleyen yok"
-msgstr ""
-
-#: templates/admin/dashboard.php:96
-msgid "Yaklaşan Randevular"
-msgstr ""
-
-#: templates/admin/dashboard.php:98
-msgid "Önümüzdeki 7 gün"
-msgstr ""
-
-#: templates/admin/dashboard.php:102
-msgid "Günlük Doluluk"
-msgstr ""
-
-#: templates/admin/dashboard.php:110
-msgid "Bugünkü Ciro"
-msgstr ""
-
-#: templates/admin/dashboard.php:118
-msgid "Bu ay: %s"
-msgstr ""
-
-#: templates/admin/dashboard.php:126
-msgid "Toplam Müşteri"
-msgstr ""
-
-#: templates/admin/dashboard.php:130
-msgid "Müşterileri gör →"
-msgstr ""
-
-#: templates/admin/dashboard.php:141
-msgid "Son Randevular"
-msgstr ""
-
-#: templates/admin/dashboard.php:162
-msgid "Henüz randevu bulunmuyor."
-msgstr ""
-
-#: templates/admin/dashboard.php:240
-msgid "Son 7 Gün"
-msgstr ""
-
-#: templates/admin/dashboard.php:264
-msgid "Bugünün Programı"
-msgstr ""
-
-#: templates/admin/dashboard.php:271
-msgid "Bugün randevu yok"
-msgstr ""
-
-#: templates/admin/dashboard.php:302
-msgid "Popüler Hizmetler"
-msgstr ""
-
-#: templates/admin/dashboard.php:303
-msgid "Son 30 gün"
-msgstr ""
-
-#: templates/admin/dashboard.php:308
-msgid "Veri yok"
-msgstr ""
-
-#: templates/admin/reports.php:62
-msgid "Raporla"
-msgstr ""
-
-#: templates/admin/reports.php:68
-msgid "Toplam Randevu"
-msgstr ""
-
-#: templates/admin/reports.php:73
-msgid "Toplam Ciro"
-msgstr ""
-
-#: templates/admin/reports.php:77
-msgid "Tamamlanan randevular"
-msgstr ""
-
-#: templates/admin/reports.php:81
-msgid "Tamamlanma Oranı"
-msgstr ""
-
-#: templates/admin/reports.php:89
-msgid "Gelmeme Oranı"
 msgstr ""
 
 #: templates/admin/reports.php:95 templates/admin/reports.php:109
 msgid "%d randevu"
 msgstr ""
 
-#: templates/admin/reports.php:103
-msgid "İptal Oranı"
+#: includes/Ajax/AdminAjaxController.php:1719
+msgid "%d resmi tatil günü eklendi."
 msgstr ""
 
-#: templates/admin/reports.php:117
-msgid "Yeni Müşteri"
+#: includes/Support/Formatter.php:62
+msgid "%d sa"
 msgstr ""
 
 #: templates/admin/reports.php:123
 msgid "%d tekrar eden"
 msgstr ""
 
-#: templates/admin/reports.php:136
-msgid "Randevu Eğilimi (Son 30 Gün)"
+#: includes/Support/Validator.php:45
+msgid "%s alanı zorunludur."
 msgstr ""
 
-#: templates/admin/reports.php:156
-msgid "Personel Performansı"
+#: templates/admin/settings.php:224
+msgid "(her yıl)"
 msgstr ""
 
-#: templates/admin/reports.php:164
-msgid "Tamamlanan"
+#: templates/frontend/wizard.php:253 templates/frontend/wizard.php:266
+msgid "(isteğe bağlı)"
 msgstr ""
 
-#: templates/admin/reports.php:166
-msgid "Çalışma"
+#: includes/Notifications/Channels/WhatsAppChannel.php:139
+msgid "*%1$s*\n\nRandevu bilgileriniz:\n📅 %2$s\n🕐 %3$s\n💇 %4$s"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:148 templates/admin/service-design.php:421
+msgid "0 = sınırsız."
+msgstr ""
+
+#: includes/Services/SettingsService.php:321
+msgid "<a href=\"%s\" target=\"_blank\" rel=\"noopener\">KVKK Aydınlatma Metni</a>'ni okudum, kişisel verilerimin randevu işlemleri için işlenmesini onaylıyorum."
+msgstr ""
+
+#: templates/admin/settings.php:552 templates/admin/settings.php:572
+msgid "API anahtarı"
+msgstr ""
+
+#: includes/Services/BookingService.php:1009 includes/Services/BookingService.php:1010 templates/admin/calendar.php:128 templates/admin/staff.php:162 templates/frontend/wizard.php:214 templates/setup/wizard.php:473
+msgid "Ad"
+msgstr ""
+
+#: includes/Core/Assets.php:398
+msgid "Ad Soyad"
+msgstr ""
+
+#: templates/admin/customers.php:50
+msgid "Ad, soyad, telefon veya e-posta"
+msgstr ""
+
+#: templates/admin/appointments.php:77
+msgid "Ad, telefon veya takip kodu"
+msgstr ""
+
+#: templates/admin/settings.php:322 templates/setup/wizard.php:291
+msgid "Admin onayı zorunlu olsun"
+msgstr ""
+
+#: templates/admin/settings.php:116 templates/setup/wizard.php:114
+msgid "Adres"
+msgstr ""
+
+#: templates/frontend/wizard.php:219
+msgid "Adınız"
+msgstr ""
+
+#: includes/Admin/Exporter.php:126 templates/admin/services.php:123 templates/admin/services.php:167 templates/admin/settings.php:630 templates/admin/staff.php:196 templates/setup/wizard.php:343
+msgid "Aktif"
+msgstr ""
+
+#: templates/admin/services.php:277
+msgid "Aktif (randevu formunda görünür)"
+msgstr ""
+
+#: includes/Admin/AdminNotices.php:168
+msgid "Aktif personeliniz bulunmuyor. Personel eklenmeden randevu formunda müsait saat görüntülenemez."
+msgstr ""
+
+#: templates/admin/services.php:181
+msgid "Aktifleştir"
+msgstr ""
+
+#: includes/Core/Assets.php:378
+msgid "Akşam"
+msgstr ""
+
+#: includes/Support/Formatter.php:176
+msgid "Alerji / Hassasiyet"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:206 templates/admin/service-design.php:141
+msgid "Alt Başlık"
+msgstr ""
+
+#: templates/setup/wizard.php:377
+msgid "Altyapı hazır. API anahtarınızı Ayarlar > Bildirimler ekranından girdiğinizde ek kurulum gerekmeden devreye girer."
+msgstr ""
+
+#: includes/Frontend/ServicesShortcode.php:96
+msgid "Altın çerçeve detaylı, serif başlıklı lüks görünüm. Görsel üzerinde koyu degrade ve altın ayraç kullanır."
+msgstr ""
+
+#: templates/admin/settings.php:394
+msgid "Ana renk"
+msgstr ""
+
+#: templates/admin/customers.php:53
+msgid "Ara"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:251
+msgid "Aralık"
+msgstr ""
+
+#: templates/admin/appointments.php:74
+msgid "Arama"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:176
+msgid "Artan"
+msgstr ""
+
+#: templates/admin/service-design.php:409
+msgid "Artan (A → Z)"
+msgstr ""
+
+#: templates/admin/services.php:352
+msgid "Artır"
+msgstr ""
+
+#: includes/Services/HolidayService.php:54
+msgid "Atatürk'ü Anma, Gençlik ve Spor Bayramı"
+msgstr ""
+
+#: includes/Core/Assets.php:447 templates/admin/calendar.php:60
+msgid "Ay"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:113 includes/Core/Plugin.php:343 templates/admin/settings.php:42
+msgid "Ayarlar"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1819
+msgid "Ayarlar kaydedildi."
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:203
+msgid "Ayarlardaki tema"
+msgstr ""
+
+#: templates/setup/wizard.php:414
+msgid "Ayarları İncele"
+msgstr ""
+
+#: includes/Services/AvailabilityService.php:159
+msgid "Aynı gün için randevu alınamaz."
+msgstr ""
+
+#: templates/admin/settings.php:334 templates/setup/wizard.php:303
+msgid "Aynı gün randevu alınabilsin"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:177
+msgid "Azalan"
+msgstr ""
+
+#: templates/admin/service-design.php:412
+msgid "Azalan (Z → A)"
+msgstr ""
+
+#: templates/admin/services.php:353
+msgid "Azalt"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:204 templates/admin/settings.php:415
+msgid "Açık"
+msgstr ""
+
+#: templates/admin/settings.php:325
+msgid "Açıkken randevular \"Beklemede\" olarak kaydedilir ve saat hemen rezerve edilir. Reddedilirse saat tekrar açılır."
+msgstr ""
+
+#: includes/Admin/Exporter.php:125 includes/Frontend/Elementor/ServicesWidget.php:224 includes/Frontend/Elementor/ServicesWidget.php:283 templates/admin/service-design.php:156 templates/admin/service-design.php:175 templates/admin/service-design.php:448 templates/admin/services.php:96 templates/admin/services.php:269 templates/admin/settings.php:658 templates/admin/staff.php:280
+msgid "Açıklama"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:247
+msgid "Ağustos"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:423 templates/admin/service-design.php:357
+msgid "Aşağıdan Belirme"
+msgstr ""
+
+#: includes/Core/Assets.php:366
+msgid "Bağlantı hatası. İnternet bağlantınızı kontrol ediniz."
+msgstr ""
+
+#: templates/admin/settings.php:483
+msgid "Başarı mesajı"
+msgstr ""
+
+#: templates/frontend/wizard.php:127
+msgid "Başka kategoriden de ekle"
+msgstr ""
+
+#: templates/admin/appointments.php:107 templates/admin/reports.php:53 templates/admin/settings.php:193 templates/admin/staff.php:263
+msgid "Başlangıç"
+msgstr ""
+
+#: templates/frontend/wizard.php:188
+msgid "Başlangıç saatini seçin"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:111 includes/Frontend/Elementor/ServicesWidget.php:215 templates/admin/service-design.php:149
+msgid "Başlık"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:196
+msgid "Başlık Bölümü"
+msgstr ""
+
+#: templates/admin/service-design.php:136
+msgid "Başlık bölümünü göster"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:188
+msgid "Başlık ve Buton"
+msgstr ""
+
+#: templates/admin/service-design.php:129
+msgid "Başlık ve İçerik"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:121
+msgid "Başlığı Göster"
+msgstr ""
+
+#: templates/admin/service-design.php:145
+msgid "Başlığın üstünde küçük ve vurgulu görünür."
+msgstr ""
+
+#: includes/Support/Formatter.php:147
+msgid "Beklemede"
+msgstr ""
+
+#: templates/admin/calendar.php:73
+msgid "Beklemede (çizgili)"
+msgstr ""
+
+#: templates/admin/settings.php:371
+msgid "Beklemede olan saatler diğer müşteriler tarafından seçilemez; aynı personele aynı saatte ikinci randevu veritabanı seviyesinde engellenir."
+msgstr ""
+
+#: templates/admin/dashboard.php:82
+msgid "Bekleyen Onaylar"
+msgstr ""
+
+#: templates/admin/dashboard.php:90
+msgid "Bekleyen yok"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:392 templates/admin/service-design.php:293
+msgid "Belirgin"
+msgstr ""
+
+#: templates/admin/settings.php:668
+msgid "Belirli kategoriyle başlar, kategori adımı atlanır."
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:422 templates/admin/service-design.php:356
+msgid "Belirme"
+msgstr ""
+
+#: templates/frontend/wizard.php:270
+msgid "Belirtmek istediğiniz bir konu varsa yazabilirsiniz."
+msgstr ""
+
+#: templates/setup/wizard.php:329
+msgid "Bildirim Ayarları"
+msgstr ""
+
+#: templates/admin/settings.php:595
+msgid "Bildirim Ayarlarını Kaydet"
+msgstr ""
+
+#: templates/admin/settings.php:505 templates/setup/wizard.php:364
+msgid "Bildirim e-posta adresi"
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:133
+msgid "Bildirim tercihleri ve ileride eklenecek entegrasyonlar."
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:132 templates/admin/dashboard.php:41 templates/admin/settings.php:34
+msgid "Bildirimler"
+msgstr ""
+
+#: includes/Frontend/Shortcode.php:190
+msgid "Bilgiler"
+msgstr ""
+
+#: templates/frontend/wizard.php:289
+msgid "Bilgileri kontrol edip randevunuzu oluşturun."
+msgstr ""
+
+#: includes/Core/Assets.php:435
+msgid "Bir hata oluştu."
+msgstr ""
+
+#: includes/Core/Assets.php:365
+msgid "Bir hata oluştu. Lütfen tekrar deneyiniz."
+msgstr ""
+
+#: templates/frontend/wizard.php:106
+msgid "Bir kategori seçin, ardından istediğiniz kadar hizmet ekleyebilirsiniz."
+msgstr ""
+
+#: templates/frontend/wizard.php:117
+msgid "Birden fazla hizmet seçebilirsiniz. Tek randevuda en fazla %d hizmet alınabilir."
+msgstr ""
+
+#: templates/admin/service-design.php:456
+msgid "Birden fazla kategori (virgülle ayrılır)."
+msgstr ""
+
+#: templates/admin/appointments.php:113 templates/admin/reports.php:58 templates/admin/settings.php:197 templates/admin/staff.php:267
+msgid "Bitiş"
+msgstr ""
+
+#: templates/admin/staff.php:275
+msgid "Bitiş saati"
+msgstr ""
+
+#: includes/Support/Formatter.php:177
+msgid "Boya Formülü"
+msgstr ""
+
+#: templates/admin/services.php:304
+msgid "Boş = indirim yok."
+msgstr ""
+
+#: templates/admin/calendar.php:23
+msgid "Boş bir saate tıklayarak hızlı randevu oluşturabilirsiniz."
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:256 templates/admin/service-design.php:228
+msgid "Boş bırakılırsa buton, aynı sayfadaki randevu formuna hizmeti ekler."
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:217
+msgid "Boş bırakılırsa eklenti ayarlarındaki renk kullanılır."
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:125
+msgid "Boş bırakılırsa tüm kategoriler listelenir."
+msgstr ""
+
+#: templates/admin/settings.php:479
+msgid "Boş bırakılırsa varsayılan metin kullanılır."
+msgstr ""
+
+#: templates/admin/services.php:323
+msgid "Bu Hizmeti Veren Personel"
+msgstr ""
+
+#: includes/Core/Assets.php:379
+msgid "Bu alan zorunludur."
+msgstr ""
+
+#: templates/admin/dashboard.php:118
+msgid "Bu ay: %s"
+msgstr ""
+
+#: templates/setup/wizard.php:63
+msgid "Bu bilgiler randevu formunda ve onay ekranında müşterilerinize gösterilir."
+msgstr ""
+
+#: templates/admin/settings.php:589 templates/setup/wizard.php:386
+msgid "Bu eklenti kapora almaz, kart bilgisi istemez ve WooCommerce gerektirmez."
+msgstr ""
+
+#: includes/Core/Assets.php:463
+msgid "Bu filtreye uyan hizmet bulunamadı."
+msgstr ""
+
+#: includes/Core/Assets.php:443
+msgid "Bu görseli kullan"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:923
+msgid "Bu hizmete ait randevu kayıtları bulunduğu için hizmet silinmedi, pasife alındı."
+msgstr ""
+
+#: includes/Core/Assets.php:369
+msgid "Bu hizmeti veren personel bulunmuyor."
+msgstr ""
+
+#: includes/Admin/Exporter.php:97 includes/Admin/Exporter.php:203 includes/Ajax/AbstractAjaxController.php:107 includes/Setup/SetupWizard.php:628
+msgid "Bu işlem için yetkiniz bulunmuyor."
+msgstr ""
+
+#: templates/admin/services.php:374
+msgid "Bu işlem seçili tüm hizmetleri etkiler ve geri alınamaz."
+msgstr ""
+
+#: includes/Core/Assets.php:368
+msgid "Bu kategoride hizmet bulunmuyor."
+msgstr ""
+
+#: includes/Core/Assets.php:436
+msgid "Bu kaydı silmek istediğinize emin misiniz? Bu işlem geri alınamaz."
+msgstr ""
+
+#: templates/admin/appointments.php:142
+msgid "Bu kriterlere uygun randevu bulunamadı."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1500
+msgid "Bu personele ait randevu kayıtları bulunduğu için personel silinmedi, pasife alındı."
+msgstr ""
+
+#: includes/Core/Assets.php:418
+msgid "Bu saatten itibaren %s kesintisiz ayırmanız gerekmektedir."
+msgstr ""
+
+#: includes/Admin/Pages/AbstractPage.php:75 includes/Setup/SetupWizard.php:146
+msgid "Bu sayfayı görüntüleme yetkiniz bulunmuyor."
+msgstr ""
+
+#: templates/admin/settings.php:309
+msgid "Bu sayıya ulaşan müşteri otomatik olarak randevu alamaz. 0 = kapalı."
+msgstr ""
+
+#: includes/Core/Assets.php:444 templates/admin/calendar.php:35
+msgid "Bugün"
+msgstr ""
+
+#: templates/admin/dashboard.php:271
+msgid "Bugün randevu yok"
+msgstr ""
+
+#: templates/admin/dashboard.php:110
+msgid "Bugünkü Ciro"
+msgstr ""
+
+#: templates/admin/dashboard.php:68
+msgid "Bugünkü Randevular"
+msgstr ""
+
+#: templates/admin/dashboard.php:264
+msgid "Bugünün Programı"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:233 templates/admin/service-design.php:203
+msgid "Buton"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:253 templates/admin/service-design.php:223
+msgid "Buton Linki"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:243 templates/admin/service-design.php:216
+msgid "Buton Yazısı"
+msgstr ""
+
+#: templates/admin/service-design.php:464
+msgid "Buton yazısını değiştirir."
+msgstr ""
+
+#: templates/admin/service-design.php:210
+msgid "Butonu göster"
+msgstr ""
+
+#: templates/admin/service-design.php:463
+msgid "Butonu tamamen kaldırır."
+msgstr ""
+
+#: templates/admin/service-design.php:158
+msgid "Bölümün altında görünen kısa tanıtım metni."
+msgstr ""
+
+#: includes/Frontend/ServicesShortcode.php:88
+msgid "Büyük görselli, yumuşak gölgeli kartlar. Fiyat ve süre rozetleri görselin üzerinde durur. Vitrin sayfaları için idealdir."
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:424 templates/admin/service-design.php:358
+msgid "Büyüyerek Belirme"
+msgstr ""
+
+#: templates/admin/services.php:36
+msgid "CSV Dışa Aktar"
+msgstr ""
+
+#: templates/admin/services.php:383
+msgid "CSV dosyanız şu sütunları bu sırayla içermelidir:"
+msgstr ""
+
+#: templates/admin/services.php:391
+msgid "CSV dosyası"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1233
+msgid "CSV en az bir başlık ve bir veri satırı içermelidir."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1211
+msgid "CSV içeriği boş."
+msgstr ""
+
+#: templates/admin/appointments.php:42 templates/admin/reports.php:44
+msgid "CSV İndir"
+msgstr ""
+
+#: includes/Core/Assets.php:479 templates/admin/services.php:39
+msgid "CSV İçe Aktar"
+msgstr ""
+
+#: templates/admin/services.php:144
+msgid "Canlı arama"
 msgstr ""
 
 #: templates/admin/reports.php:167
 msgid "Ciro"
 msgstr ""
 
-#: templates/admin/reports.php:172 templates/admin/reports.php:252
-msgid "Veri bulunmuyor."
+#: includes/Support/DateTimeHelper.php:229
+msgid "Cmt"
 msgstr ""
 
-#: templates/admin/reports.php:198
-msgid "Yoğun Saatler"
+#: includes/Support/DateTimeHelper.php:228
+msgid "Cum"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:211
+msgid "Cuma"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:212
+msgid "Cumartesi"
+msgstr ""
+
+#: includes/Services/HolidayService.php:57
+msgid "Cumhuriyet Bayramı"
+msgstr ""
+
+#: includes/Support/Formatter.php:178
+msgid "Davranış"
+msgstr ""
+
+#: includes/Services/HolidayService.php:55
+msgid "Demokrasi ve Millî Birlik Günü"
+msgstr ""
+
+#: templates/admin/appointments.php:231 templates/admin/customers.php:153 templates/admin/dashboard.php:226
+msgid "Detay"
+msgstr ""
+
+#: includes/Core/Assets.php:388 templates/frontend/wizard.php:321 templates/setup/wizard.php:431
+msgid "Devam Et"
+msgstr ""
+
+#: includes/Services/BookingService.php:1029
+msgid "Devam edebilmek için KVKK aydınlatma metnini onaylamanız gerekmektedir."
+msgstr ""
+
+#: includes/Core/Assets.php:382
+msgid "Devam etmek için KVKK metnini onaylamanız gerekmektedir."
+msgstr ""
+
+#: templates/admin/services.php:351
+msgid "Değeri şuna eşitle"
+msgstr ""
+
+#: templates/frontend/wizard.php:76
+msgid "Dilediğiniz kadar hizmet seçin, tek randevuda tamamlayın."
+msgstr ""
+
+#: includes/Core/Assets.php:384 templates/frontend/wizard.php:198
+msgid "Dolu"
+msgstr ""
+
+#: includes/Core/Assets.php:482
+msgid "Dosya okunamadı."
+msgstr ""
+
+#: includes/Admin/Exporter.php:111
+msgid "Dosya oluşturulamadı."
+msgstr ""
+
+#: includes/Core/Assets.php:402 includes/Notifications/Channels/EmailChannel.php:225 includes/Services/ReportService.php:366 templates/admin/appointments.php:133 templates/admin/dashboard.php:154 templates/admin/services.php:119 templates/admin/services.php:164 templates/admin/staff.php:192
+msgid "Durum"
 msgstr ""
 
 #: templates/admin/reports.php:221
 msgid "Durum Dağılımı"
 msgstr ""
 
+#: templates/admin/service-design.php:251
+msgid "Düzen ve Boşluk"
+msgstr ""
+
+#: includes/Core/Assets.php:457 templates/admin/services.php:78 templates/admin/staff.php:124
+msgid "Düzenle"
+msgstr ""
+
+#: includes/Core/Assets.php:400 templates/admin/calendar.php:143 templates/admin/settings.php:97 templates/admin/staff.php:184 templates/frontend/wizard.php:249 templates/setup/wizard.php:107
+msgid "E-Posta"
+msgstr ""
+
+#: includes/Notifications/Channels/EmailChannel.php:70 templates/setup/wizard.php:351
+msgid "E-Posta Bildirimi"
+msgstr ""
+
+#: templates/setup/wizard.php:487
+msgid "E-posta"
+msgstr ""
+
+#: templates/admin/settings.php:447
+msgid "E-posta adresi zorunlu olsun"
+msgstr ""
+
+#: includes/Support/Validator.php:130
+msgid "E-posta adresi zorunludur."
+msgstr ""
+
+#: templates/admin/service-design.php:326
+msgid "Efektler"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:249
+msgid "Ekim"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:163 templates/admin/service-design.php:393
+msgid "Eklenme sırası"
+msgstr ""
+
+#: templates/admin/settings.php:692
+msgid "Eklenti güncellemelerinde bu dosya korunur."
+msgstr ""
+
+#: templates/admin/settings.php:610
+msgid "Eklenti sürümü"
+msgstr ""
+
+#: templates/admin/settings.php:626
+msgid "Elementor"
+msgstr ""
+
+#: templates/admin/service-design.php:47
+msgid "Elementor kullanıyorsanız \"Hizmet Listesi\" widget'ını sürükleyebilirsiniz."
+msgstr ""
+
+#: templates/setup/wizard.php:406
+msgid "Elementor kullanıyorsanız \"Kuaför Randevu\" kategorisindeki \"Randevu Formu\" widget'ını sürükleyip bırakabilirsiniz."
+msgstr ""
+
+#: templates/admin/settings.php:389
+msgid "Elementor kullanıyorsanız \"Randevu Formu\" widget'ını sürükleyebilirsiniz."
+msgstr ""
+
+#: includes/Services/HolidayService.php:53
+msgid "Emek ve Dayanışma Günü"
+msgstr ""
+
+#: includes/Services/AvailabilityService.php:182
+msgid "En fazla %d gün sonrası için randevu alabilirsiniz."
+msgstr ""
+
+#: templates/admin/service-design.php:458
+msgid "En fazla 6 hizmet gösterir."
+msgstr ""
+
 #: templates/admin/reports.php:248
 msgid "En Çok Tercih Edilenler"
+msgstr ""
+
+#: templates/admin/settings.php:537
+msgid "Etkinleştir"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:123
+msgid "Evet"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:248
+msgid "Eylül"
+msgstr ""
+
+#: includes/Core/Assets.php:373 includes/Services/CartService.php:237
+msgid "Fark etmez"
+msgstr ""
+
+#: templates/admin/appointments.php:118
+msgid "Filtrele"
+msgstr ""
+
+#: includes/Admin/Exporter.php:123 includes/Frontend/Elementor/ServicesWidget.php:161 includes/Frontend/Elementor/ServicesWidget.php:281 templates/admin/service-design.php:173 templates/admin/service-design.php:391 templates/admin/services.php:210 templates/admin/services.php:297 templates/setup/wizard.php:463
+msgid "Fiyat"
+msgstr ""
+
+#: templates/admin/services.php:187
+msgid "Fiyat Güncelle"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:165
+msgid "Fiyatları Gizle"
+msgstr ""
+
+#: templates/admin/service-design.php:461 templates/admin/settings.php:676
+msgid "Fiyatları gizler."
+msgstr ""
+
+#: templates/admin/settings.php:431
+msgid "Fiyatları göster"
+msgstr ""
+
+#: templates/admin/settings.php:491
+msgid "Form Ayarlarını Kaydet"
+msgstr ""
+
+#: templates/admin/settings.php:425
+msgid "Form Davranışı"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:279 templates/admin/service-design.php:171
+msgid "Fotoğraf"
+msgstr ""
+
+#: templates/admin/staff.php:151
+msgid "Fotoğraf Seç"
+msgstr ""
+
+#: templates/admin/service-design.php:462
+msgid "Fotoğrafsız liste görünümü."
+msgstr ""
+
+#: templates/admin/settings.php:35
+msgid "Gelişmiş"
+msgstr ""
+
+#: includes/Support/Formatter.php:152 templates/admin/appointments.php:227 templates/admin/reports.php:165
+msgid "Gelmedi"
+msgstr ""
+
+#: templates/admin/reports.php:89
+msgid "Gelmeme Oranı"
+msgstr ""
+
+#: includes/Support/Formatter.php:175
+msgid "Genel"
+msgstr ""
+
+#: templates/frontend/wizard.php:315 templates/setup/wizard.php:423
+msgid "Geri"
+msgstr ""
+
+#: includes/Support/Validator.php:154
+msgid "Geçerli bir %s seçiniz."
+msgstr ""
+
+#: includes/Core/Assets.php:381 includes/Support/Validator.php:137
+msgid "Geçerli bir e-posta adresi giriniz."
+msgstr ""
+
+#: includes/Ajax/PublicAjaxController.php:387 includes/Ajax/PublicAjaxController.php:424
+msgid "Geçerli bir hizmet seçiniz."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1571
+msgid "Geçerli bir izin tarihi giriniz."
+msgstr ""
+
+#: includes/Ajax/PublicAjaxController.php:350
+msgid "Geçerli bir kategori seçiniz."
+msgstr ""
+
+#: includes/Support/Validator.php:192
+msgid "Geçerli bir saat seçiniz."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:387
+msgid "Geçerli bir tarih aralığı belirtiniz."
+msgstr ""
+
+#: includes/Support/Validator.php:173
+msgid "Geçerli bir tarih seçiniz."
+msgstr ""
+
+#: includes/Services/BookingService.php:888
+msgid "Geçerli bir tarih ve saat giriniz."
+msgstr ""
+
+#: includes/Core/Assets.php:380
+msgid "Geçerli bir telefon numarası giriniz."
+msgstr ""
+
+#: includes/Support/Validator.php:109
+msgid "Geçerli bir telefon numarası giriniz. Örnek: 0532 123 45 67"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1744
+msgid "Geçersiz ayar bölümü."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:145
+msgid "Geçersiz istek."
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:205
+msgid "Geçersiz kurulum adımı."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:608
+msgid "Geçersiz müşteri."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:221 includes/Ajax/AdminAjaxController.php:262
+msgid "Geçersiz randevu."
+msgstr ""
+
+#: includes/Services/AvailabilityService.php:139
+msgid "Geçersiz tarih."
+msgstr ""
+
+#: includes/Services/AvailabilityService.php:149
+msgid "Geçmiş tarihlere randevu oluşturulamaz."
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:417 templates/admin/service-design.php:351
+msgid "Giriş Animasyonu"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:167 includes/Frontend/Elementor/BookingWidget.php:179 includes/Frontend/Elementor/ServicesWidget.php:527
+msgid "Gizle"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:183
+msgid "Gizlendiğinde ilk müsait personel otomatik atanır."
+msgstr ""
+
+#: templates/admin/customers.php:39
+msgid "Gizli müşteri notlarını görüntüleme yetkiniz bulunmuyor. Notlar yalnızca yetkili yöneticilere gösterilir."
+msgstr ""
+
+#: templates/admin/settings.php:121
+msgid "Google Maps Bağlantısı"
+msgstr ""
+
+#: templates/setup/wizard.php:119
+msgid "Google Maps Konumu"
+msgstr ""
+
+#: templates/admin/settings.php:558
+msgid "Gönderici başlığı"
+msgstr ""
+
+#: templates/admin/services.php:105
+msgid "Görsel"
+msgstr ""
+
+#: includes/Core/Assets.php:442 templates/admin/services.php:242
+msgid "Görsel Seç"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:407 templates/admin/service-design.php:337
+msgid "Görsel Yakınlaşma"
+msgstr ""
+
+#: includes/Frontend/ServicesShortcode.php:92
+msgid "Görselsiz, çizgi tabanlı sade liste. Fiyat sağda hizalanır. Uzun hizmet listeleri ve fiyat listesi sayfaları için uygundur."
+msgstr ""
+
+#: templates/frontend/services.php:98
+msgid "Görüntülenecek hizmet bulunamadı."
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:192
+msgid "Görünüm"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:168 includes/Frontend/Elementor/BookingWidget.php:180 includes/Frontend/Elementor/ServicesWidget.php:526
+msgid "Göster"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:105 templates/admin/dashboard.php:33
+msgid "Gösterge Paneli"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:143
+msgid "Gösterilecek Adet"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:273 templates/admin/service-design.php:166
+msgid "Gösterilecek Alanlar"
+msgstr ""
+
+#: templates/admin/service-design.php:418
+msgid "Gösterilecek Hizmet Sayısı"
+msgstr ""
+
+#: includes/Core/Assets.php:445 templates/admin/calendar.php:54
+msgid "Gün"
+msgstr ""
+
+#: templates/admin/dashboard.php:102
+msgid "Günlük Doluluk"
+msgstr ""
+
+#: templates/admin/settings.php:636
+msgid "Günlük bakım görevi"
+msgstr ""
+
+#: includes/Admin/Exporter.php:89 includes/Admin/Exporter.php:195
+msgid "Güvenlik doğrulaması başarısız."
+msgstr ""
+
+#: includes/Ajax/AbstractAjaxController.php:90
+msgid "Güvenlik doğrulaması başarısız. Lütfen sayfayı yenileyip tekrar deneyiniz."
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:618
+msgid "Güvenlik doğrulaması başarısız. Sayfayı yenileyip tekrar deneyiniz."
+msgstr ""
+
+#: includes/Core/Assets.php:446 templates/admin/calendar.php:57
+msgid "Hafta"
+msgstr ""
+
+#: templates/admin/staff.php:108
+msgid "Haftada %d gün"
+msgstr ""
+
+#: templates/admin/staff.php:226
+msgid "Haftalık Çalışma Saatleri"
 msgstr ""
 
 #: templates/admin/reports.php:278
 msgid "Haftanın Günleri"
 msgstr ""
 
-#: templates/admin/services.php:42
-msgid "Kategoriler ve her kategorideki hizmetleri yönetin."
+#: templates/frontend/wizard.php:105
+msgid "Hangi kategoriden hizmet almak istersiniz?"
 msgstr ""
 
-#: templates/admin/services.php:52
-msgid "Kategoriler"
+#: templates/admin/customers.php:71
+msgid "Harcama"
 msgstr ""
 
-#: templates/admin/services.php:59
-msgid "Tüm Hizmetler"
+#: includes/Admin/Exporter.php:90 includes/Admin/Exporter.php:196
+msgid "Hata"
 msgstr ""
 
-#: templates/admin/services.php:71 templates/admin/services.php:181 templates/admin/staff.php:85
-msgid "Pasif"
+#: includes/Frontend/Elementor/BookingWidget.php:124
+msgid "Hayır"
 msgstr ""
 
-#: templates/admin/services.php:78 templates/admin/services.php:234 templates/admin/staff.php:124
-msgid "Düzenle"
+#: includes/Support/DateTimeHelper.php:245
+msgid "Haziran"
+msgstr ""
+
+#: templates/setup/wizard.php:186
+msgid "Hazır kategorileri ekle"
+msgstr ""
+
+#: templates/admin/service-design.php:234
+msgid "Hazır sayfa seç"
+msgstr ""
+
+#: templates/admin/services.php:308
+msgid "Hazırlık payı (dk)"
+msgstr ""
+
+#: includes/Core/Assets.php:409
+msgid "Henüz hizmet seçmediniz."
+msgstr ""
+
+#: templates/admin/staff.php:36
+msgid "Henüz hizmet tanımlamadınız. Personele hizmet atayabilmek için önce hizmet eklemelisiniz."
+msgstr ""
+
+#: templates/admin/staff.php:206
+msgid "Henüz hizmet tanımlanmamış."
+msgstr ""
+
+#: templates/admin/customers.php:80
+msgid "Henüz müşteri kaydı bulunmuyor."
+msgstr ""
+
+#: templates/admin/staff.php:47
+msgid "Henüz personel eklenmemiş"
+msgstr ""
+
+#: templates/admin/services.php:326
+msgid "Henüz personel eklenmemiş."
+msgstr ""
+
+#: templates/admin/dashboard.php:162
+msgid "Henüz randevu bulunmuyor."
+msgstr ""
+
+#: templates/frontend/wizard.php:153
+msgid "Her hizmet için ayrı personel seçebilir veya bize bırakabilirsiniz."
+msgstr ""
+
+#: templates/setup/wizard.php:196
+msgid "Her personel yalnızca işaretlediğiniz hizmetler için randevu alabilir."
+msgstr ""
+
+#: templates/admin/staff.php:24
+msgid "Her personel yalnızca yetkili olduğu hizmetler için randevu alabilir."
+msgstr ""
+
+#: templates/admin/settings.php:189
+msgid "Her yıl tekrarla"
+msgstr ""
+
+#: templates/admin/settings.php:536
+msgid "Her zaman aktif"
+msgstr ""
+
+#: includes/Admin/Exporter.php:121 includes/Core/Assets.php:392 includes/Notifications/Channels/EmailChannel.php:219 includes/Services/ReportService.php:362 templates/admin/appointments.php:94 templates/admin/calendar.php:88 templates/admin/dashboard.php:152 templates/admin/services.php:207
+msgid "Hizmet"
+msgstr ""
+
+#: templates/admin/appointments.php:130
+msgid "Hizmet / Personel"
+msgstr ""
+
+#: includes/Core/Assets.php:462
+msgid "Hizmet Düzenle"
+msgstr ""
+
+#: templates/admin/services.php:42 templates/setup/wizard.php:449
+msgid "Hizmet Ekle"
+msgstr ""
+
+#: templates/setup/wizard.php:170
+msgid "Hizmet Kategorileri ve Hizmetler"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:45
+msgid "Hizmet Listesi"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:111 templates/admin/service-design.php:37
+msgid "Hizmet Tasarımı"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:160 templates/admin/service-design.php:390 templates/admin/services.php:251 templates/setup/wizard.php:458
+msgid "Hizmet adı"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:825
+msgid "Hizmet adı zorunludur."
+msgstr ""
+
+#: templates/admin/services.php:146
+msgid "Hizmet adı, kategori veya açıklamada ara…"
+msgstr ""
+
+#: templates/admin/service-design.php:465
+msgid "Hizmet adına göre A→Z sıralar."
+msgstr ""
+
+#: templates/admin/staff.php:38
+msgid "Hizmet ekle →"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:894
+msgid "Hizmet kaydedildi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:865
+msgid "Hizmet kaydedilemedi."
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:136
+msgid "Hizmet kimliklerini virgülle ayırın. Verilen sırayla gösterilir."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:933
+msgid "Hizmet silindi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1403 includes/Core/Assets.php:485
+msgid "Hizmet tasarımı kaydedildi."
+msgstr ""
+
+#: templates/admin/service-design.php:39
+msgid "Hizmet vitrininin görünümünü seçin. Değişiklikler tüm [krs_services] kısa kodlarına anında uygulanır."
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:110 includes/Core/Assets.php:407 includes/Frontend/Elementor/ServicesWidget.php:113 includes/Frontend/Shortcode.php:170 includes/Setup/SetupWizard.php:117 templates/admin/services.php:29
+msgid "Hizmetler"
+msgstr ""
+
+#: templates/admin/service-design.php:45
+msgid "Hizmetlerinizi herhangi bir sayfada göstermek için:"
+msgstr ""
+
+#: templates/frontend/wizard.php:112
+msgid "Hizmetlerinizi seçin"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:401 templates/admin/service-design.php:331
+msgid "Hover Efekti"
+msgstr ""
+
+#: templates/admin/settings.php:477
+msgid "KVKK onay metni"
+msgstr ""
+
+#: templates/admin/settings.php:455
+msgid "KVKK onayı zorunlu olsun"
+msgstr ""
+
+#: templates/admin/settings.php:464
+msgid "KVKK sayfası"
+msgstr ""
+
+#: includes/Core/Assets.php:412 templates/admin/services.php:108 templates/admin/services.php:245 templates/admin/settings.php:83 templates/admin/staff.php:154 templates/setup/wizard.php:82
+msgid "Kaldır"
+msgstr ""
+
+#: includes/Core/Assets.php:453
+msgid "Kapat"
+msgstr ""
+
+#: templates/admin/service-design.php:212
+msgid "Kapatıldığında kartlarda hiç buton görünmez."
+msgstr ""
+
+#: templates/admin/appointments.php:180 templates/admin/customers.php:106
+msgid "Kara liste"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:385 templates/admin/service-design.php:286
+msgid "Kart Gölgesi"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:373 templates/admin/service-design.php:280
+msgid "Kart Yuvarlaklığı (px)"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:433
+msgid "Kart İç Boşluğu (px)"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:445
+msgid "Kartlar Arası Boşluk (px)"
+msgstr ""
+
+#: templates/admin/service-design.php:312
+msgid "Kartlar Arası Boşluk / Margin (px)"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:250
+msgid "Kasım"
+msgstr ""
+
+#: includes/Admin/Exporter.php:120 includes/Core/Assets.php:391 includes/Frontend/Elementor/ServicesWidget.php:121 includes/Frontend/Elementor/ServicesWidget.php:280 includes/Frontend/Shortcode.php:164 templates/admin/service-design.php:172 templates/admin/services.php:151 templates/admin/services.php:208 templates/admin/services.php:257
+msgid "Kategori"
+msgstr ""
+
+#: templates/setup/wizard.php:178
+msgid "Kategori Ekle"
 msgstr ""
 
 #: templates/admin/services.php:85
@@ -1564,832 +1282,1778 @@ msgstr ""
 msgid "Kategori adı"
 msgstr ""
 
-#: templates/admin/services.php:92
-msgid "Örn: Saç"
+#: templates/setup/wizard.php:441
+msgid "Kategori adı (örn: Saç)"
 msgstr ""
 
-#: templates/admin/services.php:96 templates/admin/services.php:287 templates/admin/settings.php:658 templates/admin/staff.php:280
-msgid "Açıklama"
-msgstr ""
-
-#: templates/admin/services.php:105
-msgid "Görsel"
-msgstr ""
-
-#: templates/admin/services.php:108 templates/admin/services.php:264 templates/admin/settings.php:83 templates/admin/staff.php:154 templates/setup/wizard.php:82
-msgid "Kaldır"
-msgstr ""
-
-#: templates/admin/services.php:115 templates/admin/services.php:306
-msgid "Renk"
-msgstr ""
-
-#: templates/admin/services.php:123 templates/admin/settings.php:630 templates/admin/staff.php:196 templates/setup/wizard.php:343
-msgid "Aktif"
-msgstr ""
-
-#: templates/admin/services.php:130
-msgid "Kaydet"
-msgstr ""
-
-#: templates/admin/services.php:143
-msgid "Hizmet Listesi"
-msgstr ""
-
-#: templates/admin/services.php:145 templates/setup/wizard.php:449
-msgid "Hizmet Ekle"
-msgstr ""
-
-#: templates/admin/services.php:156 templates/admin/services.php:297 templates/setup/wizard.php:463
-msgid "Fiyat"
-msgstr ""
-
-#: templates/admin/services.php:201
-msgid "+%d dk tampon"
-msgstr ""
-
-#: templates/admin/services.php:222
-msgid "Personel atanmadığı için randevu alınamaz"
-msgstr ""
-
-#: templates/admin/services.php:223
-msgid "Yok"
-msgstr ""
-
-#: templates/admin/services.php:238 templates/admin/settings.php:230 templates/admin/staff.php:132
-msgid "Sil"
-msgstr ""
-
-#: templates/admin/services.php:270 templates/setup/wizard.php:458
-msgid "Hizmet adı"
-msgstr ""
-
-#: templates/admin/services.php:293
-msgid "Süre (dakika)"
-msgstr ""
-
-#: templates/admin/services.php:301
-msgid "İndirimli fiyat"
-msgstr ""
-
-#: templates/admin/services.php:303
-msgid "Boş bırakılırsa indirim uygulanmaz."
-msgstr ""
-
-#: templates/admin/services.php:310
-msgid "Hazırlık payı (dk)"
-msgstr ""
-
-#: templates/admin/services.php:314
-msgid "Temizlik payı (dk)"
-msgstr ""
-
-#: templates/admin/services.php:316
-msgid "Randevudan sonra bu süre boyunca yeni randevu alınamaz."
-msgstr ""
-
-#: templates/admin/services.php:324
-msgid "Aktif (randevu formunda görünür)"
-msgstr ""
-
-#: templates/admin/services.php:329
-msgid "Bu Hizmeti Veren Personel"
-msgstr ""
-
-#: templates/admin/services.php:332
-msgid "Henüz personel eklenmemiş."
-msgstr ""
-
-#: templates/admin/settings.php:31
-msgid "İşletme"
-msgstr ""
-
-#: templates/admin/settings.php:35
-msgid "Gelişmiş"
-msgstr ""
-
-#: templates/admin/settings.php:44
-msgid "Salon bilgileri, randevu kuralları ve form görünümü."
-msgstr ""
-
-#: templates/admin/settings.php:77 templates/setup/wizard.php:76
-msgid "Salon Logosu"
-msgstr ""
-
-#: templates/admin/settings.php:80 templates/setup/wizard.php:79
-msgid "Logo Seç"
-msgstr ""
-
-#: templates/admin/settings.php:91 templates/setup/wizard.php:90
-msgid "Salon Adı"
-msgstr ""
-
-#: templates/admin/settings.php:109 templates/setup/wizard.php:102
-msgid "WhatsApp"
-msgstr ""
-
-#: templates/admin/settings.php:116 templates/setup/wizard.php:114
-msgid "Adres"
-msgstr ""
-
-#: templates/admin/settings.php:121
-msgid "Google Maps Bağlantısı"
-msgstr ""
-
-#: templates/admin/settings.php:129
-msgid "Çalışma Saatleri"
-msgstr ""
-
-#: templates/admin/settings.php:151 templates/admin/staff.php:242 templates/setup/wizard.php:146 templates/setup/wizard.php:507
-msgid "Mola:"
-msgstr ""
-
-#: templates/admin/settings.php:165
-msgid "Tatil Günleri"
-msgstr ""
-
-#: templates/admin/settings.php:169
-msgid "Resmi Tatilleri İçe Aktar"
-msgstr ""
-
-#: templates/admin/settings.php:172
-msgid "Türkiye resmi tatilleri ve dini bayramlar 3 yıllık olarak eklenir."
-msgstr ""
-
-#: templates/admin/settings.php:180
-msgid "Tatil adı"
-msgstr ""
-
-#: templates/admin/settings.php:182 templates/admin/staff.php:282
-msgid "Örn: Yıllık izin"
-msgstr ""
-
-#: templates/admin/settings.php:185
-msgid "Tekrar"
-msgstr ""
-
-#: templates/admin/settings.php:189
-msgid "Her yıl tekrarla"
-msgstr ""
-
-#: templates/admin/settings.php:203
-msgid "Tatil Ekle"
-msgstr ""
-
-#: templates/admin/settings.php:215
-msgid "Resmi"
-msgstr ""
-
-#: templates/admin/settings.php:224
-msgid "(her yıl)"
-msgstr ""
-
-#: templates/admin/settings.php:244
-msgid "İşletme Bilgilerini Kaydet"
-msgstr ""
-
-#: templates/admin/settings.php:256
-msgid "Minimum randevu alma süresi (gün)"
-msgstr ""
-
-#: templates/admin/settings.php:261
-msgid "Müşteri en erken kaç gün sonrası için randevu alabilir? 1 = yarından itibaren."
-msgstr ""
-
-#: templates/admin/settings.php:267
-msgid "Maksimum randevu alma süresi (gün)"
-msgstr ""
-
-#: templates/admin/settings.php:272
-msgid "Takvimde en fazla kaç gün ileriye randevu açılsın?"
-msgstr ""
-
-#: templates/admin/settings.php:277
-msgid "Saat aralığı (dakika)"
-msgstr ""
-
-#: templates/admin/settings.php:282 templates/setup/wizard.php:270
-msgid "dakika"
-msgstr ""
-
-#: templates/admin/settings.php:287
-msgid "Saat ızgarasındaki adım aralığı. 15 dakika çoğu salon için uygundur."
-msgstr ""
-
-#: templates/admin/settings.php:293
-msgid "Müşteri başına bekleyen randevu limiti"
-msgstr ""
-
-#: templates/admin/settings.php:298
-msgid "Sahte toplu randevu taleplerine karşı koruma. 0 = sınırsız."
-msgstr ""
-
-#: templates/admin/settings.php:304 templates/setup/wizard.php:278
-msgid "Kaç kez gelmezse engellensin?"
-msgstr ""
-
-#: templates/admin/settings.php:309
-msgid "Bu sayıya ulaşan müşteri otomatik olarak randevu alamaz. 0 = kapalı."
-msgstr ""
-
-#: templates/admin/settings.php:315
-msgid "Onay ve İzinler"
-msgstr ""
-
-#: templates/admin/settings.php:322 templates/setup/wizard.php:291
-msgid "Admin onayı zorunlu olsun"
-msgstr ""
-
-#: templates/admin/settings.php:325
-msgid "Açıkken randevular \"Beklemede\" olarak kaydedilir ve saat hemen rezerve edilir. Reddedilirse saat tekrar açılır."
-msgstr ""
-
-#: templates/admin/settings.php:334 templates/setup/wizard.php:303
-msgid "Aynı gün randevu alınabilsin"
-msgstr ""
-
-#: templates/admin/settings.php:343 templates/setup/wizard.php:312
-msgid "Müşteri randevusunu iptal edebilsin"
-msgstr ""
-
-#: templates/admin/settings.php:352 templates/setup/wizard.php:321
-msgid "Müşteri randevusunu değiştirebilsin"
-msgstr ""
-
-#: templates/admin/settings.php:361
-msgid "\"Fark etmez\" seçeneği gösterilsin"
-msgstr ""
-
-#: templates/admin/settings.php:364
-msgid "Müşteri personel seçmek zorunda kalmaz; ilk müsait personel atanır."
-msgstr ""
-
-#: templates/admin/settings.php:370
-msgid "Çakışma koruması her zaman aktiftir."
-msgstr ""
-
-#: templates/admin/settings.php:371
-msgid "Beklemede olan saatler diğer müşteriler tarafından seçilemez; aynı personele aynı saatte ikinci randevu veritabanı seviyesinde engellenir."
-msgstr ""
-
-#: templates/admin/settings.php:377
-msgid "Kuralları Kaydet"
-msgstr ""
-
-#: templates/admin/settings.php:387
-msgid "Randevu formunu herhangi bir sayfaya eklemek için şu kısa kodu kullanın:"
-msgstr ""
-
-#: templates/admin/settings.php:389
-msgid "Elementor kullanıyorsanız \"Randevu Formu\" widget'ını sürükleyebilirsiniz."
-msgstr ""
-
-#: templates/admin/settings.php:394
-msgid "Ana renk"
-msgstr ""
-
-#: templates/admin/settings.php:400
-msgid "İkincil renk"
-msgstr ""
-
-#: templates/admin/settings.php:406
-msgid "Köşe yuvarlaklığı (px)"
-msgstr ""
-
-#: templates/admin/settings.php:425
-msgid "Form Davranışı"
-msgstr ""
-
-#: templates/admin/settings.php:431
-msgid "Fiyatları göster"
-msgstr ""
-
-#: templates/admin/settings.php:439
-msgid "Personel seçim adımını göster"
-msgstr ""
-
-#: templates/admin/settings.php:447
-msgid "E-posta adresi zorunlu olsun"
-msgstr ""
-
-#: templates/admin/settings.php:455
-msgid "KVKK onayı zorunlu olsun"
-msgstr ""
-
-#: templates/admin/settings.php:458
-msgid "Türkiye'de kişisel veri işlenmesi için açık rıza yasal zorunluluktur. Onay, IP ve zaman damgasıyla birlikte kaydedilir."
-msgstr ""
-
-#: templates/admin/settings.php:464
-msgid "KVKK sayfası"
-msgstr ""
-
-#: templates/admin/settings.php:477
-msgid "KVKK onay metni"
-msgstr ""
-
-#: templates/admin/settings.php:479
-msgid "Boş bırakılırsa varsayılan metin kullanılır."
-msgstr ""
-
-#: templates/admin/settings.php:483
-msgid "Başarı mesajı"
-msgstr ""
-
-#: templates/admin/settings.php:485
-msgid "Randevu talebiniz alınmıştır…"
-msgstr ""
-
-#: templates/admin/settings.php:491
-msgid "Form Ayarlarını Kaydet"
-msgstr ""
-
-#: templates/admin/settings.php:501
-msgid "Şu anda yalnızca panel bildirimi aktiftir. SMS, WhatsApp ve e-posta altyapısı hazır durumdadır; API bilgileri girildiğinde ek kurulum gerekmeden devreye girer."
-msgstr ""
-
-#: templates/admin/settings.php:505 templates/setup/wizard.php:364
-msgid "Bildirim e-posta adresi"
-msgstr ""
-
-#: templates/admin/settings.php:521
-msgid "Yapılandırma gerekli"
-msgstr ""
-
-#: templates/admin/settings.php:536
-msgid "Her zaman aktif"
-msgstr ""
-
-#: templates/admin/settings.php:537
-msgid "Etkinleştir"
-msgstr ""
-
-#: templates/admin/settings.php:546 templates/admin/settings.php:566
-msgid "Sağlayıcı"
-msgstr ""
-
-#: templates/admin/settings.php:549
-msgid "Örn: netgsm, iletimerkezi"
-msgstr ""
-
-#: templates/admin/settings.php:552 templates/admin/settings.php:572
-msgid "API anahtarı"
-msgstr ""
-
-#: templates/admin/settings.php:558
-msgid "Gönderici başlığı"
-msgstr ""
-
-#: templates/admin/settings.php:569
-msgid "Örn: meta-cloud-api"
-msgstr ""
-
-#: templates/admin/settings.php:578
-msgid "Telefon numarası kimliği"
-msgstr ""
-
-#: templates/admin/settings.php:588
-msgid "Ödeme sistemi bulunmamaktadır."
-msgstr ""
-
-#: templates/admin/settings.php:589 templates/setup/wizard.php:386
-msgid "Bu eklenti kapora almaz, kart bilgisi istemez ve WooCommerce gerektirmez."
-msgstr ""
-
-#: templates/admin/settings.php:595
-msgid "Bildirim Ayarlarını Kaydet"
-msgstr ""
-
-#: templates/admin/settings.php:604
-msgid "Sistem Durumu"
-msgstr ""
-
-#: templates/admin/settings.php:610
-msgid "Eklenti sürümü"
-msgstr ""
-
-#: templates/admin/settings.php:614
-msgid "Veritabanı sürümü"
-msgstr ""
-
-#: templates/admin/settings.php:618
-msgid "PHP sürümü"
-msgstr ""
-
-#: templates/admin/settings.php:622
-msgid "Saat dilimi"
-msgstr ""
-
-#: templates/admin/settings.php:626
-msgid "Elementor"
-msgstr ""
-
-#: templates/admin/settings.php:631
-msgid "Kurulu değil (eklenti bağımsız çalışır)"
-msgstr ""
-
-#: templates/admin/settings.php:636
-msgid "Günlük bakım görevi"
-msgstr ""
-
-#: templates/admin/settings.php:643
-msgid "Planlanmamış"
-msgstr ""
-
-#: templates/admin/settings.php:651
-msgid "Kısa Kod Kullanımı"
-msgstr ""
-
-#: templates/admin/settings.php:657
-msgid "Kısa kod"
-msgstr ""
-
-#: templates/admin/settings.php:664
-msgid "Tam randevu sihirbazı (7 adım)."
-msgstr ""
-
-#: templates/admin/settings.php:668
-msgid "Belirli kategoriyle başlar, kategori adımı atlanır."
-msgstr ""
-
-#: templates/admin/settings.php:672
-msgid "Tek hizmete özel form; kategori ve hizmet adımları atlanır."
-msgstr ""
-
-#: templates/admin/settings.php:676
-msgid "Fiyatları gizler."
-msgstr ""
-
-#: templates/admin/settings.php:680
-msgid "Koyu tema ve özel vurgu rengi."
-msgstr ""
-
-#: templates/admin/settings.php:686
-msgid "Şablon Özelleştirme"
-msgstr ""
-
-#: templates/admin/settings.php:688
-msgid "Randevu formunun görünümünü değiştirmek için şablonu temanıza kopyalayabilirsiniz:"
-msgstr ""
-
-#: templates/admin/settings.php:692
-msgid "Eklenti güncellemelerinde bu dosya korunur."
-msgstr ""
-
-#: templates/admin/staff.php:24
-msgid "Her personel yalnızca yetkili olduğu hizmetler için randevu alabilir."
-msgstr ""
-
-#: templates/admin/staff.php:29 templates/setup/wizard.php:206
-msgid "Personel Ekle"
-msgstr ""
-
-#: templates/admin/staff.php:36
-msgid "Henüz hizmet tanımlamadınız. Personele hizmet atayabilmek için önce hizmet eklemelisiniz."
-msgstr ""
-
-#: templates/admin/staff.php:38
-msgid "Hizmet ekle →"
-msgstr ""
-
-#: templates/admin/staff.php:47
-msgid "Henüz personel eklenmemiş"
-msgstr ""
-
-#: templates/admin/staff.php:48
-msgid "Randevu alınabilmesi için en az bir aktif personel gereklidir."
-msgstr ""
-
-#: templates/admin/staff.php:99
-msgid "%d hizmet"
-msgstr ""
-
-#: templates/admin/staff.php:108
-msgid "Haftada %d gün"
-msgstr ""
-
-#: templates/admin/staff.php:128
-msgid "İzinler"
-msgstr ""
-
-#: templates/admin/staff.php:151
-msgid "Fotoğraf Seç"
-msgstr ""
-
-#: templates/admin/staff.php:170
-msgid "Ünvan"
-msgstr ""
-
-#: templates/admin/staff.php:172
-msgid "Örn: Kıdemli Kuaför"
-msgstr ""
-
-#: templates/admin/staff.php:175
-msgid "Uzmanlık"
-msgstr ""
-
-#: templates/admin/staff.php:177
-msgid "Örn: Balyaj, Ombre"
-msgstr ""
-
-#: templates/admin/staff.php:188
-msgid "Takvim Rengi"
-msgstr ""
-
-#: templates/admin/staff.php:203
-msgid "Yetkili Olduğu Hizmetler"
-msgstr ""
-
-#: templates/admin/staff.php:206
-msgid "Henüz hizmet tanımlanmamış."
-msgstr ""
-
-#: templates/admin/staff.php:226
-msgid "Haftalık Çalışma Saatleri"
-msgstr ""
-
-#: templates/admin/staff.php:252
-msgid "Mola saatleri boş bırakılırsa gün boyunca kesintisiz randevu alınabilir. Mola aralığındaki saatler randevuya kapatılır."
-msgstr ""
-
-#: templates/admin/staff.php:271
-msgid "Saat (kısmi izin)"
-msgstr ""
-
-#: templates/admin/staff.php:275
-msgid "Bitiş saati"
-msgstr ""
-
-#: templates/admin/staff.php:285
-msgid "Saat alanları boş bırakılırsa izin tüm günü kapsar. Doldurulursa yalnızca o saat aralığı randevuya kapatılır."
-msgstr ""
-
-#: templates/admin/staff.php:288
-msgid "İzin Ekle"
-msgstr ""
-
-#: templates/admin/staff.php:292
-msgid "Mevcut İzinler"
-msgstr ""
-
-#: templates/frontend/wizard.php:67
-msgid "Birkaç adımda randevunuzu oluşturun."
-msgstr ""
-
-#: templates/frontend/wizard.php:77
-msgid "Randevu adımları"
-msgstr ""
-
-#: templates/frontend/wizard.php:98
-msgid "Hangi hizmet kategorisini istersiniz?"
-msgstr ""
-
-#: templates/frontend/wizard.php:104
-msgid "Hizmet seçiniz"
-msgstr ""
-
-#: templates/frontend/wizard.php:110
-msgid "Personel seçiniz"
-msgstr ""
-
-#: templates/frontend/wizard.php:116
-msgid "Tarih seçiniz"
-msgstr ""
-
-#: templates/frontend/wizard.php:121
-msgid "Önceki ay"
-msgstr ""
-
-#: templates/frontend/wizard.php:124
-msgid "Sonraki ay"
-msgstr ""
-
-#: templates/frontend/wizard.php:134
-msgid "Randevu alabileceğiniz tarih aralığı: %1$s – %2$s"
-msgstr ""
-
-#: templates/frontend/wizard.php:144
-msgid "Saat seçiniz"
-msgstr ""
-
-#: templates/frontend/wizard.php:158
-msgid "İletişim bilgileriniz"
-msgstr ""
-
-#: templates/frontend/wizard.php:168
-msgid "Adınız"
-msgstr ""
-
-#: templates/frontend/wizard.php:178
-msgid "Soyadınız"
-msgstr ""
-
-#: templates/frontend/wizard.php:200 templates/frontend/wizard.php:213
-msgid "(isteğe bağlı)"
-msgstr ""
-
-#: templates/frontend/wizard.php:212
-msgid "Notunuz"
-msgstr ""
-
-#: templates/frontend/wizard.php:217
-msgid "Belirtmek istediğiniz bir konu varsa yazabilirsiniz."
-msgstr ""
-
-#: templates/frontend/wizard.php:235
-msgid "Randevu özeti"
-msgstr ""
-
-#: templates/frontend/wizard.php:247
-msgid "Randevunuz oluşturuldu!"
-msgstr ""
-
-#: templates/frontend/wizard.php:263 templates/setup/wizard.php:423
-msgid "Geri"
-msgstr ""
-
-#: templates/setup/wizard.php:35
-msgid "Kuaför Randevu Kurulumu"
-msgstr ""
-
-#: templates/setup/wizard.php:37
-msgid "Salonunuzu birkaç adımda randevu almaya hazır hâle getirelim."
-msgstr ""
-
-#: templates/setup/wizard.php:63
-msgid "Bu bilgiler randevu formunda ve onay ekranında müşterilerinize gösterilir."
-msgstr ""
-
-#: templates/setup/wizard.php:93
-msgid "Örn: Güzellik Merkezi"
-msgstr ""
-
-#: templates/setup/wizard.php:119
-msgid "Google Maps Konumu"
-msgstr ""
-
-#: templates/setup/wizard.php:124
-msgid "Çalışma Saatleri ve Tatil Günleri"
-msgstr ""
-
-#: templates/setup/wizard.php:159
-msgid "Türkiye resmi tatillerini otomatik ekle"
-msgstr ""
-
-#: templates/setup/wizard.php:162
-msgid "Resmi tatiller ve dini bayramlar 3 yıllık olarak randevuya kapatılır. Daha sonra ayarlardan değiştirebilirsiniz."
-msgstr ""
-
-#: templates/setup/wizard.php:170
-msgid "Hizmet Kategorileri ve Hizmetler"
+#: includes/Ajax/AdminAjaxController.php:753
+msgid "Kategori adı zorunludur."
 msgstr ""
 
 #: templates/setup/wizard.php:172
 msgid "Kategori ekleyin, her kategorinin içine sunduğunuz hizmetleri tanımlayın."
 msgstr ""
 
-#: templates/setup/wizard.php:178
-msgid "Kategori Ekle"
+#: includes/Ajax/AdminAjaxController.php:784
+msgid "Kategori kaydedildi."
 msgstr ""
 
-#: templates/setup/wizard.php:182
-msgid "Örnek kategoriler:"
+#: includes/Ajax/AdminAjaxController.php:779
+msgid "Kategori kaydedilemedi."
 msgstr ""
 
-#: templates/setup/wizard.php:183
-msgid "Saç · Tırnak · Cilt Bakımı · Makyaj"
+#: includes/Frontend/Elementor/BookingWidget.php:137
+msgid "Kategori seçilirse sihirbaz doğrudan hizmet adımından başlar."
 msgstr ""
 
-#: templates/setup/wizard.php:186
-msgid "Hazır kategorileri ekle"
+#: includes/Ajax/AdminAjaxController.php:806
+msgid "Kategori silindi. Bağlı hizmetler kategorisiz olarak korundu."
 msgstr ""
 
-#: templates/setup/wizard.php:196
-msgid "Her personel yalnızca işaretlediğiniz hizmetler için randevu alabilir."
+#: templates/admin/service-design.php:481
+msgid "Kategori slug listesi"
 msgstr ""
 
-#: templates/setup/wizard.php:200
-msgid "Personel eklemeden önce en az bir hizmet tanımlamalısınız."
+#: templates/admin/services.php:52
+msgid "Kategoriler"
 msgstr ""
 
-#: templates/setup/wizard.php:214
-msgid "Müşterilerin ne zaman ve nasıl randevu alabileceğini belirleyin."
+#: includes/Setup/SetupWizard.php:118
+msgid "Kategoriler ve her kategorideki hizmetler."
 msgstr ""
 
-#: templates/setup/wizard.php:220
-msgid "Minimum randevu alma süresi"
+#: templates/admin/services.php:31
+msgid "Kategorileri ve hizmetleri yönetin, toplu güncelleme yapın."
 msgstr ""
 
-#: templates/setup/wizard.php:228
-msgid "Sınır yok"
+#: includes/Admin/Pages/StaffPage.php:67 includes/Ajax/AdminAjaxController.php:1007 includes/Core/Assets.php:464 templates/admin/services.php:259
+msgid "Kategorisiz"
 msgstr ""
 
-#: templates/setup/wizard.php:232
-msgid "%d gün öncesi"
-msgid_plural "%d gün öncesi"
-msgstr[0] ""
-msgstr[1] ""
-
-#: templates/setup/wizard.php:244
-msgid "Maksimum randevu alma süresi"
+#: includes/Core/Assets.php:434 includes/Setup/SetupWizard.php:235
+msgid "Kaydedildi."
 msgstr ""
 
-#: templates/setup/wizard.php:254
-msgid "%d gün sonrası"
+#: includes/Core/Assets.php:433
+msgid "Kaydediliyor…"
 msgstr ""
 
-#: templates/setup/wizard.php:265
-msgid "Saat aralığı"
+#: includes/Core/Assets.php:455 templates/admin/services.php:130
+msgid "Kaydet"
 msgstr ""
 
-#: templates/setup/wizard.php:294
-msgid "Randevu oluşturulduğu anda \"Beklemede\" olarak kaydedilir ve saat hemen rezerve edilir. Onaylanana kadar başka kimse o saati seçemez."
+#: includes/Services/ReportService.php:367
+msgid "Kaynak"
 msgstr ""
 
-#: templates/setup/wizard.php:329
-msgid "Bildirim Ayarları"
+#: includes/Core/Assets.php:441
+msgid "Kayıt bulunamadı."
 msgstr ""
 
-#: templates/setup/wizard.php:331
-msgid "Yeni randevulardan nasıl haberdar olmak istersiniz?"
+#: templates/admin/customers.php:29
+msgid "Kayıtlı %d müşteri"
 msgstr ""
 
-#: templates/setup/wizard.php:340
-msgid "Yeni randevular yönetim panelinde bildirim olarak gösterilir."
+#: templates/admin/settings.php:304 templates/setup/wizard.php:278
+msgid "Kaç kez gelmezse engellensin?"
 msgstr ""
 
-#: templates/setup/wizard.php:353
-msgid "Yeni randevu geldiğinde e-posta gönderilir. Ek yapılandırma gerektirmez."
+#: includes/Services/SettingsService.php:326
+msgid "Kişisel verilerimin randevu oluşturma amacıyla işlenmesini onaylıyorum."
 msgstr ""
 
-#: templates/setup/wizard.php:375
-msgid "SMS ve WhatsApp"
-msgstr ""
-
-#: templates/setup/wizard.php:377
-msgid "Altyapı hazır. API anahtarınızı Ayarlar > Bildirimler ekranından girdiğinizde ek kurulum gerekmeden devreye girer."
-msgstr ""
-
-#: templates/setup/wizard.php:380
-msgid "Yakında"
-msgstr ""
-
-#: templates/setup/wizard.php:385
-msgid "Ödeme sistemi yoktur."
-msgstr ""
-
-#: templates/setup/wizard.php:393
-msgid "Kurulum Tamamlandı!"
-msgstr ""
-
-#: templates/setup/wizard.php:395
-msgid "Salonunuz artık online randevu almaya hazır. Randevu formunu istediğiniz sayfaya eklemek için aşağıdaki kısa kodu kullanın."
+#: templates/admin/appointments.php:128
+msgid "Kod"
 msgstr ""
 
 #: templates/setup/wizard.php:401
 msgid "Kopyala"
 msgstr ""
 
-#: templates/setup/wizard.php:406
-msgid "Elementor kullanıyorsanız \"Kuaför Randevu\" kategorisindeki \"Randevu Formu\" widget'ını sürükleyip bırakabilirsiniz."
+#: includes/Frontend/Elementor/BookingWidget.php:205 templates/admin/settings.php:418
+msgid "Koyu"
 msgstr ""
 
-#: templates/setup/wizard.php:411
-msgid "Panele Git"
+#: templates/admin/settings.php:680
+msgid "Koyu tema ve özel vurgu rengi."
 msgstr ""
 
-#: templates/setup/wizard.php:414
-msgid "Ayarları İncele"
+#: includes/Admin/AdminMenu.php:95 includes/Admin/AdminNotices.php:88 includes/Admin/AdminNotices.php:124 includes/Admin/AdminNotices.php:167 includes/Frontend/Elementor/ElementorLoader.php:77
+msgid "Kuaför Randevu"
+msgstr ""
+
+#: templates/setup/wizard.php:35
+msgid "Kuaför Randevu Kurulumu"
+msgstr ""
+
+#: kuafor-randevu.php:57
+msgid "Kuaför Randevu en az PHP %1$s gerektirir. Sunucunuzda PHP %2$s çalışıyor."
+msgstr ""
+
+#: kuafor-randevu.php:66
+msgid "Kuaför Randevu en az WordPress %1$s gerektirir. Sitenizde WordPress %2$s kurulu."
+msgstr ""
+
+#: templates/admin/settings.php:377
+msgid "Kuralları Kaydet"
+msgstr ""
+
+#: includes/Services/HolidayService.php:71
+msgid "Kurban Bayramı"
+msgstr ""
+
+#: templates/admin/settings.php:631
+msgid "Kurulu değil (eklenti bağımsız çalışır)"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:135 includes/Admin/AdminMenu.php:136 templates/admin/settings.php:49
+msgid "Kurulum Sihirbazı"
+msgstr ""
+
+#: templates/setup/wizard.php:393
+msgid "Kurulum Tamamlandı!"
+msgstr ""
+
+#: templates/admin/dashboard.php:58
+msgid "Kurulum sihirbazını henüz tamamlamadınız."
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:263
+msgid "Kurulum tamamlandı."
+msgstr ""
+
+#: includes/Admin/AdminNotices.php:91
+msgid "Kurulumu Başlat"
 msgstr ""
 
 #: templates/setup/wizard.php:427
 msgid "Kurulumu atla"
 msgstr ""
 
-#: templates/setup/wizard.php:441
-msgid "Kategori adı (örn: Saç)"
+#: templates/admin/dashboard.php:60
+msgid "Kurulumu tamamla →"
 msgstr ""
 
-#: templates/setup/wizard.php:461
-msgid "dk"
+#: templates/admin/settings.php:406
+msgid "Köşe yuvarlaklığı (px)"
 msgstr ""
 
-#: templates/setup/wizard.php:481
-msgid "Ünvan (örn: Kıdemli Kuaför)"
+#: templates/admin/service-design.php:447
+msgid "Kısa Kod"
+msgstr ""
+
+#: templates/admin/settings.php:651
+msgid "Kısa Kod Kullanımı"
+msgstr ""
+
+#: templates/admin/service-design.php:440
+msgid "Kısa Kod Parametreleri"
+msgstr ""
+
+#: templates/admin/settings.php:657
+msgid "Kısa kod"
+msgstr ""
+
+#: templates/admin/settings.php:80 templates/setup/wizard.php:79
+msgid "Logo Seç"
+msgstr ""
+
+#: includes/Frontend/ServicesShortcode.php:95
+msgid "Luxury Beauty"
+msgstr ""
+
+#: includes/Core/Assets.php:481
+msgid "Lütfen bir CSV dosyası seçin veya içeriği yapıştırın."
+msgstr ""
+
+#: includes/Core/Assets.php:411
+msgid "Lütfen bir kategori seçiniz."
+msgstr ""
+
+#: includes/Core/Assets.php:372
+msgid "Lütfen bir saat seçiniz."
+msgstr ""
+
+#: includes/Ajax/PublicAjaxController.php:176 includes/Core/Assets.php:371
+msgid "Lütfen bir tarih seçiniz."
+msgstr ""
+
+#: includes/Services/CartService.php:151
+msgid "Lütfen en az bir geçerli hizmet seçiniz."
+msgstr ""
+
+#: includes/Core/Assets.php:410 includes/Core/Assets.php:468 includes/Services/BookingService.php:417 includes/Services/CartService.php:76
+msgid "Lütfen en az bir hizmet seçiniz."
+msgstr ""
+
+#: includes/Ajax/PublicAjaxController.php:461
+msgid "Lütfen hizmet ve tarih seçiniz."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1059
+msgid "Lütfen işlem ve en az bir hizmet seçiniz."
+msgstr ""
+
+#: includes/Core/Assets.php:450
+msgid "Lütfen zorunlu alanları doldurunuz."
+msgstr ""
+
+#: templates/setup/wizard.php:244
+msgid "Maksimum randevu alma süresi"
+msgstr ""
+
+#: templates/admin/settings.php:267
+msgid "Maksimum randevu alma süresi (gün)"
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:556
+msgid "Maksimum randevu süresi, minimum süreden büyük olmalıdır."
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:242
+msgid "Mart"
+msgstr ""
+
+#: templates/admin/service-design.php:459
+msgid "Masaüstünde 4 sütun kullanır."
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:244
+msgid "Mayıs"
+msgstr ""
+
+#: templates/admin/services.php:402
+msgid "Mevcut hizmetlerinizi CSV olarak dışa aktarıp düzenleyerek geri yükleyebilirsiniz."
+msgstr ""
+
+#: templates/admin/staff.php:292
+msgid "Mevcut İzinler"
+msgstr ""
+
+#: templates/admin/services.php:358
+msgid "Miktar"
+msgstr ""
+
+#: templates/admin/services.php:366
+msgid "Miktarı yüzde olarak uygula"
+msgstr ""
+
+#: includes/Frontend/ServicesShortcode.php:91
+msgid "Minimal Grid"
+msgstr ""
+
+#: templates/setup/wizard.php:220
+msgid "Minimum randevu alma süresi"
+msgstr ""
+
+#: templates/admin/settings.php:256
+msgid "Minimum randevu alma süresi (gün)"
+msgstr ""
+
+#: templates/admin/staff.php:252
+msgid "Mola saatleri boş bırakılırsa gün boyunca kesintisiz randevu alınabilir. Mola aralığındaki saatler randevuya kapatılır."
+msgstr ""
+
+#: templates/admin/settings.php:151 templates/admin/staff.php:242 templates/setup/wizard.php:146 templates/setup/wizard.php:507
+msgid "Mola:"
+msgstr ""
+
+#: includes/Core/Assets.php:385 templates/frontend/wizard.php:194
+msgid "Müsait"
+msgstr ""
+
+#: includes/Services/ReportService.php:360 templates/admin/appointments.php:129 templates/admin/customers.php:67 templates/admin/dashboard.php:151
+msgid "Müşteri"
+msgstr ""
+
+#: templates/admin/customers.php:47
+msgid "Müşteri ara"
+msgstr ""
+
+#: templates/admin/settings.php:293
+msgid "Müşteri başına bekleyen randevu limiti"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:635
+msgid "Müşteri bilgileri güncellendi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:548
+msgid "Müşteri bulunamadı."
+msgstr ""
+
+#: templates/admin/settings.php:261
+msgid "Müşteri en erken kaç gün sonrası için randevu alabilir? 1 = yarından itibaren."
+msgstr ""
+
+#: includes/Notifications/NotificationEvent.php:132
+msgid "Müşteri gelmedi"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:632
+msgid "Müşteri güncellenemedi. Bu telefon numarası başka bir müşteriye ait olabilir."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:660
+msgid "Müşteri kara listeden çıkarıldı."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:659
+msgid "Müşteri kara listeye alındı."
+msgstr ""
+
+#: includes/Services/BookingService.php:1107
+msgid "Müşteri kaydı oluşturulamadı. Lütfen bilgilerinizi kontrol ediniz."
+msgstr ""
+
+#: templates/admin/calendar.php:149
+msgid "Müşteri notu"
+msgstr ""
+
+#: templates/admin/settings.php:364
+msgid "Müşteri personel seçmek zorunda kalmaz; ilk müsait personel atanır."
+msgstr ""
+
+#: templates/admin/settings.php:352 templates/setup/wizard.php:321
+msgid "Müşteri randevusunu değiştirebilsin"
+msgstr ""
+
+#: templates/admin/settings.php:343 templates/setup/wizard.php:312
+msgid "Müşteri randevusunu iptal edebilsin"
+msgstr ""
+
+#: includes/Notifications/Channels/AdminPanelChannel.php:111
+msgid "Müşteri randevuya gelmedi"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:108 templates/admin/customers.php:24
+msgid "Müşteriler"
+msgstr ""
+
+#: templates/admin/dashboard.php:130
+msgid "Müşterileri gör →"
+msgstr ""
+
+#: templates/setup/wizard.php:214
+msgid "Müşterilerin ne zaman ve nasıl randevu alabileceğini belirleyin."
+msgstr ""
+
+#: includes/Notifications/Channels/SmsChannel.php:95
+msgid "Müşteriye randevu onay ve hatırlatma SMS'i gönderir. Kullanmak için SMS sağlayıcınızın API anahtarını giriniz."
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:243
+msgid "Nisan"
+msgstr ""
+
+#: includes/Core/Assets.php:401
+msgid "Not"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:702
+msgid "Not eklendi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:270
+msgid "Not kaydedildi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:695
+msgid "Not kaydedilemedi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:686
+msgid "Not metni boş olamaz."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:732
+msgid "Not silindi."
+msgstr ""
+
+#: templates/frontend/wizard.php:265
+msgid "Notunuz"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:240
+msgid "Ocak"
+msgstr ""
+
+#: includes/Services/ReportService.php:368
+msgid "Oluşturulma"
+msgstr ""
+
+#: includes/Frontend/Shortcode.php:194
+msgid "Onay"
+msgstr ""
+
+#: includes/Services/BookingService.php:496
+msgid "Onay bekleyen en fazla %d randevunuz olabilir."
+msgstr ""
+
+#: includes/Services/BookingService.php:268
+msgid "Onay bekleyen en fazla %d randevunuz olabilir. Mevcut randevularınız onaylandıktan sonra yeni talep oluşturabilirsiniz."
+msgstr ""
+
+#: includes/Services/BookingService.php:1109
+msgid "Onay bekleyen randevu limitinize ulaştınız."
+msgstr ""
+
+#: templates/admin/dashboard.php:87
+msgid "Onay bekliyor →"
+msgstr ""
+
+#: templates/admin/settings.php:315
+msgid "Onay ve İzinler"
+msgstr ""
+
+#: templates/admin/appointments.php:217 templates/admin/dashboard.php:219
+msgid "Onayla"
+msgstr ""
+
+#: includes/Support/Formatter.php:148 templates/admin/calendar.php:70
+msgid "Onaylandı"
+msgstr ""
+
+#: includes/Repositories/AppointmentRepository.php:632
+msgid "Onaylanmadan süresi doldu"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:113 includes/Frontend/Elementor/BookingWidget.php:114 templates/frontend/wizard.php:36
+msgid "Online Randevu"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:391 templates/admin/service-design.php:292
+msgid "Orta"
+msgstr ""
+
+#: templates/admin/settings.php:618
+msgid "PHP sürümü"
+msgstr ""
+
+#: includes/Core/Plugin.php:348
+msgid "Panel"
+msgstr ""
+
+#: includes/Notifications/Channels/AdminPanelChannel.php:60 templates/setup/wizard.php:338
+msgid "Panel Bildirimi"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:158 includes/Frontend/Elementor/ServicesWidget.php:175 includes/Frontend/Elementor/ServicesWidget.php:316 includes/Frontend/Elementor/ServicesWidget.php:343 includes/Frontend/Elementor/ServicesWidget.php:361 includes/Frontend/Elementor/ServicesWidget.php:388 includes/Frontend/Elementor/ServicesWidget.php:404 includes/Frontend/Elementor/ServicesWidget.php:420 includes/Frontend/Elementor/ServicesWidget.php:525
+msgid "Panel ayarı"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:159 templates/admin/service-design.php:389
+msgid "Panel sırası"
+msgstr ""
+
+#: templates/admin/appointments.php:208
+msgid "Panelden"
+msgstr ""
+
+#: templates/setup/wizard.php:411
+msgid "Panele Git"
+msgstr ""
+
+#: templates/admin/service-design.php:441
+msgid "Parametreler bu sayfadaki ayarları geçersiz kılar."
+msgstr ""
+
+#: includes/Core/Assets.php:465 templates/admin/services.php:71 templates/admin/services.php:168 templates/admin/staff.php:85
+msgid "Pasif"
+msgstr ""
+
+#: templates/admin/services.php:184
+msgid "Pasife Al"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:223
+msgid "Paz"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:206
+msgid "Pazar"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:207
+msgid "Pazartesi"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:227
+msgid "Per"
+msgstr ""
+
+#: includes/Core/Assets.php:393 includes/Frontend/Elementor/ServicesWidget.php:284 includes/Frontend/Shortcode.php:176 includes/Notifications/Channels/EmailChannel.php:220 includes/Services/ReportService.php:363 templates/admin/appointments.php:81 templates/admin/calendar.php:104 templates/admin/reports.php:162 templates/admin/service-design.php:176 templates/admin/services.php:211
+msgid "Personel"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:177
+msgid "Personel Adımını Gizle"
+msgstr ""
+
+#: templates/admin/staff.php:29 templates/setup/wizard.php:206
+msgid "Personel Ekle"
+msgstr ""
+
+#: templates/admin/reports.php:156
+msgid "Personel Performansı"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1428 includes/Ajax/AdminAjaxController.php:1429
+msgid "Personel adı zorunludur."
+msgstr ""
+
+#: includes/Core/Assets.php:467
+msgid "Personel atanmadı"
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:123
+msgid "Personel bilgileri, yetkili hizmetler ve mesai saatleri."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1533
+msgid "Personel bulunamadı."
+msgstr ""
+
+#: includes/Admin/AdminNotices.php:170
+msgid "Personel ekle"
+msgstr ""
+
+#: templates/setup/wizard.php:200
+msgid "Personel eklemeden önce en az bir hizmet tanımlamalısınız."
+msgstr ""
+
+#: templates/admin/calendar.php:43
+msgid "Personel filtresi"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1475
+msgid "Personel kaydedildi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1460
+msgid "Personel kaydedilemedi."
+msgstr ""
+
+#: templates/admin/calendar.php:154
+msgid "Personel notu"
+msgstr ""
+
+#: templates/admin/settings.php:439
+msgid "Personel seçim adımını göster"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1510
+msgid "Personel silindi."
+msgstr ""
+
+#: templates/frontend/wizard.php:152
+msgid "Personel tercihiniz"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:109 includes/Setup/SetupWizard.php:122 templates/admin/staff.php:22 templates/setup/wizard.php:194
+msgid "Personeller"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:210
+msgid "Perşembe"
+msgstr ""
+
+#: templates/admin/settings.php:643
+msgid "Planlanmamış"
+msgstr ""
+
+#: templates/admin/dashboard.php:302
+msgid "Popüler Hizmetler"
+msgstr ""
+
+#: includes/Frontend/ServicesShortcode.php:87
+msgid "Premium Card"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:224
+msgid "Pzt"
+msgstr ""
+
+#: includes/Services/HolidayService.php:70
+msgid "Ramazan Bayramı"
+msgstr ""
+
+#: includes/Core/Assets.php:408 templates/admin/customers.php:69 templates/admin/reports.php:163
+msgid "Randevu"
+msgstr ""
+
+#: templates/admin/service-design.php:219 templates/frontend/services.php:73
+msgid "Randevu Al"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:103
+msgid "Randevu Ayarları"
+msgstr ""
+
+#: templates/admin/reports.php:136
+msgid "Randevu Eğilimi (Son 30 Gün)"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:46 templates/admin/settings.php:33
+msgid "Randevu Formu"
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:127 templates/admin/settings.php:32 templates/setup/wizard.php:212
+msgid "Randevu Kuralları"
+msgstr ""
+
+#: includes/Core/Assets.php:389
+msgid "Randevu Oluştur"
+msgstr ""
+
+#: templates/frontend/wizard.php:85
+msgid "Randevu adımları"
+msgstr ""
+
+#: templates/frontend/wizard.php:178
+msgid "Randevu alabileceğiniz tarih aralığı: %1$s – %2$s"
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:128
+msgid "Randevu alma süreleri ve onay kuralları."
+msgstr ""
+
+#: templates/admin/staff.php:48
+msgid "Randevu alınabilmesi için en az bir aktif personel gereklidir."
+msgstr ""
+
+#: includes/Notifications/Channels/AdminPanelChannel.php:126 includes/Notifications/Channels/EmailChannel.php:203
+msgid "Randevu bildirimi"
+msgstr ""
+
+#: includes/Notifications/Channels/WhatsAppChannel.php:83
+msgid "Randevu bilgilendirmelerini WhatsApp Business API üzerinden gönderir. Kullanmak için API anahtarı ve telefon numarası kimliği gereklidir."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:292 includes/Services/BookingService.php:734 includes/Services/BookingService.php:866
+msgid "Randevu bulunamadı."
+msgstr ""
+
+#: includes/Services/BookingService.php:842
+msgid "Randevu durumu güncellendi."
+msgstr ""
+
+#: templates/admin/settings.php:387
+msgid "Randevu formunu herhangi bir sayfaya eklemek için şu kısa kodu kullanın:"
+msgstr ""
+
+#: templates/admin/settings.php:688
+msgid "Randevu formunun görünümünü değiştirmek için şablonu temanıza kopyalayabilirsiniz:"
+msgstr ""
+
+#: includes/Services/BookingService.php:970
+msgid "Randevu güncellendi."
+msgstr ""
+
+#: includes/Services/BookingService.php:795
+msgid "Randevu güncellenemedi."
+msgstr ""
+
+#: includes/Notifications/Channels/EmailChannel.php:200 includes/Notifications/NotificationEvent.php:133
+msgid "Randevu hatırlatması"
+msgstr ""
+
+#: includes/Notifications/Channels/AdminPanelChannel.php:110 includes/Notifications/NotificationEvent.php:130
+msgid "Randevu iptal edildi"
+msgstr ""
+
+#: includes/Services/BookingService.php:616
+msgid "Randevu oluşturuldu ancak okunamadı."
+msgstr ""
+
+#: includes/Services/BookingService.php:354
+msgid "Randevu oluşturuldu ancak okunamadı. Lütfen panelden kontrol ediniz."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:202
+msgid "Randevu oluşturuldu."
+msgstr ""
+
+#: templates/setup/wizard.php:294
+msgid "Randevu oluşturulduğu anda \"Beklemede\" olarak kaydedilir ve saat hemen rezerve edilir. Onaylanana kadar başka kimse o saati seçemez."
+msgstr ""
+
+#: includes/Services/BookingService.php:1116
+msgid "Randevu oluşturulurken bir hata oluştu. Lütfen tekrar deneyiniz."
+msgstr ""
+
+#: includes/Notifications/Channels/EmailChannel.php:79
+msgid "Randevu onay ve bilgilendirme e-postalarını WordPress e-posta sistemi üzerinden gönderir. Ek API anahtarı gerektirmez."
+msgstr ""
+
+#: includes/Notifications/NotificationEvent.php:128
+msgid "Randevu onaylandı"
+msgstr ""
+
+#: includes/Notifications/NotificationEvent.php:129
+msgid "Randevu reddedildi"
+msgstr ""
+
+#: includes/Services/BookingService.php:1108 includes/Services/CustomerService.php:161 includes/Services/CustomerService.php:171
+msgid "Randevu talebiniz alınamadı. Lütfen salonumuzla iletişime geçiniz."
+msgstr ""
+
+#: includes/Services/BookingService.php:375 includes/Services/BookingService.php:641
+msgid "Randevu talebiniz alındı."
+msgstr ""
+
+#: includes/Ajax/PublicAjaxController.php:260 includes/Ajax/PublicAjaxController.php:536
+msgid "Randevu talebiniz alınmıştır. Onaylandığında sizinle iletişime geçilecektir."
+msgstr ""
+
+#: templates/admin/settings.php:485
+msgid "Randevu talebiniz alınmıştır…"
+msgstr ""
+
+#: includes/Notifications/Channels/EmailChannel.php:198
+msgid "Randevu talebiniz hakkında"
+msgstr ""
+
+#: includes/Notifications/NotificationEvent.php:131
+msgid "Randevu tamamlandı"
+msgstr ""
+
+#: includes/Core/Assets.php:448
+msgid "Randevu yok"
+msgstr ""
+
+#: includes/Services/BookingService.php:745
+msgid "Randevu zaten bu durumda."
+msgstr ""
+
+#: templates/frontend/wizard.php:288
+msgid "Randevu özeti"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:106 includes/Admin/AdminMenu.php:149 templates/admin/appointments.php:28
+msgid "Randevular"
+msgstr ""
+
+#: includes/Services/AvailabilityService.php:171
+msgid "Randevular en az %d gün öncesinden alınmalıdır."
+msgstr ""
+
+#: includes/Admin/AdminNotices.php:138
+msgid "Randevuları görüntüle"
+msgstr ""
+
+#: includes/Notifications/Channels/EmailChannel.php:199
+msgid "Randevunuz iptal edildi"
+msgstr ""
+
+#: templates/frontend/wizard.php:301
+msgid "Randevunuz oluşturuldu!"
+msgstr ""
+
+#: includes/Ajax/PublicAjaxController.php:261 includes/Ajax/PublicAjaxController.php:537
+msgid "Randevunuz oluşturulmuştur. Sizi aramızda görmekten mutluluk duyacağız."
+msgstr ""
+
+#: includes/Core/Assets.php:375
+msgid "Randevunuz oluşturuluyor…"
+msgstr ""
+
+#: includes/Core/Assets.php:404
+msgid "Randevunuz onay bekleyecek; onaylandığında sizinle iletişime geçilecektir."
+msgstr ""
+
+#: includes/Notifications/Channels/EmailChannel.php:197
+msgid "Randevunuz onaylandı"
+msgstr ""
+
+#: templates/frontend/wizard.php:208
+msgid "Randevunuzu onaylayabilmemiz için size ulaşmamız gerekiyor."
+msgstr ""
+
+#: includes/Core/Assets.php:437
+msgid "Randevuyu onaylamak istediğinize emin misiniz?"
+msgstr ""
+
+#: includes/Core/Assets.php:438
+msgid "Randevuyu reddetmek istediğinize emin misiniz? Saat yeniden müsait hâle gelecektir."
+msgstr ""
+
+#: templates/admin/reports.php:62
+msgid "Raporla"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:112 templates/admin/reports.php:37
+msgid "Raporlar"
+msgstr ""
+
+#: includes/Core/Assets.php:439
+msgid "Red sebebi (isteğe bağlı):"
+msgstr ""
+
+#: includes/Support/Formatter.php:151
+msgid "Reddedildi"
+msgstr ""
+
+#: templates/admin/appointments.php:220 templates/admin/dashboard.php:222
+msgid "Reddet"
+msgstr ""
+
+#: templates/admin/services.php:115 templates/admin/services.php:292
+msgid "Renk"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:408 templates/admin/service-design.php:338
+msgid "Renkli Çerçeve"
+msgstr ""
+
+#: templates/admin/settings.php:215
+msgid "Resmi"
+msgstr ""
+
+#: templates/admin/settings.php:169
+msgid "Resmi Tatilleri İçe Aktar"
+msgstr ""
+
+#: templates/setup/wizard.php:162
+msgid "Resmi tatiller ve dini bayramlar 3 yıllık olarak randevuya kapatılır. Daha sonra ayarlardan değiştirebilirsiniz."
+msgstr ""
+
+#: includes/Notifications/Channels/SmsChannel.php:86
+msgid "SMS Bildirimi"
+msgstr ""
+
+#: templates/setup/wizard.php:375
+msgid "SMS ve WhatsApp"
+msgstr ""
+
+#: includes/Core/Assets.php:395 includes/Frontend/Shortcode.php:186 includes/Notifications/Channels/EmailChannel.php:222 includes/Services/BookingService.php:1017 includes/Services/ReportService.php:359 templates/admin/calendar.php:121
+msgid "Saat"
+msgstr ""
+
+#: templates/admin/staff.php:271
+msgid "Saat (kısmi izin)"
+msgstr ""
+
+#: templates/admin/staff.php:285
+msgid "Saat alanları boş bırakılırsa izin tüm günü kapsar. Doldurulursa yalnızca o saat aralığı randevuya kapatılır."
+msgstr ""
+
+#: templates/setup/wizard.php:265
+msgid "Saat aralığı"
+msgstr ""
+
+#: templates/admin/settings.php:277
+msgid "Saat aralığı (dakika)"
+msgstr ""
+
+#: templates/admin/settings.php:622
+msgid "Saat dilimi"
+msgstr ""
+
+#: templates/admin/settings.php:287
+msgid "Saat ızgarasındaki adım aralığı. 15 dakika çoğu salon için uygundur."
+msgstr ""
+
+#: includes/Core/Assets.php:376
+msgid "Sabah"
+msgstr ""
+
+#: templates/admin/settings.php:298
+msgid "Sahte toplu randevu taleplerine karşı koruma. 0 = sınırsız."
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:225
+msgid "Sal"
+msgstr ""
+
+#: templates/admin/settings.php:91 templates/setup/wizard.php:90
+msgid "Salon Adı"
+msgstr ""
+
+#: templates/admin/settings.php:77 templates/setup/wizard.php:76
+msgid "Salon Logosu"
+msgstr ""
+
+#: includes/Core/Capabilities.php:104
+msgid "Salon Resepsiyon"
+msgstr ""
+
+#: includes/Core/Capabilities.php:85
+msgid "Salon Yöneticisi"
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:296
+msgid "Salon adı zorunludur."
+msgstr ""
+
+#: templates/admin/settings.php:44
+msgid "Salon bilgileri, randevu kuralları ve form görünümü."
+msgstr ""
+
+#: templates/setup/wizard.php:395
+msgid "Salonunuz artık online randevu almaya hazır. Randevu formunu istediğiniz sayfaya eklemek için aşağıdaki kısa kodu kullanın."
+msgstr ""
+
+#: templates/setup/wizard.php:37
+msgid "Salonunuzu birkaç adımda randevu almaya hazır hâle getirelim."
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:113
+msgid "Salonunuzun adı, iletişim bilgileri ve çalışma saatleri."
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:208
+msgid "Salı"
+msgstr ""
+
+#: templates/setup/wizard.php:183
+msgid "Saç · Tırnak · Cilt Bakımı · Makyaj"
+msgstr ""
+
+#: templates/admin/settings.php:546 templates/admin/settings.php:566
+msgid "Sağlayıcı"
+msgstr ""
+
+#: templates/frontend/wizard.php:134
+msgid "Seçilen Hizmetler"
+msgstr ""
+
+#: includes/Services/BookingService.php:167
+msgid "Seçilen hizmet bulunamadı."
+msgstr ""
+
+#: includes/Services/CartService.php:111
+msgid "Seçilen hizmetlerden biri artık mevcut değil."
+msgstr ""
+
+#: includes/Services/BookingService.php:193 includes/Services/BookingService.php:899
+msgid "Seçilen personel bu hizmeti vermemektedir."
+msgstr ""
+
+#: includes/Services/BookingService.php:188
+msgid "Seçilen personel bulunamadı."
+msgstr ""
+
+#: includes/Core/Assets.php:474
+msgid "Seçili %d hizmetin fiyatı güncellenecek."
+msgstr ""
+
+#: includes/Core/Assets.php:476
+msgid "Seçili %d hizmetin süresi güncellenecek. Süre 5–720 dakika aralığına sabitlenir."
+msgstr ""
+
+#: includes/Core/Assets.php:469
+msgid "Seçili hizmetler silinecek. Randevu kaydı bulunanlar silinmez, pasife alınır. Devam edilsin mi?"
+msgstr ""
+
+#: includes/Core/Assets.php:470
+msgid "Seçili hizmetlerin durumu değiştirilecek. Devam edilsin mi?"
+msgstr ""
+
+#: templates/admin/calendar.php:90
+msgid "Seçiniz"
+msgstr ""
+
+#: includes/Core/Assets.php:416
+msgid "Seçtiğiniz hizmetler toplam %s sürecek."
+msgstr ""
+
+#: includes/Core/Assets.php:383 includes/Services/BookingService.php:1106
+msgid "Seçtiğiniz saat az önce dolmuş. Lütfen başka bir saat seçiniz."
+msgstr ""
+
+#: includes/Services/BookingService.php:950
+msgid "Seçtiğiniz saat dolu. Lütfen başka bir saat seçiniz."
+msgstr ""
+
+#: includes/Services/BookingService.php:181
+msgid "Seçtiğiniz saat için müsait personel bulunmuyor."
+msgstr ""
+
+#: includes/Services/BookingService.php:200 includes/Services/BookingService.php:450
+msgid "Seçtiğiniz saat maalesef dolmuş. Lütfen başka bir saat seçiniz."
+msgstr ""
+
+#: includes/Core/Assets.php:370
+msgid "Seçtiğiniz tarihte müsait saat bulunmuyor. Lütfen başka bir gün seçiniz."
+msgstr ""
+
+#: includes/Core/Assets.php:458 templates/admin/services.php:193 templates/admin/settings.php:230 templates/admin/staff.php:132
+msgid "Sil"
+msgstr ""
+
+#: includes/Models/CustomerNote.php:60
+msgid "Sistem"
+msgstr ""
+
+#: templates/admin/settings.php:604
+msgid "Sistem Durumu"
+msgstr ""
+
+#: includes/Admin/AdminNotices.php:89
+msgid "Sisteminizi kullanmaya başlamak için kurulum sihirbazını tamamlayınız."
+msgstr ""
+
+#: templates/admin/dashboard.php:303
+msgid "Son 30 gün"
+msgstr ""
+
+#: templates/admin/dashboard.php:240
+msgid "Son 7 Gün"
+msgstr ""
+
+#: templates/admin/customers.php:70
+msgid "Son Randevu"
+msgstr ""
+
+#: templates/admin/dashboard.php:141
+msgid "Son Randevular"
+msgstr ""
+
+#: templates/admin/calendar.php:38
+msgid "Sonraki"
+msgstr ""
+
+#: templates/frontend/wizard.php:168
+msgid "Sonraki ay"
+msgstr ""
+
+#: includes/Services/BookingService.php:1011 includes/Services/BookingService.php:1012 templates/admin/calendar.php:133 templates/admin/staff.php:166 templates/frontend/wizard.php:225 templates/setup/wizard.php:475
+msgid "Soyad"
+msgstr ""
+
+#: templates/frontend/wizard.php:230
+msgid "Soyadınız"
+msgstr ""
+
+#: includes/Core/Assets.php:396 includes/Frontend/Elementor/ServicesWidget.php:162 includes/Frontend/Elementor/ServicesWidget.php:282 includes/Notifications/Channels/EmailChannel.php:223 templates/admin/service-design.php:174 templates/admin/service-design.php:392 templates/admin/services.php:209 templates/setup/wizard.php:460
+msgid "Süre"
+msgstr ""
+
+#: templates/admin/services.php:286
+msgid "Süre (dakika)"
+msgstr ""
+
+#: includes/Admin/Exporter.php:122 includes/Services/ReportService.php:364
+msgid "Süre (dk)"
+msgstr ""
+
+#: templates/admin/services.php:190
+msgid "Süre Güncelle"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:340
+msgid "Sütun (masaüstü)"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:358
+msgid "Sütun (mobil)"
+msgstr ""
+
+#: templates/admin/service-design.php:256
+msgid "Sütun Sayısı (masaüstü)"
+msgstr ""
+
+#: templates/admin/service-design.php:268
+msgid "Sütun Sayısı (mobil)"
+msgstr ""
+
+#: templates/setup/wizard.php:228
+msgid "Sınır yok"
+msgstr ""
+
+#: templates/admin/service-design.php:380
+msgid "Sıralama ve Limit"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:155 templates/admin/service-design.php:385
+msgid "Sıralama Ölçütü"
+msgstr ""
+
+#: includes/Core/Assets.php:403 includes/Notifications/Channels/EmailChannel.php:218 includes/Services/ReportService.php:357
+msgid "Takip Kodu"
+msgstr ""
+
+#: includes/Admin/AdminMenu.php:107 templates/admin/calendar.php:21
+msgid "Takvim"
+msgstr ""
+
+#: templates/admin/staff.php:188
+msgid "Takvim Rengi"
+msgstr ""
+
+#: templates/admin/appointments.php:45
+msgid "Takvimde Aç"
+msgstr ""
+
+#: templates/admin/settings.php:272
+msgid "Takvimde en fazla kaç gün ileriye randevu açılsın?"
+msgstr ""
+
+#: templates/admin/dashboard.php:51
+msgid "Takvimi Aç"
+msgstr ""
+
+#: templates/admin/settings.php:664
+msgid "Tam randevu sihirbazı (7 adım)."
+msgstr ""
+
+#: templates/admin/reports.php:164
+msgid "Tamamlanan"
+msgstr ""
+
+#: templates/admin/reports.php:77
+msgid "Tamamlanan randevular"
+msgstr ""
+
+#: includes/Support/Formatter.php:149 templates/admin/appointments.php:224 templates/admin/calendar.php:76
+msgid "Tamamlandı"
+msgstr ""
+
+#: templates/admin/reports.php:81
+msgid "Tamamlanma Oranı"
+msgstr ""
+
+#: templates/admin/services.php:319
+msgid "Tampon süreler randevu arasında boşluk bırakır; müşteriye gösterilmez ancak takvimi bloke eder."
+msgstr ""
+
+#: includes/Core/Assets.php:394 includes/Frontend/Shortcode.php:182 includes/Notifications/Channels/EmailChannel.php:221 includes/Services/BookingService.php:1015 includes/Services/ReportService.php:358 templates/admin/calendar.php:116 templates/admin/dashboard.php:153
+msgid "Tarih"
+msgstr ""
+
+#: templates/admin/appointments.php:131
+msgid "Tarih & Saat"
+msgstr ""
+
+#: templates/frontend/wizard.php:159
+msgid "Tarih seçin"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:311
+msgid "Tasarım"
+msgstr ""
+
+#: templates/admin/service-design.php:55
+msgid "Tasarım Şablonu"
+msgstr ""
+
+#: templates/admin/service-design.php:431
+msgid "Tasarımı Kaydet"
+msgstr ""
+
+#: templates/admin/settings.php:203
+msgid "Tatil Ekle"
+msgstr ""
+
+#: templates/admin/settings.php:165
+msgid "Tatil Günleri"
+msgstr ""
+
+#: templates/admin/settings.php:180
+msgid "Tatil adı"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1649
+msgid "Tatil adı ve tarihi zorunludur."
+msgstr ""
+
+#: templates/admin/calendar.php:79
+msgid "Tatil günü"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1676
+msgid "Tatil günü kaydedildi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1696
+msgid "Tatil günü silindi."
+msgstr ""
+
+#: templates/admin/settings.php:672
+msgid "Tek hizmete özel form; kategori ve hizmet adımları atlanır."
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:148
+msgid "Tek hizmete özel sayfa oluşturmak için kullanınız."
+msgstr ""
+
+#: includes/Core/Assets.php:414 includes/Services/CartService.php:86
+msgid "Tek randevuda en fazla %d hizmet seçebilirsiniz."
+msgstr ""
+
+#: templates/admin/settings.php:185
+msgid "Tekrar"
+msgstr ""
+
+#: includes/Core/Assets.php:399 includes/Services/BookingService.php:1013 includes/Services/ReportService.php:361 templates/admin/calendar.php:138 templates/admin/settings.php:103 templates/admin/staff.php:180 templates/frontend/wizard.php:238 templates/setup/wizard.php:97 templates/setup/wizard.php:485
+msgid "Telefon"
+msgstr ""
+
+#: templates/admin/settings.php:578
+msgid "Telefon numarası kimliği"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:200 templates/admin/settings.php:412
+msgid "Tema"
+msgstr ""
+
+#: templates/admin/appointments.php:119 templates/admin/customers.php:57 templates/admin/services.php:133
+msgid "Temizle"
+msgstr ""
+
+#: templates/admin/services.php:313
+msgid "Temizlik payı (dk)"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:246
+msgid "Temmuz"
+msgstr ""
+
+#: includes/Support/Formatter.php:180
+msgid "Tercih"
+msgstr ""
+
+#: templates/frontend/wizard.php:142
+msgid "Toplam"
+msgstr ""
+
+#: templates/admin/appointments.php:33
+msgid "Toplam %d randevu kaydı"
+msgstr ""
+
+#: templates/admin/reports.php:73
+msgid "Toplam Ciro"
+msgstr ""
+
+#: templates/admin/dashboard.php:126
+msgid "Toplam Müşteri"
+msgstr ""
+
+#: templates/admin/reports.php:68
+msgid "Toplam Randevu"
+msgstr ""
+
+#: includes/Core/Assets.php:471
+msgid "Toplu Fiyat Güncelleme"
+msgstr ""
+
+#: includes/Core/Assets.php:472
+msgid "Toplu Süre Güncelleme"
+msgstr ""
+
+#: templates/admin/services.php:59
+msgid "Tüm Hizmetler"
+msgstr ""
+
+#: templates/admin/service-design.php:454
+msgid "Tüm hizmetleri panel ayarlarıyla listeler."
+msgstr ""
+
+#: templates/admin/services.php:153
+msgid "Tüm kategoriler"
+msgstr ""
+
+#: templates/admin/calendar.php:44
+msgid "Tüm personel"
+msgstr ""
+
+#: templates/admin/appointments.php:54 templates/admin/appointments.php:83 templates/admin/appointments.php:96 templates/admin/dashboard.php:143 templates/admin/services.php:166
+msgid "Tümü"
+msgstr ""
+
+#: templates/admin/service-design.php:192
+msgid "Tümünü kapatarak yalnızca hizmet adının göründüğü sade bir liste elde edebilirsiniz."
+msgstr ""
+
+#: templates/admin/services.php:205
+msgid "Tümünü seç"
+msgstr ""
+
+#: templates/admin/settings.php:172
+msgid "Türkiye resmi tatilleri ve dini bayramlar 3 yıllık olarak eklenir."
+msgstr ""
+
+#: templates/setup/wizard.php:159
+msgid "Türkiye resmi tatillerini otomatik ekle"
+msgstr ""
+
+#: templates/admin/settings.php:458
+msgid "Türkiye'de kişisel veri işlenmesi için açık rıza yasal zorunluluktur. Onay, IP ve zaman damgasıyla birlikte kaydedilir."
+msgstr ""
+
+#: includes/Services/HolidayService.php:52
+msgid "Ulusal Egemenlik ve Çocuk Bayramı"
+msgstr ""
+
+#: includes/Core/Assets.php:456
+msgid "Uygula"
+msgstr ""
+
+#: templates/admin/staff.php:175
+msgid "Uzmanlık"
 msgstr ""
 
 #: templates/setup/wizard.php:483
 msgid "Uzmanlık (örn: Balyaj)"
 msgstr ""
 
-#: templates/setup/wizard.php:487
-msgid "E-posta"
+#: includes/Core/Assets.php:454
+msgid "Vazgeç"
 msgstr ""
 
 #: templates/setup/wizard.php:490
 msgid "Verebileceği hizmetler"
 msgstr ""
 
+#: templates/admin/reports.php:172 templates/admin/reports.php:252
+msgid "Veri bulunmuyor."
+msgstr ""
+
+#: templates/admin/dashboard.php:308
+msgid "Veri yok"
+msgstr ""
+
+#: templates/admin/settings.php:614
+msgid "Veritabanı sürümü"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:214
+msgid "Vurgu Rengi"
+msgstr ""
+
+#: templates/admin/settings.php:109 templates/setup/wizard.php:102
+msgid "WhatsApp"
+msgstr ""
+
+#: includes/Notifications/Channels/WhatsAppChannel.php:74
+msgid "WhatsApp Bildirimi"
+msgstr ""
+
+#: templates/admin/dashboard.php:96
+msgid "Yaklaşan Randevular"
+msgstr ""
+
+#: templates/setup/wizard.php:380
+msgid "Yakında"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:132
+msgid "Yalnızca Bu Hizmetler"
+msgstr ""
+
+#: templates/admin/service-design.php:466
+msgid "Yalnızca ad ve fiyattan oluşan fiyat listesi."
+msgstr ""
+
+#: templates/admin/service-design.php:457
+msgid "Yalnızca belirtilen hizmetleri, verilen sırayla gösterir."
+msgstr ""
+
+#: templates/admin/service-design.php:455
+msgid "Yalnızca belirtilen kategoriyi gösterir (slug, ad veya kimlik)."
+msgstr ""
+
+#: templates/admin/calendar.php:156
+msgid "Yalnızca panelde görünür"
+msgstr ""
+
+#: templates/admin/settings.php:521
+msgid "Yapılandırma gerekli"
+msgstr ""
+
+#: includes/Core/Assets.php:461
+msgid "Yeni Hizmet"
+msgstr ""
+
+#: templates/admin/reports.php:117
+msgid "Yeni Müşteri"
+msgstr ""
+
+#: includes/Core/Assets.php:449
+msgid "Yeni Randevu"
+msgstr ""
+
+#: templates/setup/wizard.php:353
+msgid "Yeni randevu geldiğinde e-posta gönderilir. Ek yapılandırma gerektirmez."
+msgstr ""
+
+#: includes/Notifications/NotificationEvent.php:127
+msgid "Yeni randevu oluşturuldu"
+msgstr ""
+
+#: includes/Notifications/Channels/AdminPanelChannel.php:109 includes/Notifications/Channels/EmailChannel.php:196
+msgid "Yeni randevu talebi"
+msgstr ""
+
+#: templates/setup/wizard.php:340
+msgid "Yeni randevular yönetim panelinde bildirim olarak gösterilir."
+msgstr ""
+
+#: includes/Notifications/Channels/AdminPanelChannel.php:69
+msgid "Yeni randevular yönetim panelinde bildirim olarak gösterilir. Ek bir yapılandırma gerektirmez."
+msgstr ""
+
+#: templates/setup/wizard.php:331
+msgid "Yeni randevulardan nasıl haberdar olmak istersiniz?"
+msgstr ""
+
+#: templates/admin/staff.php:203
+msgid "Yetkili Olduğu Hizmetler"
+msgstr ""
+
+#: includes/Admin/Exporter.php:98 includes/Admin/Exporter.php:204 includes/Admin/Pages/AbstractPage.php:76 includes/Setup/SetupWizard.php:147
+msgid "Yetkisiz erişim"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:389 includes/Frontend/Elementor/ServicesWidget.php:405 includes/Frontend/Elementor/ServicesWidget.php:421 templates/admin/service-design.php:290 templates/admin/service-design.php:335 templates/admin/service-design.php:355
+msgid "Yok"
+msgstr ""
+
+#: templates/admin/reports.php:198
+msgid "Yoğun Saatler"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:390 templates/admin/service-design.php:291
+msgid "Yumuşak"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:172 templates/admin/service-design.php:406
+msgid "Yön"
+msgstr ""
+
+#: includes/Core/Assets.php:364 includes/Core/Assets.php:432 templates/admin/services.php:218 templates/frontend/wizard.php:309
+msgid "Yükleniyor…"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:406 templates/admin/service-design.php:336
+msgid "Yükselme"
+msgstr ""
+
+#: includes/Services/HolidayService.php:51
+msgid "Yılbaşı"
+msgstr ""
+
+#: includes/Services/HolidayService.php:56
+msgid "Zafer Bayramı"
+msgstr ""
+
+#: templates/admin/service-design.php:372
+msgid "Ziyaretçinin işletim sisteminde \"hareketi azalt\" tercihi açıksa animasyonlar otomatik devre dışı kalır."
+msgstr ""
+
+#: includes/Services/BookingService.php:756
+msgid "\"%1$s\" durumundaki bir randevu \"%2$s\" durumuna geçirilemez."
+msgstr ""
+
+#: includes/Services/CartService.php:119
+msgid "\"%s\" hizmeti için seçtiğiniz personel bu hizmeti vermemektedir."
+msgstr ""
+
+#: includes/Services/CartService.php:129
+msgid "\"%s\" hizmetini verebilecek personel bulunmuyor."
+msgstr ""
+
+#: templates/admin/settings.php:361
+msgid "\"Fark etmez\" seçeneği gösterilsin"
+msgstr ""
+
+#: templates/admin/settings.php:282 templates/setup/wizard.php:270
+msgid "dakika"
+msgstr ""
+
+#: includes/Core/Assets.php:419 templates/setup/wizard.php:461
+msgid "dk"
+msgstr ""
+
+#: includes/Core/Assets.php:390 includes/Services/BookingService.php:1008
+msgid "hizmet"
+msgstr ""
+
+#: templates/admin/services.php:176
+msgid "hizmet seçildi"
+msgstr ""
+
+#: includes/Core/Assets.php:466
+msgid "personel"
+msgstr ""
+
+#: includes/Core/Assets.php:420
+msgid "sa"
+msgstr ""
+
+#: templates/admin/customers.php:123
+msgid "tamamlanan"
+msgstr ""
+
+#: templates/admin/services.php:396
+msgid "veya içeriği buraya yapıştırın"
+msgstr ""
+
+#: templates/admin/settings.php:370
+msgid "Çakışma koruması her zaman aktiftir."
+msgstr ""
+
+#: templates/admin/reports.php:166
+msgid "Çalışma"
+msgstr ""
+
+#: templates/admin/settings.php:129
+msgid "Çalışma Saatleri"
+msgstr ""
+
+#: templates/setup/wizard.php:124
+msgid "Çalışma Saatleri ve Tatil Günleri"
+msgstr ""
+
 #: templates/setup/wizard.php:493
 msgid "Çalışma günleri ve saatleri"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:226
+msgid "Çar"
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:209
+msgid "Çarşamba"
+msgstr ""
+
+#: includes/Services/BookingService.php:210 includes/Services/BookingService.php:432
+msgid "Çok fazla randevu talebi gönderdiniz. Lütfen bir süre sonra tekrar deneyiniz."
+msgstr ""
+
+#: templates/admin/settings.php:588
+msgid "Ödeme sistemi bulunmamaktadır."
+msgstr ""
+
+#: templates/setup/wizard.php:385
+msgid "Ödeme sistemi yoktur."
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:144
+msgid "Ön Seçili Hizmet"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:133
+msgid "Ön Seçili Kategori"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:155
+msgid "Ön Seçili Personel"
+msgstr ""
+
+#: templates/admin/calendar.php:123
+msgid "Önce hizmet ve tarih seçiniz"
+msgstr ""
+
+#: templates/admin/calendar.php:33
+msgid "Önceki"
+msgstr ""
+
+#: templates/frontend/wizard.php:165
+msgid "Önceki ay"
+msgstr ""
+
+#: templates/admin/dashboard.php:98
+msgid "Önümüzdeki 7 gün"
+msgstr ""
+
+#: templates/admin/staff.php:177
+msgid "Örn: Balyaj, Ombre"
+msgstr ""
+
+#: templates/setup/wizard.php:93
+msgid "Örn: Güzellik Merkezi"
+msgstr ""
+
+#: templates/admin/service-design.php:144
+msgid "Örn: HİZMETLERİMİZ"
+msgstr ""
+
+#: templates/admin/staff.php:172
+msgid "Örn: Kıdemli Kuaför"
+msgstr ""
+
+#: templates/admin/services.php:92
+msgid "Örn: Saç"
+msgstr ""
+
+#: templates/admin/service-design.php:152
+msgid "Örn: Size Özel Bakım"
+msgstr ""
+
+#: templates/admin/settings.php:182 templates/admin/staff.php:282
+msgid "Örn: Yıllık izin"
+msgstr ""
+
+#: templates/admin/settings.php:569
+msgid "Örn: meta-cloud-api"
+msgstr ""
+
+#: templates/admin/settings.php:549
+msgid "Örn: netgsm, iletimerkezi"
+msgstr ""
+
+#: templates/setup/wizard.php:182
+msgid "Örnek kategoriler:"
+msgstr ""
+
+#: templates/admin/services.php:369
+msgid "Örnek: %10 artır seçilirse 400 ₺ olan hizmet 440 ₺ olur."
+msgstr ""
+
+#: includes/Core/Assets.php:377
+msgid "Öğleden Sonra"
+msgstr ""
+
+#: includes/Core/Assets.php:397 includes/Notifications/Channels/EmailChannel.php:224 includes/Services/ReportService.php:365 templates/admin/appointments.php:132
+msgid "Ücret"
+msgstr ""
+
+#: templates/admin/staff.php:170
+msgid "Ünvan"
+msgstr ""
+
+#: templates/setup/wizard.php:481
+msgid "Ünvan (örn: Kıdemli Kuaför)"
+msgstr ""
+
+#: templates/admin/settings.php:400
+msgid "İkincil renk"
+msgstr ""
+
+#: templates/admin/customers.php:68
+msgid "İletişim"
+msgstr ""
+
+#: templates/frontend/wizard.php:207
+msgid "İletişim bilgileriniz"
+msgstr ""
+
+#: templates/admin/calendar.php:106
+msgid "İlk müsait personel"
+msgstr ""
+
+#: includes/Core/Assets.php:374
+msgid "İlk müsait personel atanır"
+msgstr ""
+
+#: templates/admin/services.php:387
+msgid "İlk satır başlık kabul edilir. Var olmayan kategoriler otomatik oluşturulur; aynı adlı hizmetler güncellenir."
+msgstr ""
+
+#: includes/Support/Formatter.php:179 templates/frontend/services.php:140
+msgid "İndirim"
+msgstr ""
+
+#: includes/Admin/Exporter.php:124
+msgid "İndirimli Fiyat"
+msgstr ""
+
+#: templates/admin/services.php:302
+msgid "İndirimli fiyat"
+msgstr ""
+
+#: includes/Support/Formatter.php:150
+msgid "İptal Edildi"
+msgstr ""
+
+#: templates/admin/reports.php:103
+msgid "İptal Oranı"
+msgstr ""
+
+#: includes/Services/BookingService.php:875
+msgid "İptal edilmiş veya reddedilmiş randevu taşınamaz."
+msgstr ""
+
+#: includes/Core/Assets.php:440
+msgid "İptal sebebi (isteğe bağlı):"
+msgstr ""
+
+#: templates/admin/staff.php:288
+msgid "İzin Ekle"
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1602
+msgid "İzin eklendi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1597
+msgid "İzin kaydedilemedi."
+msgstr ""
+
+#: includes/Ajax/AdminAjaxController.php:1627
+msgid "İzin silindi."
+msgstr ""
+
+#: templates/admin/staff.php:128
+msgid "İzinler"
+msgstr ""
+
+#: templates/admin/service-design.php:306
+msgid "İç Boşluk / Padding (px)"
+msgstr ""
+
+#: includes/Core/Assets.php:480
+msgid "İçe Aktar"
+msgstr ""
+
+#: templates/admin/customers.php:72 templates/admin/dashboard.php:155 templates/admin/services.php:212 templates/admin/services.php:349
+msgid "İşlem"
+msgstr ""
+
+#: templates/admin/appointments.php:134
+msgid "İşlemler"
+msgstr ""
+
+#: templates/admin/settings.php:31
+msgid "İşletme"
+msgstr ""
+
+#: includes/Setup/SetupWizard.php:112 templates/setup/wizard.php:61
+msgid "İşletme Bilgileri"
+msgstr ""
+
+#: templates/admin/settings.php:244
+msgid "İşletme Bilgilerini Kaydet"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:330
+msgid "Şablon"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:321 templates/admin/service-design.php:110
+msgid "Şablon %1$d — %2$s"
+msgstr ""
+
+#: templates/admin/settings.php:686
+msgid "Şablon Özelleştirme"
+msgstr ""
+
+#: templates/admin/service-design.php:460
+msgid "Şablonu geçici olarak değiştirir (1, 2 veya 3)."
+msgstr ""
+
+#: includes/Core/Assets.php:367
+msgid "Şu anda görüntülenecek kategori bulunmuyor."
+msgstr ""
+
+#: templates/admin/settings.php:501
+msgid "Şu anda yalnızca panel bildirimi aktiftir. SMS, WhatsApp ve e-posta altyapısı hazır durumdadır; API bilgileri girildiğinde ek kurulum gerekmeden devreye girer."
+msgstr ""
+
+#: includes/Support/DateTimeHelper.php:241
+msgid "Şubat"
+msgstr ""
+
+#: templates/admin/service-design.php:236
+msgid "— Sayfa seçerek linki doldur —"
+msgstr ""
+
+#: includes/Frontend/Elementor/BookingWidget.php:258 includes/Frontend/Elementor/BookingWidget.php:280 includes/Frontend/Elementor/BookingWidget.php:301 templates/admin/settings.php:466
+msgid "— Seçilmedi —"
+msgstr ""
+
+#: includes/Frontend/Elementor/ServicesWidget.php:537
+msgid "— Tümü —"
 msgstr ""

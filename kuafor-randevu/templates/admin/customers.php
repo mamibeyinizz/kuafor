@@ -43,9 +43,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<form method="get" action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>" class="kfr-filters">
 		<input type="hidden" name="page" value="kfr-customers">
 
-		<div class="kfr-filter" style="flex:1;min-width:240px">
+		<div class="kfr-filter kfr-filter--grow">
 			<label class="kfr-filter__label" for="kfr-c-search"><?php esc_html_e( 'Müşteri ara', 'kuafor-randevu' ); ?></label>
-			<input type="search" class="kfr-input" id="kfr-c-search" name="s" style="width:100%"
+			<input type="search" class="kfr-input kfr-full" id="kfr-c-search" name="s"
 				value="<?php echo esc_attr( $search ); ?>"
 				placeholder="<?php esc_attr_e( 'Ad, soyad, telefon veya e-posta', 'kuafor-randevu' ); ?>">
 		</div>
@@ -173,9 +173,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 					);
 					?>
 					<?php if ( $kfr_page === (int) $result['page'] ) : ?>
-						<span class="is-current"><?php echo esc_html( (string) $kfr_page ); ?></span>
+						<span class="kfr-pagination__item kfr-pagination__item--current"><?php echo esc_html( (string) $kfr_page ); ?></span>
 					<?php else : ?>
-						<a href="<?php echo esc_url( $kfr_url ); ?>"><?php echo esc_html( (string) $kfr_page ); ?></a>
+						<a class="kfr-pagination__item" href="<?php echo esc_url( $kfr_url ); ?>"><?php echo esc_html( (string) $kfr_page ); ?></a>
 					<?php endif; ?>
 				<?php endfor; ?>
 			</div>

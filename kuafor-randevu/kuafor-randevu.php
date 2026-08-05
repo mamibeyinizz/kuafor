@@ -3,7 +3,7 @@
  * Plugin Name:       Kuaför Randevu
  * Plugin URI:        https://example.com/kuafor-randevu
  * Description:       Kadın kuaförleri ve güzellik salonları için profesyonel, AJAX tabanlı online randevu sistemi. Kurulum sihirbazı, modern yönetim paneli, takvim ve [kuafor_randevu] kısa kodu ile gelir.
- * Version:           1.0.0
+ * Version:           1.1.0
  * Requires at least: 5.8
  * Requires PHP:      7.4
  * Author:            Kuaför Randevu
@@ -30,7 +30,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  * Tüm yollar/URL'ler tek noktadan tanımlanır; sınıflar sabitleri değil
  * Plugin nesnesinin getter'larını kullanır (test edilebilirlik için).
  */
-define( 'KFR_VERSION', '1.0.0' );
+define( 'KFR_VERSION', '1.1.0' );
 define( 'KFR_PLUGIN_FILE', __FILE__ );
 define( 'KFR_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KFR_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

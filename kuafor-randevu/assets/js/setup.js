@@ -196,8 +196,8 @@
 		Array.prototype.forEach.call(
 			this.root.querySelectorAll( '[data-kfr-setup-indicator]' ),
 			function ( el, i ) {
-				el.classList.toggle( 'is-active', i === self.index );
-				el.classList.toggle( 'is-done', i < self.index );
+				el.classList.toggle( 'kfr-setup__step--active', i === self.index );
+				el.classList.toggle( 'kfr-setup__step--done', i < self.index );
 			}
 		);
 
@@ -205,13 +205,13 @@
 		var bar = this.root.querySelector( '[data-kfr-setup-progress]' );
 
 		if ( bar ) {
-			bar.style.width = percent + '%';
+			bar.style.setProperty( '--kfr-progress', percent + '%' );
 		}
 
 		var prev = this.root.querySelector( '[data-kfr-setup-prev]' );
 
 		if ( prev ) {
-			prev.style.visibility = index === 0 ? 'hidden' : 'visible';
+			prev.classList.toggle( 'kfr-invisible', index === 0 );
 		}
 
 		var label = this.root.querySelector( '[data-kfr-setup-next-label]' );
@@ -733,15 +733,15 @@
 		Array.prototype.forEach.call(
 			this.root.querySelectorAll( '[data-kfr-setup-indicator]' ),
 			function ( el ) {
-				el.classList.remove( 'is-active' );
-				el.classList.add( 'is-done' );
+				el.classList.remove( 'kfr-setup__step--active' );
+				el.classList.add( 'kfr-setup__step--done' );
 			}
 		);
 
 		var bar = this.root.querySelector( '[data-kfr-setup-progress]' );
 
 		if ( bar ) {
-			bar.style.width = '100%';
+			bar.style.setProperty( '--kfr-progress', '100%' );
 		}
 
 		var footer = this.root.querySelector( '[data-kfr-setup-footer]' );
@@ -816,7 +816,7 @@
 
 		alert.textContent = message;
 		alert.hidden = false;
-		alert.classList.remove( 'is-success' );
+		alert.classList.remove( 'kfr-setup__alert--success' );
 		alert.scrollIntoView( { behavior: 'smooth', block: 'center' } );
 	};
 

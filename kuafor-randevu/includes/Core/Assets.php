@@ -448,6 +448,41 @@ final class Assets {
 			'noAppointments'   => __( 'Randevu yok', 'kuafor-randevu' ),
 			'newAppointment'   => __( 'Yeni Randevu', 'kuafor-randevu' ),
 			'requiredFields'   => __( 'Lütfen zorunlu alanları doldurunuz.', 'kuafor-randevu' ),
+
+			// Modal ve ortak eylemler.
+			'close'            => __( 'Kapat', 'kuafor-randevu' ),
+			'cancel'           => __( 'Vazgeç', 'kuafor-randevu' ),
+			'save'             => __( 'Kaydet', 'kuafor-randevu' ),
+			'apply'            => __( 'Uygula', 'kuafor-randevu' ),
+			'edit'             => __( 'Düzenle', 'kuafor-randevu' ),
+			'delete'           => __( 'Sil', 'kuafor-randevu' ),
+
+			// Hizmet yönetimi.
+			'newService'       => __( 'Yeni Hizmet', 'kuafor-randevu' ),
+			'editService'      => __( 'Hizmet Düzenle', 'kuafor-randevu' ),
+			'noServices'       => __( 'Bu filtreye uyan hizmet bulunamadı.', 'kuafor-randevu' ),
+			'uncategorized'    => __( 'Kategorisiz', 'kuafor-randevu' ),
+			'passive'          => __( 'Pasif', 'kuafor-randevu' ),
+			'staffCountLabel'  => __( 'personel', 'kuafor-randevu' ),
+			'noStaffAssigned'  => __( 'Personel atanmadı', 'kuafor-randevu' ),
+			'selectServices'   => __( 'Lütfen en az bir hizmet seçiniz.', 'kuafor-randevu' ),
+			'confirmBulkDelete' => __( 'Seçili hizmetler silinecek. Randevu kaydı bulunanlar silinmez, pasife alınır. Devam edilsin mi?', 'kuafor-randevu' ),
+			'confirmBulkStatus' => __( 'Seçili hizmetlerin durumu değiştirilecek. Devam edilsin mi?', 'kuafor-randevu' ),
+			'bulkPriceTitle'   => __( 'Toplu Fiyat Güncelleme', 'kuafor-randevu' ),
+			'bulkDurationTitle' => __( 'Toplu Süre Güncelleme', 'kuafor-randevu' ),
+			/* translators: %d: seçili hizmet sayısı */
+			'bulkPriceIntro'   => __( 'Seçili %d hizmetin fiyatı güncellenecek.', 'kuafor-randevu' ),
+			/* translators: %d: seçili hizmet sayısı */
+			'bulkDurationIntro' => __( 'Seçili %d hizmetin süresi güncellenecek. Süre 5–720 dakika aralığına sabitlenir.', 'kuafor-randevu' ),
+
+			// CSV içe aktarma.
+			'importTitle'      => __( 'CSV İçe Aktar', 'kuafor-randevu' ),
+			'import'           => __( 'İçe Aktar', 'kuafor-randevu' ),
+			'importEmpty'      => __( 'Lütfen bir CSV dosyası seçin veya içeriği yapıştırın.', 'kuafor-randevu' ),
+			'importReadError'  => __( 'Dosya okunamadı.', 'kuafor-randevu' ),
+
+			// Hizmet tasarımı.
+			'designSaved'      => __( 'Hizmet tasarımı kaydedildi.', 'kuafor-randevu' ),
 		);
 	}
 }

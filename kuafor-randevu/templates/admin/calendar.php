@@ -50,13 +50,13 @@ if ( ! defined( 'ABSPATH' ) ) {
 				</select>
 
 				<div class="kfr-cal-views">
-					<button type="button" data-kfr-cal-view="day"<?php echo 'day' === $view ? ' class="is-active"' : ''; ?>>
+					<button type="button" class="kfr-cal-views__btn<?php echo 'day' === $view ? ' kfr-cal-views__btn--active' : ''; ?>" data-kfr-cal-view="day">
 						<?php esc_html_e( 'Gün', 'kuafor-randevu' ); ?>
 					</button>
-					<button type="button" data-kfr-cal-view="week"<?php echo 'week' === $view ? ' class="is-active"' : ''; ?>>
+					<button type="button" class="kfr-cal-views__btn<?php echo 'week' === $view ? ' kfr-cal-views__btn--active' : ''; ?>" data-kfr-cal-view="week">
 						<?php esc_html_e( 'Hafta', 'kuafor-randevu' ); ?>
 					</button>
-					<button type="button" data-kfr-cal-view="month"<?php echo 'month' === $view ? ' class="is-active"' : ''; ?>>
+					<button type="button" class="kfr-cal-views__btn<?php echo 'month' === $view ? ' kfr-cal-views__btn--active' : ''; ?>" data-kfr-cal-view="month">
 						<?php esc_html_e( 'Ay', 'kuafor-randevu' ); ?>
 					</button>
 				</div>
@@ -66,16 +66,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<div class="kfr-cal" data-kfr-cal-grid></div>
 
 		<div class="kfr-cal-legend">
-			<span class="kfr-cal-legend__item" style="color:#2563eb">
+			<span class="kfr-cal-legend__item kfr-cal-legend__item--confirmed">
 				<i class="kfr-cal-legend__swatch"></i> <?php esc_html_e( 'Onaylandı', 'kuafor-randevu' ); ?>
 			</span>
-			<span class="kfr-cal-legend__item" style="color:#d97706">
+			<span class="kfr-cal-legend__item kfr-cal-legend__item--pending">
 				<i class="kfr-cal-legend__swatch"></i> <?php esc_html_e( 'Beklemede (çizgili)', 'kuafor-randevu' ); ?>
 			</span>
-			<span class="kfr-cal-legend__item" style="color:#059669">
+			<span class="kfr-cal-legend__item kfr-cal-legend__item--completed">
 				<i class="kfr-cal-legend__swatch"></i> <?php esc_html_e( 'Tamamlandı', 'kuafor-randevu' ); ?>
 			</span>
-			<span class="kfr-cal-legend__item" style="color:#dc2626">
+			<span class="kfr-cal-legend__item kfr-cal-legend__item--holiday">
 				<i class="kfr-cal-legend__swatch"></i> <?php esc_html_e( 'Tatil günü', 'kuafor-randevu' ); ?>
 			</span>
 		</div>

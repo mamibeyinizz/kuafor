@@ -111,7 +111,7 @@
 				Array.prototype.forEach.call(
 					self.root.querySelectorAll( '[data-kfr-cal-view]' ),
 					function ( el ) {
-						el.classList.toggle( 'is-active', el === viewBtn );
+						el.classList.toggle( 'kfr-cal-views__btn--active', el === viewBtn );
 					}
 				);
 
@@ -325,15 +325,15 @@
 			var classes = [ 'kfr-cal-month__cell' ];
 
 			if ( day.getMonth() !== currentMonth ) {
-				classes.push( 'is-other' );
+				classes.push( 'kfr-cal-month__cell--other' );
 			}
 
 			if ( iso === today ) {
-				classes.push( 'is-today' );
+				classes.push( 'kfr-cal-month__cell--today' );
 			}
 
 			if ( self.holidays[ iso ] ) {
-				classes.push( 'is-holiday' );
+				classes.push( 'kfr-cal-month__cell--holiday' );
 			}
 
 			var dayEvents = self.events.filter( function ( item ) {
@@ -354,7 +354,7 @@
 				html += '<span class="kfr-event kfr-event--chip' +
 					( item.status === 'pending' ? ' kfr-event--pending' : '' ) +
 					'" data-kfr-event="' + KFR.esc( item.id ) + '"' +
-					' style="--kfr-event-color:' + KFR.esc( item.color ) + '"' +
+					' data-kfr-color="' + KFR.esc( item.color ) + '"' +
 					' title="' + KFR.esc( item.start + ' ' + item.customer + ' — ' + item.service ) + '">' +
 					'<span class="kfr-event__time">' + KFR.esc( item.start ) + '</span> ' +
 					KFR.esc( item.customer || item.service ) + '</span>';
@@ -370,6 +370,10 @@
 		html += '</div>';
 
 		this.grid.innerHTML = html;
+
+		if ( KFR.applyDynamicStyles ) {
+			KFR.applyDynamicStyles( this.grid );
+		}
 	};
 
 	/**
@@ -386,7 +390,7 @@
 		var months = CAL.months || [];
 
 		var columns = days.length;
-		var html = '<div class="kfr-cal-grid" style="grid-template-columns:60px repeat(' + columns + ', minmax(120px, 1fr))">';
+		var html = '<div class="kfr-cal-grid" data-kfr-columns="' + columns + '">';
 
 		// Sol saat sütunu.
 		html += '<div class="kfr-cal-grid__gutter"><div class="kfr-cal-col__head">&nbsp;</div>';
@@ -404,12 +408,12 @@
 			var isHoliday = !! self.holidays[ iso ];
 
 			html += '<div class="kfr-cal-col">';
-			html += '<div class="kfr-cal-col__head' + ( isToday ? ' is-today' : '' ) + '">' +
+			html += '<div class="kfr-cal-col__head' + ( isToday ? ' kfr-cal-col__head--today' : '' ) + '">' +
 				day.getDate() + ' ' + KFR.esc( months[ day.getMonth() ] || '' ) +
 				'<small>' + KFR.esc( shortDays[ day.getDay() ] || '' ) +
 				( isHoliday ? ' · ' + KFR.esc( self.holidays[ iso ] ) : '' ) + '</small></div>';
 
-			html += '<div class="kfr-cal-col__body" style="position:relative">';
+			html += '<div class="kfr-cal-col__body">';
 
 			for ( var h = START_HOUR; h < END_HOUR; h++ ) {
 				html += '<div class="kfr-cal-slot" data-kfr-cal-slot data-date="' + iso + '"' +
@@ -431,8 +435,8 @@
 					html += '<div class="kfr-event' +
 						( item.status === 'pending' ? ' kfr-event--pending' : '' ) +
 						'" data-kfr-event="' + KFR.esc( item.id ) + '"' +
-						' style="top:' + position.top + 'px;height:' + position.height + 'px;' +
-						'--kfr-event-color:' + KFR.esc( item.color ) + '"' +
+						' data-kfr-top="' + position.top + '" data-kfr-block-height="' + position.height + '"' +
+						' data-kfr-color="' + KFR.esc( item.color ) + '"' +
 						' title="' + KFR.esc( item.customer + ' — ' + item.service + ' (' + item.statusLabel + ')' ) + '">' +
 						'<div class="kfr-event__time">' + KFR.esc( item.start ) + '–' + KFR.esc( item.end ) + '</div>' +
 						'<div class="kfr-event__title">' + KFR.esc( item.customer || item.service ) + '</div>' +
@@ -446,6 +450,44 @@
 		html += '</div>';
 
 		this.grid.innerHTML = html;
+
+		// Sütun sayısı hesaplanmış bir değerdir; CSS değişkeniyle uygulanır.
+		var gridNode = this.grid.querySelector( '[data-kfr-columns]' );
+
+		if ( gridNode ) {
+			gridNode.style.setProperty( '--kfr-cal-columns', columns );
+		}
+
+		this.positionEvents();
+	};
+
+	/**
+	 * Randevu bloklarını konumlandırır.
+	 *
+	 * Konum ve yükseklik hesaplanmış değerlerdir; HTML'de inline stil
+	 * yerine data-* özniteliğinden okunup burada uygulanır.
+	 *
+	 * @return {void}
+	 */
+	Calendar.prototype.positionEvents = function () {
+		if ( ! this.grid ) {
+			return;
+		}
+
+		Array.prototype.forEach.call(
+			this.grid.querySelectorAll( '[data-kfr-top]' ),
+			function ( el ) {
+				var top = parseInt( el.getAttribute( 'data-kfr-top' ), 10 );
+				var height = parseInt( el.getAttribute( 'data-kfr-block-height' ), 10 );
+
+				el.style.setProperty( '--kfr-event-top', ( isNaN( top ) ? 0 : top ) + 'px' );
+				el.style.setProperty( '--kfr-event-height', ( isNaN( height ) ? 24 : height ) + 'px' );
+			}
+		);
+
+		if ( KFR.applyDynamicStyles ) {
+			KFR.applyDynamicStyles( this.grid );
+		}
 	};
 
 	/**

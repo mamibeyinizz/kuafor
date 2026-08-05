@@ -71,7 +71,7 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 
 		<div class="kfr-stat kfr-stat--revenue">
 			<span class="kfr-stat__label"><?php esc_html_e( 'Toplam Ciro', 'kuafor-randevu' ); ?></span>
-			<div class="kfr-stat__value" style="font-size:24px">
+			<div class="kfr-stat__value kfr-stat__value--compact">
 				<?php echo esc_html( Formatter::price( (float) $kfr_totals['revenue'] ) ); ?>
 			</div>
 			<div class="kfr-stat__meta"><?php esc_html_e( 'Tamamlanan randevular', 'kuafor-randevu' ); ?></div>
@@ -79,15 +79,15 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 
 		<div class="kfr-stat kfr-stat--occupancy">
 			<span class="kfr-stat__label"><?php esc_html_e( 'Tamamlanma Oranı', 'kuafor-randevu' ); ?></span>
-			<div class="kfr-stat__value"><?php echo esc_html( (string) $kfr_totals['completion_rate'] ); ?><span style="font-size:18px">%</span></div>
+			<div class="kfr-stat__value"><?php echo esc_html( (string) $kfr_totals['completion_rate'] ); ?><span class="kfr-stat__unit">%</span></div>
 			<div class="kfr-meter">
-				<div class="kfr-meter__fill" style="width:<?php echo esc_attr( (string) min( 100, (float) $kfr_totals['completion_rate'] ) ); ?>%"></div>
+				<div class="kfr-meter__fill" data-kfr-fill="<?php echo esc_attr( (string) min( 100, (float) $kfr_totals['completion_rate'] ) ); ?>"></div>
 			</div>
 		</div>
 
 		<div class="kfr-stat kfr-stat--pending">
 			<span class="kfr-stat__label"><?php esc_html_e( 'Gelmeme Oranı', 'kuafor-randevu' ); ?></span>
-			<div class="kfr-stat__value"><?php echo esc_html( (string) $kfr_totals['no_show_rate'] ); ?><span style="font-size:18px">%</span></div>
+			<div class="kfr-stat__value"><?php echo esc_html( (string) $kfr_totals['no_show_rate'] ); ?><span class="kfr-stat__unit">%</span></div>
 			<div class="kfr-stat__meta">
 				<?php
 				printf(
@@ -101,7 +101,7 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 
 		<div class="kfr-stat kfr-stat--upcoming">
 			<span class="kfr-stat__label"><?php esc_html_e( 'İptal Oranı', 'kuafor-randevu' ); ?></span>
-			<div class="kfr-stat__value"><?php echo esc_html( (string) $kfr_totals['cancel_rate'] ); ?><span style="font-size:18px">%</span></div>
+			<div class="kfr-stat__value"><?php echo esc_html( (string) $kfr_totals['cancel_rate'] ); ?><span class="kfr-stat__unit">%</span></div>
 			<div class="kfr-stat__meta">
 				<?php
 				printf(
@@ -136,11 +136,11 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 					<h2 class="kfr-card__title"><?php esc_html_e( 'Randevu Eğilimi (Son 30 Gün)', 'kuafor-randevu' ); ?></h2>
 				</div>
 				<div class="kfr-card__body">
-					<div class="kfr-chart" style="height:170px">
+					<div class="kfr-chart kfr-chart--md">
 						<?php foreach ( $trend as $kfr_index => $kfr_day ) : ?>
 							<?php $kfr_height = max( 3, (int) round( ( (int) $kfr_day['total'] / $kfr_max_trend ) * 140 ) ); ?>
 							<div class="kfr-chart__col" title="<?php echo esc_attr( $kfr_day['date'] . ': ' . $kfr_day['total'] ); ?>">
-								<div class="kfr-chart__bar" style="height:<?php echo esc_attr( (string) $kfr_height ); ?>px"></div>
+								<div class="kfr-chart__bar" data-kfr-height="<?php echo esc_attr( (string) $kfr_height ); ?>"></div>
 								<?php if ( 0 === $kfr_index % 5 ) : ?>
 									<span class="kfr-chart__label"><?php echo esc_html( (string) $kfr_day['day'] ); ?></span>
 								<?php endif; ?>
@@ -176,7 +176,7 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 								<tr>
 									<td>
 										<div class="kfr-person">
-											<span class="kfr-dot" style="background:<?php echo esc_attr( (string) ( $kfr_member['color'] ?? '#7c3aed' ) ); ?>"></span>
+											<span class="kfr-dot" data-kfr-color="<?php echo esc_attr( (string) ( $kfr_member['color'] ?? '#7c3aed' ) ); ?>"></span>
 											<span class="kfr-strong"><?php echo esc_html( (string) $kfr_member['staff_name'] ); ?></span>
 										</div>
 									</td>
@@ -198,14 +198,14 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 					<h2 class="kfr-card__title"><?php esc_html_e( 'Yoğun Saatler', 'kuafor-randevu' ); ?></h2>
 				</div>
 				<div class="kfr-card__body">
-					<div class="kfr-chart" style="height:130px">
+					<div class="kfr-chart kfr-chart--sm">
 						<?php for ( $kfr_hour = 8; $kfr_hour <= 21; $kfr_hour++ ) : ?>
 							<?php
 							$kfr_value  = (int) ( $report['peak']['hours'][ $kfr_hour ] ?? 0 );
 							$kfr_height = max( 3, (int) round( ( $kfr_value / $kfr_peak_max ) * 100 ) );
 							?>
 							<div class="kfr-chart__col" title="<?php echo esc_attr( $kfr_hour . ':00 — ' . $kfr_value ); ?>">
-								<div class="kfr-chart__bar" style="height:<?php echo esc_attr( (string) $kfr_height ); ?>px"></div>
+								<div class="kfr-chart__bar" data-kfr-height="<?php echo esc_attr( (string) $kfr_height ); ?>"></div>
 								<span class="kfr-chart__label"><?php echo esc_html( (string) $kfr_hour ); ?></span>
 							</div>
 						<?php endfor; ?>
@@ -234,7 +234,7 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 									</span>
 								</div>
 								<div class="kfr-bar__track">
-									<div class="kfr-bar__fill" style="width:<?php echo esc_attr( (string) round( ( $kfr_count / $kfr_status_total ) * 100 ) ); ?>%"></div>
+									<div class="kfr-bar__fill" data-kfr-fill="<?php echo esc_attr( (string) round( ( $kfr_count / $kfr_status_total ) * 100 ) ); ?>"></div>
 								</div>
 							</div>
 						<?php endforeach; ?>
@@ -263,7 +263,7 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 										</span>
 									</div>
 									<div class="kfr-bar__track">
-										<div class="kfr-bar__fill" style="width:<?php echo esc_attr( (string) round( ( (int) $kfr_service['total'] / $kfr_top ) * 100 ) ); ?>%"></div>
+										<div class="kfr-bar__fill" data-kfr-fill="<?php echo esc_attr( (string) round( ( (int) $kfr_service['total'] / $kfr_top ) * 100 ) ); ?>"></div>
 									</div>
 								</div>
 							<?php endforeach; ?>
@@ -294,7 +294,7 @@ foreach ( $report['peak']['hours'] as $kfr_value ) {
 									<span class="kfr-muted"><?php echo esc_html( (string) $kfr_count ); ?></span>
 								</div>
 								<div class="kfr-bar__track">
-									<div class="kfr-bar__fill" style="width:<?php echo esc_attr( (string) round( ( $kfr_count / $kfr_day_max ) * 100 ) ); ?>%"></div>
+									<div class="kfr-bar__fill" data-kfr-fill="<?php echo esc_attr( (string) round( ( $kfr_count / $kfr_day_max ) * 100 ) ); ?>"></div>
 								</div>
 							</div>
 						<?php endforeach; ?>

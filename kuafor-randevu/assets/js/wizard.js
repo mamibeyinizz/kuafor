@@ -846,7 +846,7 @@
 		var bar = this.$( '[data-kfr-progress-bar]' );
 
 		if ( bar ) {
-			bar.style.width = percent + '%';
+			bar.style.setProperty( '--kfr-progress', percent + '%' );
 		}
 
 		var progress = this.root.querySelector( '.kfr-progress' );
@@ -868,7 +868,7 @@
 		var footer = this.$( '[data-kfr-footer]' );
 
 		if ( prev ) {
-			prev.style.visibility = this.index === 0 ? 'hidden' : 'visible';
+			prev.classList.toggle( 'kfr-invisible', this.index === 0 );
 		}
 
 		if ( label ) {
@@ -1949,7 +1949,7 @@
 		var bar = this.$( '[data-kfr-progress-bar]' );
 
 		if ( bar ) {
-			bar.style.width = '100%';
+			bar.style.setProperty( '--kfr-progress', '100%' );
 		}
 
 		Array.prototype.forEach.call(

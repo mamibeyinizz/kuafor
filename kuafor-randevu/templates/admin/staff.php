@@ -64,12 +64,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 					}
 				}
 				?>
-				<div class="kfr-people__card<?php echo $kfr_member->get( 'is_active' ) ? '' : ' is-inactive'; ?>"
+				<div class="kfr-people__card<?php echo $kfr_member->get( 'is_active' ) ? '' : ' kfr-people__card--inactive'; ?>"
 					data-kfr-staff-card="<?php echo esc_attr( (string) $kfr_id ); ?>">
 
 					<div class="kfr-people__head">
-						<span class="kfr-avatar kfr-avatar--lg"
-							style="background:<?php echo esc_attr( (string) $kfr_member->get( 'color', '#7c3aed' ) ); ?>">
+						<span class="kfr-avatar kfr-avatar--lg kfr-avatar--tinted"
+							data-kfr-color="<?php echo esc_attr( (string) $kfr_member->get( 'color', '#7c3aed' ) ); ?>">
 							<?php if ( $kfr_member->photo_url( 'thumbnail' ) ) : ?>
 								<img src="<?php echo esc_url( $kfr_member->photo_url( 'thumbnail' ) ); ?>" alt="">
 							<?php else : ?>
@@ -142,7 +142,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<form data-kfr-form-staff>
 			<input type="hidden" name="id" value="0">
 
-			<div class="kfr-flex kfr-gap kfr-mb" style="align-items:center">
+			<div class="kfr-flex kfr-gap kfr-mb kfr-align-center">
 				<div class="kfr-media">
 					<div class="kfr-media__preview">+</div>
 					<input type="hidden" name="photo_id" value="0">

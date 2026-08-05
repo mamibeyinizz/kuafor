@@ -7,17 +7,17 @@
 /* WordPress panel kabuğunu sadeleştir. */
 .kfr-setup {
 	--kfr-primary: #c2185b;
-	--kfr-primary-dark: #a01549;
-	--kfr-primary-soft: rgba(194, 24, 91, 0.08);
-	--kfr-secondary: #7c3aed;
+	--kfr-primary-dark: #ad1457;
+	--kfr-primary-soft: #fdf2f6;
+	--kfr-secondary: #d4af37;
 	--kfr-surface: #ffffff;
-	--kfr-surface-alt: #f8fafc;
+	--kfr-surface-alt: #f8f5f2;
 	--kfr-border: #e5e7eb;
 	--kfr-border-strong: #d1d5db;
-	--kfr-text: #111827;
+	--kfr-text: #1f2937;
 	--kfr-text-soft: #6b7280;
 	--kfr-text-mute: #9ca3af;
-	--kfr-success: #059669;
+	--kfr-success: #16a34a;
 	--kfr-danger: #dc2626;
 	--kfr-radius: 14px;
 	--kfr-radius-sm: 9px;
@@ -30,7 +30,7 @@
 	margin: 0 0 0 -20px;
 	padding: 32px 20px 60px;
 	min-height: 100vh;
-	background: linear-gradient(180deg, #fdf2f6 0%, #f5f6f8 320px);
+	background: linear-gradient(180deg, #fdf2f6 0%, #f8f5f2 320px);
 	color: var(--kfr-text);
 	font-size: 14px;
 	line-height: 1.5;
@@ -99,9 +99,10 @@
 	background: rgba(255, 255, 255, 0.25);
 }
 
+/* Genişlik JS tarafından --kfr-progress ile atanır. */
 .kfr-setup__progress-bar {
 	height: 100%;
-	width: 0;
+	width: var(--kfr-progress, 0%);
 	background: #fff;
 	transition: width 420ms var(--kfr-ease);
 }
@@ -149,30 +150,30 @@
 	transition: all 220ms var(--kfr-ease);
 }
 
-.kfr-setup__step.is-active {
+.kfr-setup__step--active {
 	background: var(--kfr-primary-soft);
 	color: var(--kfr-primary);
 }
 
-.kfr-setup__step.is-active .kfr-setup__step-badge {
+.kfr-setup__step--active .kfr-setup__step-badge {
 	background: var(--kfr-primary);
 	border-color: var(--kfr-primary);
 	color: #fff;
 	transform: scale(1.06);
 }
 
-.kfr-setup__step.is-done {
+.kfr-setup__step--done {
 	color: var(--kfr-success);
 }
 
-.kfr-setup__step.is-done .kfr-setup__step-badge {
+.kfr-setup__step--done .kfr-setup__step-badge {
 	background: var(--kfr-success);
 	border-color: var(--kfr-success);
 	color: #fff;
 	font-size: 0;
 }
 
-.kfr-setup__step.is-done .kfr-setup__step-badge::after {
+.kfr-setup__step--done .kfr-setup__step-badge::after {
 	content: "✓";
 	font-size: 13px;
 }
@@ -236,7 +237,7 @@
 	animation: kfr-setup-in 220ms var(--kfr-ease);
 }
 
-.kfr-setup__alert.is-success {
+.kfr-setup__alert--success {
 	background: #ecfdf5;
 	border-color: rgba(5, 150, 105, 0.28);
 	color: var(--kfr-success);
@@ -316,12 +317,12 @@
 	transition: border-color 200ms var(--kfr-ease);
 }
 
-.kfr-setup__channel.is-active {
+.kfr-setup__channel--active {
 	border-color: var(--kfr-success);
 	background: #f0fdf4;
 }
 
-.kfr-setup__channel.is-disabled {
+.kfr-setup__channel--disabled {
 	opacity: 0.65;
 	background: var(--kfr-surface-alt);
 }
@@ -440,7 +441,7 @@
 		display: none;
 	}
 
-	.kfr-setup__step.is-active .kfr-setup__step-label {
+	.kfr-setup__step--active .kfr-setup__step-label {
 		display: inline;
 	}
 }
@@ -452,4 +453,13 @@
 		animation-duration: 0.01ms !important;
 		transition-duration: 0.01ms !important;
 	}
+}
+
+/* ==========================================================================
+   Yardımcı sınıflar
+   ========================================================================== */
+
+/* Yerini koruyarak gizler — geri butonu ilk adımda yer kaydırmasın. */
+.kfr-setup .kfr-invisible {
+	visibility: hidden;
 }

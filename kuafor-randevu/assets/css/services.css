@@ -210,6 +210,16 @@
 	color: var(--kfr-text-subtle);
 }
 
+/* İndirimli hizmet — fiyat vurgulanır, kart kenarı sıcaklaşır. */
+.krs-card--sale .krs-card__price {
+	color: var(--kfr-danger);
+}
+
+.krs-card--sale .krs-card__ribbon {
+	background: var(--kfr-danger);
+	color: #fff;
+}
+
 .krs-card__button {
 	display: inline-flex;
 	align-items: center;
@@ -277,6 +287,38 @@
 
 .krs-services--tpl-premium-card .krs-card__price {
 	font-size: var(--kfr-size-xl);
+}
+
+/* Kategori rozeti görselin üzerinde cam efektiyle durur. */
+.krs-services--tpl-premium-card .krs-card__category {
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	font-size: 10.5px;
+	padding: 5px 12px;
+}
+
+/* Süre, saat ikonlu küçük bir çip olarak gösterilir. */
+.krs-services--tpl-premium-card .krs-card__duration {
+	padding: 3px 10px 3px 8px;
+	border-radius: var(--kfr-radius-pill);
+	background: var(--kfr-secondary);
+	font-size: var(--kfr-size-xs);
+	color: var(--kfr-text-muted);
+}
+
+/* Dolu, geniş buton — vitrin kartının ana eylemi. */
+.krs-services--tpl-premium-card .krs-card__button {
+	margin-top: var(--kfr-space-5);
+	box-shadow: 0 6px 18px -8px var(--kfr-primary);
+}
+
+.krs-services--tpl-premium-card .krs-card__body {
+	gap: var(--kfr-space-3);
+}
+
+.krs-services--tpl-premium-card .krs-card__staff {
+	padding-top: var(--kfr-space-1);
+	border-top: 1px dashed var(--kfr-border);
 }
 
 /* ==========================================================================

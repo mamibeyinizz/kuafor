@@ -93,8 +93,14 @@ final class AdminAjaxController extends AbstractAjaxController {
 				'kfr_admin_delete_holiday'      => 'delete_holiday',
 				'kfr_admin_import_holidays'     => 'import_holidays',
 
+				// Hizmet toplu işlemleri ve içe aktarma.
+				'kfr_admin_search_services'     => 'search_services',
+				'kfr_admin_bulk_services'       => 'bulk_services',
+				'kfr_admin_import_services'     => 'import_services',
+
 				// Ayarlar.
 				'kfr_admin_save_settings'       => 'save_settings',
+				'kfr_admin_save_services_module' => 'save_services_module',
 
 				// Bildirimler.
 				'kfr_admin_get_notifications'   => 'get_notifications',
@@ -928,6 +934,473 @@ final class AdminAjaxController extends AbstractAjaxController {
 				'deactivated' => false,
 			)
 		);
+	}
+
+	/**
+	 * Canlı arama ve kategori filtresiyle hizmet listesi döndürür.
+	 *
+	 * @return void
+	 */
+	public function search_services(): void {
+		$this->verify_nonce();
+		$this->verify_capability( Capabilities::MANAGE_SERVICES );
+
+		$request = $this->request();
+
+		$term        = mb_strtolower( Sanitizer::text( $request, 'search' ), 'UTF-8' );
+		$category_id = Sanitizer::int( $request, 'category_id', 0, 0 );
+		$status      = Sanitizer::enum( $request, 'status', array( 'all', 'active', 'inactive' ), 'all' );
+
+		/** @var ServiceRepository $services */
+		$services = $this->container->get( ServiceRepository::class );
+		/** @var StaffRepository $staff */
+		$staff = $this->container->get( StaffRepository::class );
+		/** @var SettingsService $settings */
+		$settings = $this->container->get( SettingsService::class );
+
+		$branch_id = $settings->branch_id();
+
+		// Personel eşleşmelerini tek seferde yükle (N+1 önlenir).
+		$staff_map = array();
+
+		foreach ( $staff->get_active( $branch_id ) as $member ) {
+			foreach ( $staff->get_service_ids( $member->id() ) as $service_id ) {
+				$staff_map[ $service_id ][] = $member->id();
+			}
+		}
+
+		$items = array();
+
+		foreach ( $services->get_with_category( $branch_id ) as $row ) {
+			$service_id = (int) $row['id'];
+
+			if ( $category_id > 0 && (int) $row['category_id'] !== $category_id ) {
+				continue;
+			}
+
+			if ( 'active' === $status && empty( $row['is_active'] ) ) {
+				continue;
+			}
+
+			if ( 'inactive' === $status && ! empty( $row['is_active'] ) ) {
+				continue;
+			}
+
+			if ( '' !== $term ) {
+				$haystack = mb_strtolower(
+					(string) $row['name'] . ' ' . (string) ( $row['category_name'] ?? '' ) . ' ' . (string) $row['description'],
+					'UTF-8'
+				);
+
+				if ( false === mb_strpos( $haystack, $term ) ) {
+					continue;
+				}
+			}
+
+			$sale = ( null !== $row['sale_price'] && (float) $row['sale_price'] > 0 );
+
+			$items[] = array(
+				'id'            => $service_id,
+				'name'          => (string) $row['name'],
+				'description'   => (string) $row['description'],
+				'categoryId'    => (int) $row['category_id'],
+				'categoryName'  => (string) ( $row['category_name'] ?? __( 'Kategorisiz', 'kuafor-randevu' ) ),
+				'categoryColor' => (string) ( $row['category_color'] ?? '#e5e7eb' ),
+				'duration'      => (int) $row['duration'],
+				'durationLabel' => Formatter::duration( (int) $row['duration'] ),
+				'bufferBefore'  => (int) $row['buffer_before'],
+				'bufferAfter'   => (int) $row['buffer_after'],
+				'price'         => (float) $row['price'],
+				'priceLabel'    => Formatter::price( (float) $row['price'] ),
+				'salePrice'     => $sale ? (float) $row['sale_price'] : null,
+				'salePriceLabel' => $sale ? Formatter::price( (float) $row['sale_price'] ) : '',
+				'imageId'       => (int) $row['image_id'],
+				'imageUrl'      => (int) $row['image_id'] > 0
+					? (string) wp_get_attachment_image_url( (int) $row['image_id'], 'thumbnail' )
+					: '',
+				'color'         => (string) $row['color'],
+				'isActive'      => ! empty( $row['is_active'] ),
+				'staffIds'      => $staff_map[ $service_id ] ?? array(),
+				'staffCount'    => count( $staff_map[ $service_id ] ?? array() ),
+			);
+		}
+
+		$this->success(
+			array(
+				'items' => $items,
+				'total' => count( $items ),
+			)
+		);
+	}
+
+	/**
+	 * Hizmetlerde toplu işlem uygular.
+	 *
+	 * Desteklenen işlemler: delete, activate, deactivate, price, duration.
+	 *
+	 * @return void
+	 */
+	public function bulk_services(): void {
+		$this->verify_nonce();
+		$this->verify_capability( Capabilities::MANAGE_SERVICES );
+
+		$request = $this->request();
+
+		$operation = Sanitizer::enum(
+			$request,
+			'operation',
+			array( 'delete', 'activate', 'deactivate', 'price', 'duration' ),
+			''
+		);
+
+		$ids = Sanitizer::id_list( $request, 'ids' );
+
+		if ( '' === $operation || empty( $ids ) ) {
+			$this->fail( 'invalid_request', __( 'Lütfen işlem ve en az bir hizmet seçiniz.', 'kuafor-randevu' ) );
+		}
+
+		/** @var ServiceRepository $services */
+		$services = $this->container->get( ServiceRepository::class );
+
+		$affected    = 0;
+		$deactivated = 0;
+
+		switch ( $operation ) {
+			case 'delete':
+				foreach ( $ids as $id ) {
+					/*
+					 * Randevusu olan hizmet silinmez, pasife alınır:
+					 * geçmiş raporların bozulmaması için.
+					 */
+					if ( $services->has_appointments( $id ) ) {
+						$services->update( $id, array( 'is_active' => 0 ) );
+						++$deactivated;
+						continue;
+					}
+
+					if ( $services->delete( $id ) ) {
+						++$affected;
+					}
+				}
+				break;
+
+			case 'activate':
+			case 'deactivate':
+				$value = ( 'activate' === $operation ) ? 1 : 0;
+
+				foreach ( $ids as $id ) {
+					if ( $services->update( $id, array( 'is_active' => $value ) ) ) {
+						++$affected;
+					}
+				}
+				break;
+
+			case 'price':
+				$mode   = Sanitizer::enum( $request, 'mode', array( 'set', 'increase', 'decrease' ), 'set' );
+				$amount = Sanitizer::decimal( $request, 'amount', 0 );
+				$is_pct = Sanitizer::bool( $request, 'percent' );
+
+				foreach ( $ids as $id ) {
+					$service = $services->find( $id );
+
+					if ( null === $service ) {
+						continue;
+					}
+
+					$current = (float) $service->get( 'price', 0 );
+					$next    = $this->apply_bulk_amount( $current, $mode, $amount, $is_pct );
+
+					if ( $services->update( $id, array( 'price' => round( max( 0, $next ), 2 ) ) ) ) {
+						++$affected;
+					}
+				}
+				break;
+
+			case 'duration':
+				$mode   = Sanitizer::enum( $request, 'mode', array( 'set', 'increase', 'decrease' ), 'set' );
+				$amount = Sanitizer::decimal( $request, 'amount', 0 );
+				$is_pct = Sanitizer::bool( $request, 'percent' );
+
+				foreach ( $ids as $id ) {
+					$service = $services->find( $id );
+
+					if ( null === $service ) {
+						continue;
+					}
+
+					$current = (float) $service->get( 'duration', 30 );
+					$next    = $this->apply_bulk_amount( $current, $mode, $amount, $is_pct );
+
+					// Süre 5-720 dakika aralığında ve 1 dakika çözünürlüğünde tutulur.
+					$next = max( 5, min( 720, (int) round( $next ) ) );
+
+					if ( $services->update( $id, array( 'duration' => $next ) ) ) {
+						++$affected;
+					}
+				}
+				break;
+		}
+
+		$messages = array(
+			'delete'     => __( '%d hizmet silindi.', 'kuafor-randevu' ),
+			'activate'   => __( '%d hizmet aktifleştirildi.', 'kuafor-randevu' ),
+			'deactivate' => __( '%d hizmet pasife alındı.', 'kuafor-randevu' ),
+			'price'      => __( '%d hizmetin fiyatı güncellendi.', 'kuafor-randevu' ),
+			'duration'   => __( '%d hizmetin süresi güncellendi.', 'kuafor-randevu' ),
+		);
+
+		/* translators: %d: etkilenen hizmet sayısı */
+		$message = sprintf( $messages[ $operation ], $affected );
+
+		if ( $deactivated > 0 ) {
+			$message .= ' ' . sprintf(
+				/* translators: %d: pasife alınan hizmet sayısı */
+				__( '%d hizmet randevu kaydı bulunduğu için silinmedi, pasife alındı.', 'kuafor-randevu' ),
+				$deactivated
+			);
+		}
+
+		$this->success(
+			array(
+				'message'     => $message,
+				'affected'    => $affected,
+				'deactivated' => $deactivated,
+			)
+		);
+	}
+
+	/**
+	 * Toplu fiyat/süre güncellemesinde yeni değeri hesaplar.
+	 *
+	 * @param float  $current Mevcut değer.
+	 * @param string $mode    set | increase | decrease.
+	 * @param float  $amount  Miktar.
+	 * @param bool   $percent Yüzde mi?
+	 * @return float
+	 */
+	private function apply_bulk_amount( float $current, string $mode, float $amount, bool $percent ): float {
+		if ( 'set' === $mode ) {
+			return $amount;
+		}
+
+		$delta = $percent ? ( $current * $amount / 100 ) : $amount;
+
+		return ( 'increase' === $mode ) ? $current + $delta : $current - $delta;
+	}
+
+	/**
+	 * CSV içeriğinden hizmet içe aktarır.
+	 *
+	 * Beklenen sütunlar (başlık satırı zorunlu):
+	 *   kategori;hizmet;sure;fiyat;indirimli_fiyat;aciklama;aktif
+	 *
+	 * @return void
+	 */
+	public function import_services(): void {
+		$this->verify_nonce();
+		$this->verify_capability( Capabilities::MANAGE_SERVICES );
+
+		$request = $this->request();
+
+		// Ham CSV metni; dosya istemcide okunup gönderilir.
+		$raw = isset( $request['csv'] ) && is_string( $request['csv'] )
+			? sanitize_textarea_field( wp_unslash( $request['csv'] ) )
+			: '';
+
+		if ( '' === trim( $raw ) ) {
+			$this->fail( 'empty_csv', __( 'CSV içeriği boş.', 'kuafor-randevu' ) );
+		}
+
+		/** @var ServiceRepository $services */
+		$services = $this->container->get( ServiceRepository::class );
+		/** @var CategoryRepository $categories */
+		$categories = $this->container->get( CategoryRepository::class );
+		/** @var SettingsService $settings */
+		$settings = $this->container->get( SettingsService::class );
+
+		$branch_id = $settings->branch_id();
+
+		// Mevcut kategorileri ada göre indeksle.
+		$category_index = array();
+
+		foreach ( $categories->get_all_with_counts( $branch_id ) as $row ) {
+			$category_index[ mb_strtolower( (string) $row['name'], 'UTF-8' ) ] = (int) $row['id'];
+		}
+
+		$lines = preg_split( '/\r\n|\r|\n/', trim( $raw ) );
+
+		if ( ! is_array( $lines ) || count( $lines ) < 2 ) {
+			$this->fail( 'invalid_csv', __( 'CSV en az bir başlık ve bir veri satırı içermelidir.', 'kuafor-randevu' ) );
+		}
+
+		// Ayırıcıyı başlık satırından tespit et (noktalı virgül veya virgül).
+		$header    = array_shift( $lines );
+		$delimiter = ( substr_count( $header, ';' ) >= substr_count( $header, ',' ) ) ? ';' : ',';
+
+		$created            = 0;
+		$updated            = 0;
+		$created_categories = 0;
+		$skipped            = 0;
+
+		foreach ( $lines as $line ) {
+			if ( '' === trim( $line ) ) {
+				continue;
+			}
+
+			$cells = str_getcsv( $line, $delimiter );
+
+			$category_name = isset( $cells[0] ) ? trim( (string) $cells[0] ) : '';
+			$service_name  = isset( $cells[1] ) ? trim( (string) $cells[1] ) : '';
+
+			if ( '' === $service_name ) {
+				++$skipped;
+				continue;
+			}
+
+			// Kategori yoksa oluştur.
+			$category_id = 0;
+
+			if ( '' !== $category_name ) {
+				$key = mb_strtolower( $category_name, 'UTF-8' );
+
+				if ( isset( $category_index[ $key ] ) ) {
+					$category_id = $category_index[ $key ];
+				} else {
+					$category_id = $categories->insert(
+						array(
+							'branch_id' => $branch_id,
+							'name'      => $category_name,
+							'slug'      => Sanitizer::slug( '', $category_name ),
+							'color'     => '#c2185b',
+							'is_active' => 1,
+						)
+					);
+
+					if ( $category_id > 0 ) {
+						$category_index[ $key ] = $category_id;
+						++$created_categories;
+					}
+				}
+			}
+
+			$duration = isset( $cells[2] ) ? (int) preg_replace( '/[^0-9]/', '', (string) $cells[2] ) : 30;
+			$duration = max( 5, min( 720, $duration > 0 ? $duration : 30 ) );
+
+			$price      = isset( $cells[3] ) ? Sanitizer::to_float( (string) $cells[3] ) : 0.0;
+			$sale_price = isset( $cells[4] ) ? Sanitizer::to_float( (string) $cells[4] ) : 0.0;
+
+			$description = isset( $cells[5] ) ? sanitize_textarea_field( (string) $cells[5] ) : '';
+
+			$active = true;
+
+			if ( isset( $cells[6] ) ) {
+				$flag   = mb_strtolower( trim( (string) $cells[6] ), 'UTF-8' );
+				$active = ! in_array( $flag, array( '0', 'hayır', 'hayir', 'no', 'pasif', 'false' ), true );
+			}
+
+			$data = array(
+				'branch_id'   => $branch_id,
+				'category_id' => $category_id,
+				'name'        => sanitize_text_field( $service_name ),
+				'slug'        => Sanitizer::slug( '', $service_name ),
+				'description' => $description,
+				'duration'    => $duration,
+				'price'       => $price,
+				'sale_price'  => $sale_price > 0 ? $sale_price : null,
+				'is_active'   => $active ? 1 : 0,
+			);
+
+			// Aynı ada sahip hizmet varsa güncelle, yoksa oluştur.
+			$existing = $services->find_by(
+				array(
+					'branch_id' => $branch_id,
+					'name'      => $data['name'],
+				)
+			);
+
+			if ( null !== $existing ) {
+				$services->update( $existing->id(), $data );
+				++$updated;
+				continue;
+			}
+
+			if ( $services->insert( $data ) > 0 ) {
+				++$created;
+			} else {
+				++$skipped;
+			}
+		}
+
+		$this->success(
+			array(
+				'message' => sprintf(
+					/* translators: 1: eklenen, 2: güncellenen, 3: yeni kategori, 4: atlanan */
+					__( '%1$d hizmet eklendi, %2$d hizmet güncellendi, %3$d yeni kategori oluşturuldu, %4$d satır atlandı.', 'kuafor-randevu' ),
+					$created,
+					$updated,
+					$created_categories,
+					$skipped
+				),
+				'created' => $created,
+				'updated' => $updated,
+				'skipped' => $skipped,
+			)
+		);
+	}
+
+	/**
+	 * Hizmet vitrini (modül) ayarlarını kaydeder.
+	 *
+	 * @return void
+	 */
+	public function save_services_module(): void {
+		$this->verify_nonce();
+		$this->verify_capability( Capabilities::MANAGE_SETTINGS );
+
+		$request = $this->request();
+
+		/** @var SettingsService $settings */
+		$settings = $this->container->get( SettingsService::class );
+
+		$template = Sanitizer::int( $request, 'template', 1, 1, 3 );
+
+		$settings->update_section(
+			'services_module',
+			array(
+				'template'         => $template,
+				'title'            => Sanitizer::text( $request, 'title' ),
+				'subtitle'         => Sanitizer::text( $request, 'subtitle' ),
+				'description'      => Sanitizer::textarea( $request, 'description' ),
+				'show_header'      => Sanitizer::bool( $request, 'show_header' ),
+				'show_image'       => Sanitizer::bool( $request, 'show_image' ),
+				'show_category'    => Sanitizer::bool( $request, 'show_category' ),
+				'show_price'       => Sanitizer::bool( $request, 'show_price' ),
+				'show_duration'    => Sanitizer::bool( $request, 'show_duration' ),
+				'show_staff'       => Sanitizer::bool( $request, 'show_staff' ),
+				'show_description' => Sanitizer::bool( $request, 'show_description' ),
+				'show_button'      => Sanitizer::bool( $request, 'show_button' ),
+				'button_text'      => Sanitizer::text( $request, 'button_text' ),
+				'button_link'      => Sanitizer::url( $request, 'button_link' ),
+				'hover_effect'     => Sanitizer::enum( $request, 'hover_effect', array( 'none', 'lift', 'zoom', 'glow' ), 'lift' ),
+				'animation'        => Sanitizer::enum( $request, 'animation', array( 'none', 'fade', 'fade-up', 'scale' ), 'fade-up' ),
+				'card_radius'      => Sanitizer::int( $request, 'card_radius', 18, 0, 40 ),
+				'card_shadow'      => Sanitizer::enum( $request, 'card_shadow', array( 'none', 'soft', 'medium', 'strong' ), 'soft' ),
+				'columns'          => Sanitizer::int( $request, 'columns', 3, 1, 6 ),
+				'columns_mobile'   => Sanitizer::int( $request, 'columns_mobile', 1, 1, 3 ),
+				'padding'          => Sanitizer::int( $request, 'padding', 24, 0, 80 ),
+				'margin'           => Sanitizer::int( $request, 'margin', 0, 0, 120 ),
+				'limit'            => Sanitizer::int( $request, 'limit', 0, 0, 200 ),
+				'orderby'          => Sanitizer::enum(
+					$request,
+					'orderby',
+					array( 'sort_order', 'name', 'price', 'duration', 'id' ),
+					'sort_order'
+				),
+				'order'            => Sanitizer::enum( $request, 'order', array( 'ASC', 'DESC' ), 'ASC' ),
+			)
+		);
+
+		$this->success( array( 'message' => __( 'Hizmet tasarımı kaydedildi.', 'kuafor-randevu' ) ) );
 	}
 
 	/* ---------------------------------------------------------------------

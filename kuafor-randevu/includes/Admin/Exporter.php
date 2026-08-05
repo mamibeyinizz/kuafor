@@ -28,8 +28,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 final class Exporter {
 
-	/** admin-post eylemi. */
+	/** admin-post eylemi — randevular. */
 	public const ACTION = 'kfr_export_appointments';
+
+	/** admin-post eylemi — hizmetler. */
+	public const ACTION_SERVICES = 'kfr_export_services';
 
 	/**
 	 * Servis konteyneri.
@@ -54,6 +57,105 @@ final class Exporter {
 	 */
 	public function register(): void {
 		add_action( 'admin_post_' . self::ACTION, array( $this, 'handle' ) );
+		add_action( 'admin_post_' . self::ACTION_SERVICES, array( $this, 'handle_services' ) );
+	}
+
+	/**
+	 * Hizmet dışa aktarma bağlantısını üretir.
+	 *
+	 * @return string
+	 */
+	public static function services_url(): string {
+		return wp_nonce_url(
+			add_query_arg( 'action', self::ACTION_SERVICES, admin_url( 'admin-post.php' ) ),
+			self::ACTION_SERVICES
+		);
+	}
+
+	/**
+	 * Hizmetleri CSV olarak indirir.
+	 *
+	 * Çıktı biçimi, içe aktarma ile birebir aynıdır: dışa aktarılan
+	 * dosya düzenlenip doğrudan geri yüklenebilir.
+	 *
+	 * @return void
+	 */
+	public function handle_services(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Hemen aşağıda doğrulanıyor.
+		$nonce = Sanitizer::text( $_GET, '_wpnonce' );
+
+		if ( ! wp_verify_nonce( $nonce, self::ACTION_SERVICES ) ) {
+			wp_die(
+				esc_html__( 'Güvenlik doğrulaması başarısız.', 'kuafor-randevu' ),
+				esc_html__( 'Hata', 'kuafor-randevu' ),
+				array( 'response' => 403 )
+			);
+		}
+
+		if ( ! Security::can( Capabilities::MANAGE_SERVICES ) ) {
+			wp_die(
+				esc_html__( 'Bu işlem için yetkiniz bulunmuyor.', 'kuafor-randevu' ),
+				esc_html__( 'Yetkisiz erişim', 'kuafor-randevu' ),
+				array( 'response' => 403 )
+			);
+		}
+
+		/** @var \KuaforRandevu\Repositories\ServiceRepository $services */
+		$services = $this->container->get( \KuaforRandevu\Repositories\ServiceRepository::class );
+		/** @var \KuaforRandevu\Services\SettingsService $settings */
+		$settings = $this->container->get( \KuaforRandevu\Services\SettingsService::class );
+
+		$handle = fopen( 'php://temp', 'r+' );
+
+		if ( false === $handle ) {
+			wp_die( esc_html__( 'Dosya oluşturulamadı.', 'kuafor-randevu' ) );
+		}
+
+		// Excel'in UTF-8 Türkçe karakterleri doğru okuması için BOM.
+		fwrite( $handle, "\xEF\xBB\xBF" );
+
+		fputcsv(
+			$handle,
+			array(
+				__( 'Kategori', 'kuafor-randevu' ),
+				__( 'Hizmet', 'kuafor-randevu' ),
+				__( 'Süre (dk)', 'kuafor-randevu' ),
+				__( 'Fiyat', 'kuafor-randevu' ),
+				__( 'İndirimli Fiyat', 'kuafor-randevu' ),
+				__( 'Açıklama', 'kuafor-randevu' ),
+				__( 'Aktif', 'kuafor-randevu' ),
+			),
+			';'
+		);
+
+		foreach ( $services->get_with_category( $settings->branch_id() ) as $row ) {
+			fputcsv(
+				$handle,
+				array(
+					(string) ( $row['category_name'] ?? '' ),
+					(string) $row['name'],
+					(string) $row['duration'],
+					(string) $row['price'],
+					null === $row['sale_price'] ? '' : (string) $row['sale_price'],
+					(string) $row['description'],
+					! empty( $row['is_active'] ) ? '1' : '0',
+				),
+				';'
+			);
+		}
+
+		rewind( $handle );
+		$csv = (string) stream_get_contents( $handle );
+		fclose( $handle );
+
+		nocache_headers();
+		header( 'Content-Type: text/csv; charset=UTF-8' );
+		header( 'Content-Disposition: attachment; filename="hizmetler-' . DateTimeHelper::today() . '.csv"' );
+		header( 'Content-Length: ' . strlen( $csv ) );
+
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSV ham çıktıdır.
+		echo $csv;
+		exit;
 	}
 
 	/**

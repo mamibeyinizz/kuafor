@@ -100,15 +100,15 @@ foreach ( $trend as $kfr_day ) {
 
 		<div class="kfr-stat kfr-stat--occupancy">
 			<span class="kfr-stat__label"><?php esc_html_e( 'Günlük Doluluk', 'kuafor-randevu' ); ?></span>
-			<div class="kfr-stat__value"><?php echo esc_html( (string) $stats['occupancy_rate'] ); ?><span style="font-size:18px">%</span></div>
+			<div class="kfr-stat__value"><?php echo esc_html( (string) $stats['occupancy_rate'] ); ?><span class="kfr-stat__unit">%</span></div>
 			<div class="kfr-meter">
-				<div class="kfr-meter__fill" style="width:<?php echo esc_attr( (string) min( 100, (float) $stats['occupancy_rate'] ) ); ?>%"></div>
+				<div class="kfr-meter__fill" data-kfr-fill="<?php echo esc_attr( (string) min( 100, (float) $stats['occupancy_rate'] ) ); ?>"></div>
 			</div>
 		</div>
 
 		<div class="kfr-stat kfr-stat--revenue">
 			<span class="kfr-stat__label"><?php esc_html_e( 'Bugünkü Ciro', 'kuafor-randevu' ); ?></span>
-			<div class="kfr-stat__value" style="font-size:24px">
+			<div class="kfr-stat__value kfr-stat__value--compact">
 				<?php echo esc_html( Formatter::price( (float) $stats['today_revenue'] ) ); ?>
 			</div>
 			<div class="kfr-stat__meta">
@@ -244,7 +244,7 @@ foreach ( $trend as $kfr_day ) {
 						<?php foreach ( $trend as $kfr_day ) : ?>
 							<?php $kfr_height = max( 4, (int) round( ( (int) $kfr_day['total'] / $kfr_max_trend ) * 130 ) ); ?>
 							<div class="kfr-chart__col">
-								<div class="kfr-chart__bar" style="height:<?php echo esc_attr( (string) $kfr_height ); ?>px">
+								<div class="kfr-chart__bar" data-kfr-height="<?php echo esc_attr( (string) $kfr_height ); ?>">
 									<span class="kfr-chart__value"><?php echo esc_html( (string) $kfr_day['total'] ); ?></span>
 								</div>
 								<span class="kfr-chart__label">
@@ -318,7 +318,7 @@ foreach ( $trend as $kfr_day ) {
 									</div>
 									<div class="kfr-bar__track">
 										<div class="kfr-bar__fill"
-											style="width:<?php echo esc_attr( (string) round( ( (int) $kfr_service['total'] / $kfr_top ) * 100 ) ); ?>%"></div>
+											data-kfr-fill="<?php echo esc_attr( (string) round( ( (int) $kfr_service['total'] / $kfr_top ) * 100 ) ); ?>"></div>
 									</div>
 								</div>
 							<?php endforeach; ?>

@@ -85,7 +85,7 @@
 		stack.appendChild( node );
 
 		window.setTimeout( function () {
-			node.classList.add( 'is-leaving' );
+			node.classList.add( 'kfr-toast--leaving' );
 			window.setTimeout( function () {
 				node.remove();
 			}, 240 );
@@ -104,7 +104,7 @@
 			return;
 		}
 
-		button.classList.toggle( 'is-loading', !! loading );
+		button.classList.toggle( 'kfr-btn--loading', !! loading );
 		button.disabled = !! loading;
 	}
 
@@ -181,8 +181,8 @@
 			footNode.innerHTML = foot || '';
 			footNode.hidden = ! foot;
 
-			drawer.classList.add( 'is-open' );
-			document.body.style.overflow = 'hidden';
+			drawer.classList.add( 'kfr-drawer--open' );
+			document.body.classList.add( 'kfr-drawer-open' );
 
 			return drawer;
 		},
@@ -196,10 +196,10 @@
 			var drawer = document.querySelector( '[data-kfr-drawer]' );
 
 			if ( drawer ) {
-				drawer.classList.remove( 'is-open' );
+				drawer.classList.remove( 'kfr-drawer--open' );
 			}
 
-			document.body.style.overflow = '';
+			document.body.classList.remove( 'kfr-drawer-open' );
 		},
 
 		/**
@@ -217,11 +217,159 @@
 		}
 	};
 
-	// ESC ile kapat.
-	document.addEventListener( 'keydown', function ( event ) {
-		if ( event.key === 'Escape' ) {
-			Drawer.close();
+	/* =====================================================================
+	 * Modal
+	 * ================================================================== */
+
+	var Modal = {
+		/** Modal açılmadan önce odakta olan öğe (kapanınca geri verilir). */
+		lastFocus: null,
+
+		/**
+		 * Modalı açar.
+		 *
+		 * Masaüstünde ortalanır, mobilde tam ekran açılır. Gövde kendi
+		 * içinde kaydırılır; başlık ve kaydet butonu her zaman görünür.
+		 *
+		 * @param {string} title Başlık.
+		 * @param {string} body  Gövde HTML'i.
+		 * @param {string} foot  Alt bölüm HTML'i.
+		 * @return {HTMLElement}
+		 */
+		open: function ( title, body, foot ) {
+			var modal = document.querySelector( '[data-kfr-modal]' );
+
+			if ( ! modal ) {
+				modal = document.createElement( 'div' );
+				modal.className = 'kfr-modal';
+				modal.setAttribute( 'data-kfr-modal', '' );
+				modal.innerHTML =
+					'<div class="kfr-modal__overlay" data-kfr-modal-close></div>' +
+					'<div class="kfr-modal__dialog" role="dialog" aria-modal="true"' +
+					' aria-labelledby="kfr-modal-title">' +
+					'<div class="kfr-modal__header">' +
+					'<h2 class="kfr-modal__title" id="kfr-modal-title" data-kfr-modal-title></h2>' +
+					'<button type="button" class="kfr-modal__close" data-kfr-modal-close' +
+					' aria-label="' + esc( I18N.close || 'Kapat' ) + '">&times;</button>' +
+					'</div>' +
+					'<div class="kfr-modal__body" data-kfr-modal-body></div>' +
+					'<div class="kfr-modal__footer" data-kfr-modal-foot></div>' +
+					'</div>';
+
+				document.body.appendChild( modal );
+
+				modal.addEventListener( 'click', function ( event ) {
+					if ( event.target.closest( '[data-kfr-modal-close]' ) ) {
+						Modal.close();
+					}
+				} );
+
+				// Odak tuzağı — sekme tuşu modalın dışına çıkmasın.
+				modal.addEventListener( 'keydown', function ( event ) {
+					if ( event.key !== 'Tab' ) {
+						return;
+					}
+
+					var focusable = modal.querySelectorAll(
+						'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+					);
+
+					if ( ! focusable.length ) {
+						return;
+					}
+
+					var first = focusable[ 0 ];
+					var last = focusable[ focusable.length - 1 ];
+
+					if ( event.shiftKey && document.activeElement === first ) {
+						event.preventDefault();
+						last.focus();
+					} else if ( ! event.shiftKey && document.activeElement === last ) {
+						event.preventDefault();
+						first.focus();
+					}
+				} );
+			}
+
+			Modal.lastFocus = document.activeElement;
+
+			modal.querySelector( '[data-kfr-modal-title]' ).textContent = title;
+			modal.querySelector( '[data-kfr-modal-body]' ).innerHTML = body || '';
+
+			var footNode = modal.querySelector( '[data-kfr-modal-foot]' );
+			footNode.innerHTML = foot || '';
+			footNode.hidden = ! foot;
+
+			modal.classList.add( 'kfr-modal--open' );
+			document.body.classList.add( 'kfr-modal-open' );
+
+			// İlk alana odaklan.
+			var target = modal.querySelector( '[data-kfr-modal-body] input:not([type="hidden"]), [data-kfr-modal-body] textarea' );
+
+			if ( target ) {
+				target.focus();
+			}
+
+			applyDynamicStyles( modal );
+
+			return modal;
+		},
+
+		/**
+		 * Modalı kapatır.
+		 *
+		 * @return {void}
+		 */
+		close: function () {
+			var modal = document.querySelector( '[data-kfr-modal]' );
+
+			if ( ! modal || ! modal.classList.contains( 'kfr-modal--open' ) ) {
+				return;
+			}
+
+			modal.classList.remove( 'kfr-modal--open' );
+			document.body.classList.remove( 'kfr-modal-open' );
+
+			if ( Modal.lastFocus && typeof Modal.lastFocus.focus === 'function' ) {
+				Modal.lastFocus.focus();
+			}
+		},
+
+		/**
+		 * Modalın açık olup olmadığını bildirir.
+		 *
+		 * @return {boolean}
+		 */
+		isOpen: function () {
+			var modal = document.querySelector( '[data-kfr-modal]' );
+
+			return !! ( modal && modal.classList.contains( 'kfr-modal--open' ) );
+		},
+
+		/**
+		 * Modal gövdesindeki alanları okur.
+		 *
+		 * @return {Object}
+		 */
+		collect: function () {
+			var body = document.querySelector( '[data-kfr-modal-body]' );
+
+			return body ? serializeForm( body ) : {};
 		}
+	};
+
+	// ESC ile kapat — önce modal, açık değilse yan panel.
+	document.addEventListener( 'keydown', function ( event ) {
+		if ( event.key !== 'Escape' ) {
+			return;
+		}
+
+		if ( Modal.isOpen() ) {
+			Modal.close();
+			return;
+		}
+
+		Drawer.close();
 	} );
 
 	/* =====================================================================
@@ -334,11 +482,11 @@
 			return;
 		}
 
-		if ( count > 0 ) {
-			badge.textContent = count;
-			badge.parentNode.style.display = '';
-		} else {
-			badge.parentNode.style.display = 'none';
+		badge.textContent = count;
+
+		// WordPress menü rozeti — sayfa CSS'i bizim değil, sınıfla gizlenir.
+		if ( badge.parentNode && badge.parentNode.classList ) {
+			badge.parentNode.classList.toggle( 'kfr-hidden', count <= 0 );
 		}
 	}
 
@@ -433,7 +581,7 @@
 				var c = data.customer || {};
 
 				var html = '<div class="kfr-person"><span class="kfr-avatar kfr-avatar--lg">' + esc( c.initials ) + '</span>' +
-					'<span><span class="kfr-person__name" style="font-size:16px">' + esc( c.name ) + '</span><br>' +
+					'<span><span class="kfr-person__name kfr-person__name--lg">' + esc( c.name ) + '</span><br>' +
 					'<span class="kfr-muted">' + esc( c.phone ) + ( c.email ? ' · ' + esc( c.email ) : '' ) + '</span>' +
 					( c.blocked ? '<br><span class="kfr-badge kfr-badge--cancelled">Kara listede</span>' : '' ) +
 					'</span></div>';
@@ -508,7 +656,7 @@
 		}
 
 		return notes.map( function ( note ) {
-			return '<div class="kfr-note' + ( note.pinned ? ' is-pinned' : '' ) + '" data-note-id="' + esc( note.id ) + '">' +
+			return '<div class="kfr-note' + ( note.pinned ? ' kfr-note--pinned' : '' ) + '" data-note-id="' + esc( note.id ) + '">' +
 				'<div class="kfr-note__head">' +
 				'<span class="kfr-note__type kfr-note__type--' + esc( note.type ) + '">' + esc( note.typeLabel ) + '</span>' +
 				( note.pinned ? '<span title="Sabitlenmiş">📌</span>' : '' ) +
@@ -768,9 +916,9 @@
 			var dropdown = document.querySelector( '[data-kfr-notifications]' );
 
 			if ( dropdown ) {
-				dropdown.classList.toggle( 'is-open' );
+				dropdown.classList.toggle( 'kfr-dropdown--open' );
 
-				if ( dropdown.classList.contains( 'is-open' ) ) {
+				if ( dropdown.classList.contains( 'kfr-dropdown--open' ) ) {
 					loadNotifications();
 				}
 			}
@@ -780,10 +928,10 @@
 
 		// Dışarı tıklayınca bildirim kutusunu kapat.
 		if ( ! target.closest( '[data-kfr-notifications]' ) ) {
-			var openDropdown = document.querySelector( '[data-kfr-notifications].is-open' );
+			var openDropdown = document.querySelector( '[data-kfr-notifications].kfr-dropdown--open' );
 
 			if ( openDropdown ) {
-				openDropdown.classList.remove( 'is-open' );
+				openDropdown.classList.remove( 'kfr-dropdown--open' );
 			}
 		}
 	} );
@@ -808,7 +956,7 @@
 				}
 
 				dropdown.innerHTML = data.items.map( function ( item ) {
-					return '<a class="kfr-dropdown__item' + ( item.read ? '' : ' is-unread' ) + '" href="#"' +
+					return '<a class="kfr-dropdown__item' + ( item.read ? '' : ' kfr-dropdown__item--unread' ) + '" href="#"' +
 						' data-kfr-view="' + esc( item.appointmentId ) + '">' +
 						'<span class="kfr-dropdown__title">' + esc( item.title ) + '</span>' +
 						'<span class="kfr-muted">' + esc( item.message ) + '</span><br>' +
@@ -917,7 +1065,7 @@
 				toggle.checked = working;
 			}
 
-			row.classList.toggle( 'is-off', ! working );
+			row.classList.toggle( 'kfr-schedule__row--off', ! working );
 
 			if ( config ) {
 				set( 'schedule[' + day + '][start_time]', config.start_time );
@@ -959,14 +1107,14 @@
 						toggle.checked = true;
 					}
 
-					row.classList.remove( 'is-off' );
+					row.classList.remove( 'kfr-schedule__row--off' );
 				}
 			} );
 
 			var sunday = body.querySelector( '.kfr-schedule__row[data-day="0"]' );
 
 			if ( sunday ) {
-				sunday.classList.add( 'is-off' );
+				sunday.classList.add( 'kfr-schedule__row--off' );
 			}
 
 			return;
@@ -1239,23 +1387,18 @@
 			return;
 		}
 
-		// Hizmet düzenle.
+		// Hizmet düzenle — kayıt, listeye yüklenen veriden okunur.
 		var editService = target.closest( '[data-kfr-edit-service]' );
 
 		if ( editService ) {
 			event.preventDefault();
 
-			var serviceData = {};
-			var assignedStaff = [];
+			var editItem = Services.find( editService.getAttribute( 'data-kfr-edit-service' ) );
 
-			try {
-				serviceData = JSON.parse( editService.getAttribute( 'data-service' ) || '{}' );
-				assignedStaff = JSON.parse( editService.getAttribute( 'data-staff' ) || '[]' );
-			} catch ( e ) {
-				serviceData = {};
+			if ( editItem ) {
+				openServiceForm( editItem, editItem.staffIds || [] );
 			}
 
-			openServiceForm( serviceData, assignedStaff );
 			return;
 		}
 
@@ -1297,7 +1440,17 @@
 
 		if ( saveService ) {
 			event.preventDefault();
-			submitInlineForm( saveService, 'kfr_admin_save_service', '[data-kfr-service-form]' );
+
+			submitInlineForm(
+				saveService,
+				'kfr_admin_save_service',
+				'[data-kfr-service-form]',
+				function () {
+					Modal.close();
+					Services.reload();
+				}
+			);
+
 			return;
 		}
 
@@ -1315,7 +1468,7 @@
 			request( 'kfr_admin_delete_service', { id: deleteService.getAttribute( 'data-kfr-service-delete' ) } )
 				.then( function ( data ) {
 					toast( data.message, data.deactivated ? 'info' : 'success' );
-					window.location.reload();
+					Services.reload();
 				} )
 				.catch( function ( error ) {
 					toast( error.message || I18N.error, 'error' );
@@ -1414,7 +1567,7 @@
 		var row = event.target.closest( '.kfr-schedule__row' );
 
 		if ( row ) {
-			row.classList.toggle( 'is-off', ! event.target.checked );
+			row.classList.toggle( 'kfr-schedule__row--off', ! event.target.checked );
 		}
 	} );
 
@@ -1454,7 +1607,10 @@
 		if ( imageField && preview ) {
 			var attachmentId = parseInt( imageField.value, 10 );
 
-			if ( attachmentId > 0 && window.wp && window.wp.media ) {
+			// Sunucu görsel adresini gönderdiyse ek istek yapılmaz.
+			if ( attachmentId > 0 && values.image_url ) {
+				preview.innerHTML = '<img src="' + esc( values.image_url ) + '" alt="">';
+			} else if ( attachmentId > 0 && window.wp && window.wp.media ) {
 				var attachment = window.wp.media.attachment( attachmentId );
 
 				attachment.fetch().then( function () {
@@ -1471,21 +1627,23 @@
 	}
 
 	/**
-	 * Hizmet düzenleme panelini açar.
+	 * Hizmet düzenleme modalını açar.
 	 *
 	 * @param {Object|null} service       Hizmet verisi (null = yeni).
 	 * @param {Array}       assignedStaff Atanmış personel kimlikleri.
 	 * @return {void}
 	 */
 	function openServiceForm( service, assignedStaff ) {
-		Drawer.open(
-			service && service.id ? 'Hizmet Düzenle' : 'Yeni Hizmet',
+		Modal.open(
+			service && service.id ? ( I18N.editService || 'Hizmet Düzenle' ) : ( I18N.newService || 'Yeni Hizmet' ),
 			templateHtml( '[data-kfr-service-template]' ),
-			'<button type="button" class="kfr-btn" data-kfr-drawer-close>Vazgeç</button>' +
-			'<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-service-save>Kaydet</button>'
+			'<button type="button" class="kfr-btn" data-kfr-modal-close>' +
+			esc( I18N.cancel || 'Vazgeç' ) + '</button>' +
+			'<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-service-save>' +
+			esc( I18N.save || 'Kaydet' ) + '</button>'
 		);
 
-		var body = document.querySelector( '[data-kfr-drawer-body]' );
+		var body = document.querySelector( '[data-kfr-modal-body]' );
 
 		if ( ! body || ! service ) {
 			return;
@@ -1494,16 +1652,17 @@
 		fillForm( body, {
 			id: service.id,
 			name: service.name,
-			category_id: service.category_id,
+			category_id: service.categoryId,
 			description: service.description,
 			duration: service.duration,
 			price: service.price,
-			sale_price: service.sale_price,
+			sale_price: service.salePrice,
 			color: service.color || '#c2185b',
-			buffer_before: service.buffer_before,
-			buffer_after: service.buffer_after,
-			image_id: service.image_id,
-			is_active: service.is_active
+			buffer_before: service.bufferBefore,
+			buffer_after: service.bufferAfter,
+			image_id: service.imageId,
+			image_url: service.imageUrl,
+			is_active: service.isActive ? 1 : 0
 		} );
 
 		( assignedStaff || [] ).forEach( function ( staffId ) {
@@ -1555,12 +1714,14 @@
 	/**
 	 * Belirtilen formu AJAX ile gönderir.
 	 *
-	 * @param {HTMLElement} button   Tetikleyen buton.
-	 * @param {string}      action   AJAX eylemi.
-	 * @param {string}      selector Form seçicisi.
+	 * @param {HTMLElement}    button   Tetikleyen buton.
+	 * @param {string}         action   AJAX eylemi.
+	 * @param {string}         selector Form seçicisi.
+	 * @param {Function|null} [onDone]  Başarı geri çağrısı. Verilmezse sayfa
+	 *                                  yeniden yüklenir.
 	 * @return {void}
 	 */
-	function submitInlineForm( button, action, selector ) {
+	function submitInlineForm( button, action, selector, onDone ) {
 		var form = button.closest( selector ) || document.querySelector( selector );
 
 		if ( ! form ) {
@@ -1572,6 +1733,13 @@
 		request( action, serializeForm( form ) )
 			.then( function ( data ) {
 				toast( data.message, 'success' );
+
+				if ( typeof onDone === 'function' ) {
+					setLoading( button, false );
+					onDone( data );
+					return;
+				}
+
 				window.location.reload();
 			} )
 			.catch( function ( error ) {
@@ -1582,7 +1750,7 @@
 						var field = form.querySelector( '[name="' + name + '"]' );
 
 						if ( field ) {
-							field.classList.add( 'has-error' );
+							field.classList.add( 'kfr-input--error' );
 						}
 					} );
 				}
@@ -1635,15 +1803,805 @@
 	}
 
 	/* =====================================================================
+	 * Hizmet yönetimi — canlı arama, filtre, toplu işlem, CSV
+	 * ================================================================== */
+
+	var Services = {
+		/** Sunucudan gelen son liste. */
+		items: [],
+
+		/** Seçili hizmet kimlikleri (kimlik => true). */
+		selected: {},
+
+		/** Canlı arama gecikme zamanlayıcısı. */
+		timer: null,
+
+		/** Son isteğin sıra numarası (yarış durumu koruması). */
+		sequence: 0,
+
+		/**
+		 * Liste gövdesini döndürür; sayfa hizmetler ekranı değilse null.
+		 *
+		 * @return {HTMLElement|null}
+		 */
+		body: function () {
+			return document.querySelector( '[data-kfr-service-rows]' );
+		},
+
+		/**
+		 * Ekranı hazırlar.
+		 *
+		 * @return {void}
+		 */
+		init: function () {
+			if ( ! Services.body() ) {
+				return;
+			}
+
+			Services.bind();
+			Services.load();
+		},
+
+		/**
+		 * Geçerli filtre değerlerini toplar.
+		 *
+		 * @return {Object}
+		 */
+		filters: function () {
+			var search = document.querySelector( '[data-kfr-service-search]' );
+			var category = document.querySelector( '[data-kfr-service-category]' );
+			var status = document.querySelector( '[data-kfr-service-status]' );
+
+			return {
+				search: search ? search.value : '',
+				category_id: category ? category.value : 0,
+				status: status ? status.value : 'all'
+			};
+		},
+
+		/**
+		 * Listeyi sunucudan yükler.
+		 *
+		 * @return {void}
+		 */
+		load: function () {
+			var body = Services.body();
+
+			if ( ! body ) {
+				return;
+			}
+
+			var ticket = ++Services.sequence;
+
+			request( 'kfr_admin_search_services', Services.filters() )
+				.then( function ( data ) {
+					// Geç dönen eski istek yeni sonucu ezmesin.
+					if ( ticket !== Services.sequence ) {
+						return;
+					}
+
+					Services.items = data.items || [];
+					Services.prune();
+					Services.render();
+				} )
+				.catch( function ( error ) {
+					if ( ticket !== Services.sequence ) {
+						return;
+					}
+
+					body.innerHTML = '<tr><td colspan="7" class="kfr-table__empty">' +
+						esc( error.message || I18N.error ) + '</td></tr>';
+				} );
+		},
+
+		/**
+		 * Listeyi yeniden yükler (kaydetme/silme sonrası).
+		 *
+		 * @return {void}
+		 */
+		reload: function () {
+			if ( Services.body() ) {
+				Services.load();
+				return;
+			}
+
+			window.location.reload();
+		},
+
+		/**
+		 * Listede olmayan seçimleri temizler.
+		 *
+		 * @return {void}
+		 */
+		prune: function () {
+			var alive = {};
+
+			Services.items.forEach( function ( item ) {
+				if ( Services.selected[ item.id ] ) {
+					alive[ item.id ] = true;
+				}
+			} );
+
+			Services.selected = alive;
+		},
+
+		/**
+		 * Kimliğe göre hizmet döndürür.
+		 *
+		 * @param {number|string} id Hizmet kimliği.
+		 * @return {Object|null}
+		 */
+		find: function ( id ) {
+			var needle = parseInt( id, 10 );
+			var found = null;
+
+			Services.items.forEach( function ( item ) {
+				if ( item.id === needle ) {
+					found = item;
+				}
+			} );
+
+			return found;
+		},
+
+		/**
+		 * Seçili kimlikleri döndürür.
+		 *
+		 * @return {number[]}
+		 */
+		ids: function () {
+			return Object.keys( Services.selected ).map( function ( key ) {
+				return parseInt( key, 10 );
+			} );
+		},
+
+		/**
+		 * Satırları çizer.
+		 *
+		 * @return {void}
+		 */
+		render: function () {
+			var body = Services.body();
+
+			if ( ! body ) {
+				return;
+			}
+
+			if ( ! Services.items.length ) {
+				body.innerHTML = '<tr><td colspan="7" class="kfr-table__empty">' +
+					esc( I18N.noServices || 'Kayıt bulunamadı.' ) + '</td></tr>';
+				Services.syncBulkBar();
+				return;
+			}
+
+			body.innerHTML = Services.items.map( Services.row ).join( '' );
+
+			applyDynamicStyles( body );
+			Services.syncBulkBar();
+		},
+
+		/**
+		 * Tek satırın HTML'ini üretir.
+		 *
+		 * @param {Object} item Hizmet.
+		 * @return {string}
+		 */
+		row: function ( item ) {
+			var checked = Services.selected[ item.id ] ? ' checked' : '';
+
+			var thumb = item.imageUrl
+				? '<span class="kfr-avatar"><img src="' + esc( item.imageUrl ) + '" alt=""></span>'
+				: '<span class="kfr-avatar kfr-avatar--tinted" data-kfr-color="' + esc( item.color ) +
+					'" data-kfr-color-alpha="0.9">' + esc( ( item.name || '?' ).charAt( 0 ).toUpperCase() ) + '</span>';
+
+			var status = item.isActive
+				? ''
+				: ' <span class="kfr-badge kfr-badge--neutral">' + esc( I18N.passive || 'Pasif' ) + '</span>';
+
+			var description = item.description
+				? '<div class="kfr-muted">' + esc( Services.shorten( item.description, 90 ) ) + '</div>'
+				: '';
+
+			var price = esc( item.priceLabel );
+
+			if ( item.salePriceLabel ) {
+				price = '<s class="kfr-muted">' + esc( item.priceLabel ) + '</s> ' +
+					'<strong>' + esc( item.salePriceLabel ) + '</strong>';
+			}
+
+			var staff = item.staffCount > 0
+				? esc( String( item.staffCount ) ) + ' ' + esc( I18N.staffCountLabel || 'personel' )
+				: '<span class="kfr-muted">' + esc( I18N.noStaffAssigned || '—' ) + '</span>';
+
+			return '<tr data-kfr-service-row="' + esc( item.id ) + '"' +
+				( checked ? ' class="kfr-table__row--selected"' : '' ) + '>' +
+				'<td class="kfr-table__check">' +
+				'<input type="checkbox" data-kfr-service-check value="' + esc( item.id ) + '"' + checked +
+				' aria-label="' + esc( item.name ) + '"></td>' +
+				'<td><div class="kfr-person">' + thumb +
+				'<div><div class="kfr-person__name">' + esc( item.name ) + status + '</div>' +
+				description + '</div></div></td>' +
+				'<td><span class="kfr-badge kfr-badge--category" data-kfr-color="' + esc( item.categoryColor ) +
+				'" data-kfr-color-alpha="0.16">' + esc( item.categoryName ) + '</span></td>' +
+				'<td class="kfr-nowrap">' + esc( item.durationLabel ) + '</td>' +
+				'<td class="kfr-nowrap">' + price + '</td>' +
+				'<td class="kfr-nowrap">' + staff + '</td>' +
+				'<td class="kfr-text-right"><div class="kfr-actions">' +
+				'<button type="button" class="kfr-btn kfr-btn--sm" data-kfr-edit-service="' + esc( item.id ) + '">' +
+				esc( I18N.edit || 'Düzenle' ) + '</button>' +
+				'<button type="button" class="kfr-btn kfr-btn--sm kfr-btn--danger" data-kfr-service-delete="' +
+				esc( item.id ) + '">' + esc( I18N.delete || 'Sil' ) + '</button>' +
+				'</div></td></tr>';
+		},
+
+		/**
+		 * Uzun metni kısaltır.
+		 *
+		 * @param {string} value  Metin.
+		 * @param {number} length Azami uzunluk.
+		 * @return {string}
+		 */
+		shorten: function ( value, length ) {
+			var text = String( value ).replace( /\s+/g, ' ' ).trim();
+
+			return text.length > length ? text.substring( 0, length - 1 ) + '…' : text;
+		},
+
+		/**
+		 * Toplu işlem çubuğunu ve seçim kutularını güncel tutar.
+		 *
+		 * @return {void}
+		 */
+		syncBulkBar: function () {
+			var bar = document.querySelector( '[data-kfr-bulk-bar]' );
+			var count = Services.ids().length;
+
+			if ( bar ) {
+				bar.classList.toggle( 'kfr-hidden', count === 0 );
+			}
+
+			var counter = document.querySelector( '[data-kfr-bulk-count]' );
+
+			if ( counter ) {
+				counter.textContent = String( count );
+			}
+
+			var all = document.querySelector( '[data-kfr-select-all]' );
+
+			if ( all ) {
+				all.checked = count > 0 && count === Services.items.length;
+				all.indeterminate = count > 0 && count < Services.items.length;
+			}
+		},
+
+		/**
+		 * Satır seçimini uygular.
+		 *
+		 * @param {number|string} id      Hizmet kimliği.
+		 * @param {boolean}       checked Seçili mi?
+		 * @return {void}
+		 */
+		select: function ( id, checked ) {
+			var key = parseInt( id, 10 );
+
+			if ( checked ) {
+				Services.selected[ key ] = true;
+			} else {
+				delete Services.selected[ key ];
+			}
+
+			var row = document.querySelector( '[data-kfr-service-row="' + key + '"]' );
+
+			if ( row ) {
+				row.classList.toggle( 'kfr-table__row--selected', !! checked );
+			}
+
+			Services.syncBulkBar();
+		},
+
+		/**
+		 * Toplu işlemi gönderir.
+		 *
+		 * @param {string}      operation İşlem.
+		 * @param {Object}      extra     Ek alanlar.
+		 * @param {HTMLElement} button    Tetikleyen buton.
+		 * @return {void}
+		 */
+		runBulk: function ( operation, extra, button ) {
+			var ids = Services.ids();
+
+			if ( ! ids.length ) {
+				toast( I18N.selectServices || I18N.error, 'error' );
+				return;
+			}
+
+			setLoading( button, true );
+
+			request(
+				'kfr_admin_bulk_services',
+				$.extend( { operation: operation, ids: ids.join( ',' ) }, extra || {} )
+			)
+				.then( function ( data ) {
+					toast( data.message, 'success' );
+					Modal.close();
+					Services.selected = {};
+					Services.load();
+				} )
+				.catch( function ( error ) {
+					toast( error.message || I18N.error, 'error' );
+				} )
+				.finally( function () {
+					setLoading( button, false );
+				} );
+		},
+
+		/**
+		 * Toplu fiyat/süre güncelleme modalını açar.
+		 *
+		 * @param {string} mode price | duration.
+		 * @return {void}
+		 */
+		openBulkModal: function ( mode ) {
+			var count = Services.ids().length;
+
+			if ( ! count ) {
+				toast( I18N.selectServices || I18N.error, 'error' );
+				return;
+			}
+
+			var isPrice = 'price' === mode;
+
+			Modal.open(
+				isPrice
+					? ( I18N.bulkPriceTitle || 'Toplu Fiyat Güncelleme' )
+					: ( I18N.bulkDurationTitle || 'Toplu Süre Güncelleme' ),
+				templateHtml( '[data-kfr-bulk-template]' ),
+				'<button type="button" class="kfr-btn" data-kfr-modal-close>' +
+				esc( I18N.cancel || 'Vazgeç' ) + '</button>' +
+				'<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-bulk-apply="' + esc( mode ) + '">' +
+				esc( I18N.apply || 'Uygula' ) + '</button>'
+			);
+
+			var intro = document.querySelector( '[data-kfr-bulk-intro]' );
+
+			if ( intro ) {
+				var pattern = isPrice
+					? ( I18N.bulkPriceIntro || '%d' )
+					: ( I18N.bulkDurationIntro || '%d' );
+
+				intro.textContent = pattern.replace( '%d', String( count ) );
+			}
+
+			// Süre tam sayı, fiyat kuruşlu girilir.
+			var amount = document.querySelector( '[data-kfr-bulk-form] [name="amount"]' );
+
+			if ( amount ) {
+				amount.step = isPrice ? '0.01' : '1';
+			}
+		},
+
+		/**
+		 * CSV içe aktarma modalını açar.
+		 *
+		 * @return {void}
+		 */
+		openImportModal: function () {
+			Modal.open(
+				I18N.importTitle || 'CSV İçe Aktar',
+				templateHtml( '[data-kfr-import-template]' ),
+				'<button type="button" class="kfr-btn" data-kfr-modal-close>' +
+				esc( I18N.cancel || 'Vazgeç' ) + '</button>' +
+				'<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-import-run>' +
+				esc( I18N.import || 'İçe Aktar' ) + '</button>'
+			);
+		},
+
+		/**
+		 * Seçilen dosyayı okuyup metin alanına yazar.
+		 *
+		 * @param {File} file Dosya.
+		 * @return {void}
+		 */
+		readImportFile: function ( file ) {
+			if ( ! file || ! window.FileReader ) {
+				return;
+			}
+
+			var reader = new window.FileReader();
+
+			reader.onload = function () {
+				var textarea = document.querySelector( '[data-kfr-import-text]' );
+
+				if ( textarea ) {
+					textarea.value = String( reader.result || '' );
+				}
+			};
+
+			reader.onerror = function () {
+				toast( I18N.importReadError || I18N.error, 'error' );
+			};
+
+			reader.readAsText( file, 'UTF-8' );
+		},
+
+		/**
+		 * İçe aktarmayı çalıştırır.
+		 *
+		 * @param {HTMLElement} button Tetikleyen buton.
+		 * @return {void}
+		 */
+		runImport: function ( button ) {
+			var textarea = document.querySelector( '[data-kfr-import-text]' );
+			var csv = textarea ? textarea.value : '';
+
+			if ( ! csv.trim() ) {
+				toast( I18N.importEmpty || I18N.error, 'error' );
+				return;
+			}
+
+			setLoading( button, true );
+
+			request( 'kfr_admin_import_services', { csv: csv } )
+				.then( function ( data ) {
+					toast( data.message, 'success' );
+					Modal.close();
+					// Kategoriler de değişmiş olabilir; kenar listesi tazelenir.
+					window.location.reload();
+				} )
+				.catch( function ( error ) {
+					toast( error.message || I18N.error, 'error' );
+					setLoading( button, false );
+				} );
+		},
+
+		/**
+		 * Olayları bağlar.
+		 *
+		 * @return {void}
+		 */
+		bind: function () {
+			// Canlı arama — yazma durunca sorgulanır.
+			document.addEventListener( 'input', function ( event ) {
+				if ( ! event.target.matches( '[data-kfr-service-search]' ) ) {
+					return;
+				}
+
+				window.clearTimeout( Services.timer );
+				Services.timer = window.setTimeout( Services.load, 280 );
+			} );
+
+			document.addEventListener( 'change', function ( event ) {
+				var field = event.target;
+
+				// Kategori / durum süzgeci.
+				if ( field.matches( '[data-kfr-service-category], [data-kfr-service-status]' ) ) {
+					Services.load();
+					return;
+				}
+
+				// Tümünü seç.
+				if ( field.matches( '[data-kfr-select-all]' ) ) {
+					Services.selected = {};
+
+					if ( field.checked ) {
+						Services.items.forEach( function ( item ) {
+							Services.selected[ item.id ] = true;
+						} );
+					}
+
+					Array.prototype.forEach.call(
+						document.querySelectorAll( '[data-kfr-service-check]' ),
+						function ( box ) {
+							box.checked = field.checked;
+							var row = box.closest( 'tr' );
+
+							if ( row ) {
+								row.classList.toggle( 'kfr-table__row--selected', field.checked );
+							}
+						}
+					);
+
+					Services.syncBulkBar();
+					return;
+				}
+
+				// Tekil satır seçimi.
+				if ( field.matches( '[data-kfr-service-check]' ) ) {
+					Services.select( field.value, field.checked );
+					return;
+				}
+
+				// CSV dosyası seçimi.
+				if ( field.matches( '[data-kfr-import-file]' ) ) {
+					Services.readImportFile( field.files && field.files[ 0 ] );
+				}
+			} );
+
+			document.addEventListener( 'click', function ( event ) {
+				var target = event.target;
+
+				// Doğrudan toplu işlem (aktif / pasif / sil).
+				var bulk = target.closest( '[data-kfr-bulk]' );
+
+				if ( bulk ) {
+					event.preventDefault();
+
+					var operation = bulk.getAttribute( 'data-kfr-bulk' );
+
+					var question = 'delete' === operation
+						? ( I18N.confirmBulkDelete || I18N.confirmDelete )
+						: ( I18N.confirmBulkStatus || I18N.confirmDelete );
+
+					if ( ! window.confirm( question ) ) {
+						return;
+					}
+
+					Services.runBulk( operation, {}, bulk );
+					return;
+				}
+
+				// Fiyat / süre modalı.
+				var bulkOpen = target.closest( '[data-kfr-bulk-open]' );
+
+				if ( bulkOpen ) {
+					event.preventDefault();
+					Services.openBulkModal( bulkOpen.getAttribute( 'data-kfr-bulk-open' ) );
+					return;
+				}
+
+				// Modaldaki uygula butonu.
+				var bulkApply = target.closest( '[data-kfr-bulk-apply]' );
+
+				if ( bulkApply ) {
+					event.preventDefault();
+
+					var form = document.querySelector( '[data-kfr-bulk-form]' );
+					var values = form ? serializeForm( form ) : {};
+
+					Services.runBulk(
+						bulkApply.getAttribute( 'data-kfr-bulk-apply' ),
+						{
+							mode: values.mode || 'set',
+							amount: values.amount || '0',
+							percent: values.percent || '0'
+						},
+						bulkApply
+					);
+
+					return;
+				}
+
+				// CSV içe aktarma.
+				if ( target.closest( '[data-kfr-import-open]' ) ) {
+					event.preventDefault();
+					Services.openImportModal();
+					return;
+				}
+
+				var importRun = target.closest( '[data-kfr-import-run]' );
+
+				if ( importRun ) {
+					event.preventDefault();
+					Services.runImport( importRun );
+				}
+			} );
+		}
+	};
+
+	/* =====================================================================
+	 * Hizmet tasarımı ekranı
+	 * ================================================================== */
+
+	var Design = {
+		/**
+		 * Ekranı hazırlar.
+		 *
+		 * @return {void}
+		 */
+		init: function () {
+			var form = document.querySelector( '[data-kfr-design-form]' );
+
+			if ( ! form ) {
+				return;
+			}
+
+			// Enter tuşuyla sayfa yeniden yüklenmesin.
+			form.addEventListener( 'submit', function ( event ) {
+				event.preventDefault();
+			} );
+
+			form.addEventListener( 'click', function ( event ) {
+				var card = event.target.closest( '[data-kfr-template]' );
+
+				if ( ! card ) {
+					return;
+				}
+
+				event.preventDefault();
+				Design.choose( form, card.getAttribute( 'data-kfr-template' ) );
+			} );
+
+			form.addEventListener( 'change', function ( event ) {
+				if ( ! event.target.matches( '[data-kfr-page-picker]' ) ) {
+					return;
+				}
+
+				var link = form.querySelector( '[name="button_link"]' );
+
+				if ( link && event.target.value ) {
+					link.value = event.target.value;
+				}
+			} );
+
+			document.addEventListener( 'click', function ( event ) {
+				var save = event.target.closest( '[data-kfr-design-save]' );
+
+				if ( ! save ) {
+					return;
+				}
+
+				event.preventDefault();
+				Design.save( form, save );
+			} );
+		},
+
+		/**
+		 * Şablonu seçer.
+		 *
+		 * @param {HTMLElement} form     Form.
+		 * @param {string}      template Şablon numarası.
+		 * @return {void}
+		 */
+		choose: function ( form, template ) {
+			var field = form.querySelector( '[name="template"]' );
+
+			if ( field ) {
+				field.value = template;
+			}
+
+			Array.prototype.forEach.call(
+				form.querySelectorAll( '[data-kfr-template]' ),
+				function ( card ) {
+					card.classList.toggle(
+						'kfr-template--active',
+						card.getAttribute( 'data-kfr-template' ) === template
+					);
+				}
+			);
+		},
+
+		/**
+		 * Ayarları kaydeder.
+		 *
+		 * @param {HTMLElement} form   Form.
+		 * @param {HTMLElement} button Buton.
+		 * @return {void}
+		 */
+		save: function ( form, button ) {
+			setLoading( button, true );
+
+			request( 'kfr_admin_save_services_module', serializeForm( form ) )
+				.then( function ( data ) {
+					toast( data.message || I18N.designSaved, 'success' );
+				} )
+				.catch( function ( error ) {
+					toast( error.message || I18N.error, 'error' );
+				} )
+				.finally( function () {
+					setLoading( button, false );
+				} );
+		}
+	};
+
+	/* =====================================================================
+	 * Veriye bağlı stiller
+	 * ================================================================== */
+
+	/**
+	 * data-* özniteliklerini CSS özel değişkenlerine uygular.
+	 *
+	 * Şablonlarda inline CSS kullanılmaz; veriye bağlı ölçüler (bar
+	 * genişliği, grafik yüksekliği, kayıt rengi) buradan atanır.
+	 *
+	 * @param {HTMLElement|Document} scope Aranacak kapsam.
+	 * @return {void}
+	 */
+	function applyDynamicStyles( scope ) {
+		var root = scope || document;
+
+		Array.prototype.forEach.call(
+			root.querySelectorAll( '[data-kfr-fill]' ),
+			function ( el ) {
+				var value = parseFloat( el.getAttribute( 'data-kfr-fill' ) );
+
+				el.style.setProperty(
+					'--kfr-fill',
+					( isNaN( value ) ? 0 : Math.max( 0, Math.min( 100, value ) ) ) + '%'
+				);
+			}
+		);
+
+		Array.prototype.forEach.call(
+			root.querySelectorAll( '[data-kfr-height]' ),
+			function ( el ) {
+				var value = parseInt( el.getAttribute( 'data-kfr-height' ), 10 );
+
+				el.style.setProperty( '--kfr-bar-height', ( isNaN( value ) ? 4 : value ) + 'px' );
+			}
+		);
+
+		Array.prototype.forEach.call(
+			root.querySelectorAll( '[data-kfr-color]' ),
+			function ( el ) {
+				var color = el.getAttribute( 'data-kfr-color' );
+
+				// Yalnızca geçerli HEX kabul edilir (CSS enjeksiyonuna karşı).
+				if ( ! /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test( color ) ) {
+					return;
+				}
+
+				var alpha = parseFloat( el.getAttribute( 'data-kfr-color-alpha' ) );
+
+				el.style.setProperty( '--kfr-dot-color', color );
+				el.style.setProperty(
+					'--kfr-tint-color',
+					isNaN( alpha ) ? color : hexToRgba( color, alpha )
+				);
+				el.style.setProperty( '--kfr-event-color', color );
+			}
+		);
+	}
+
+	/**
+	 * HEX rengi rgba() gösterimine çevirir.
+	 *
+	 * @param {string} hex   Renk.
+	 * @param {number} alpha Saydamlık.
+	 * @return {string}
+	 */
+	function hexToRgba( hex, alpha ) {
+		var value = hex.replace( '#', '' );
+
+		if ( value.length === 3 ) {
+			value = value[ 0 ] + value[ 0 ] + value[ 1 ] + value[ 1 ] + value[ 2 ] + value[ 2 ];
+		}
+
+		return 'rgba(' +
+			parseInt( value.substring( 0, 2 ), 16 ) + ',' +
+			parseInt( value.substring( 2, 4 ), 16 ) + ',' +
+			parseInt( value.substring( 4, 6 ), 16 ) + ',' + alpha + ')';
+	}
+
+	/**
+	 * Sayfa hazır olduğunda çalışan başlatıcı.
+	 *
+	 * @return {void}
+	 */
+	function boot() {
+		applyDynamicStyles( document );
+		Services.init();
+		Design.init();
+	}
+
+	if ( document.readyState === 'loading' ) {
+		document.addEventListener( 'DOMContentLoaded', boot );
+	} else {
+		boot();
+	}
+
+	/* =====================================================================
 	 * Dışa aktarım
 	 * ================================================================== */
 
 	window.KFR = {
+		applyDynamicStyles: applyDynamicStyles,
 		esc: esc,
 		request: request,
 		toast: toast,
 		setLoading: setLoading,
 		drawer: Drawer,
+		modal: Modal,
+		services: Services,
 		media: openMediaPicker,
 		viewAppointment: viewAppointment,
 		viewCustomer: viewCustomer,

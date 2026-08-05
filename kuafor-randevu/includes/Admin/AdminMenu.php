@@ -14,6 +14,7 @@ use KuaforRandevu\Admin\Pages\CalendarPage;
 use KuaforRandevu\Admin\Pages\CustomersPage;
 use KuaforRandevu\Admin\Pages\DashboardPage;
 use KuaforRandevu\Admin\Pages\ReportsPage;
+use KuaforRandevu\Admin\Pages\ServiceDesignPage;
 use KuaforRandevu\Admin\Pages\ServicesPage;
 use KuaforRandevu\Admin\Pages\SettingsPage;
 use KuaforRandevu\Admin\Pages\StaffPage;
@@ -78,6 +79,7 @@ final class AdminMenu {
 			'customers'    => new CustomersPage( $this->container ),
 			'staff'        => new StaffPage( $this->container ),
 			'services'     => new ServicesPage( $this->container ),
+			'design'       => new ServiceDesignPage( $this->container ),
 			'reports'      => new ReportsPage( $this->container ),
 			'settings'     => new SettingsPage( $this->container ),
 		);
@@ -106,6 +108,7 @@ final class AdminMenu {
 			array( 'kfr-customers', __( 'Müşteriler', 'kuafor-randevu' ), 'customers', Capabilities::MANAGE_CUSTOMERS ),
 			array( 'kfr-staff', __( 'Personeller', 'kuafor-randevu' ), 'staff', Capabilities::MANAGE_STAFF ),
 			array( 'kfr-services', __( 'Hizmetler', 'kuafor-randevu' ), 'services', Capabilities::MANAGE_SERVICES ),
+			array( 'kfr-service-design', __( 'Hizmet Tasarımı', 'kuafor-randevu' ), 'design', Capabilities::MANAGE_SETTINGS ),
 			array( 'kfr-reports', __( 'Raporlar', 'kuafor-randevu' ), 'reports', Capabilities::VIEW_REPORTS ),
 			array( 'kfr-settings', __( 'Ayarlar', 'kuafor-randevu' ), 'settings', Capabilities::MANAGE_SETTINGS ),
 		);

@@ -95,9 +95,11 @@ final class ElementorLoader {
 			return;
 		}
 
-		// Widget sınıfı yalnızca Elementor mevcutken yüklenir.
+		// Widget sınıfları yalnızca Elementor mevcutken yüklenir.
 		require_once __DIR__ . '/BookingWidget.php';
+		require_once __DIR__ . '/ServicesWidget.php';
 
 		$manager->register( new BookingWidget() );
+		$manager->register( new ServicesWidget() );
 	}
 }

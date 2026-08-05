@@ -53,7 +53,7 @@ $kfr_tab_labels = array(
 
 	<div class="kfr-tabs">
 		<?php foreach ( $tabs as $kfr_tab ) : ?>
-			<a class="kfr-tab<?php echo $active_tab === $kfr_tab ? ' is-active' : ''; ?>"
+			<a class="kfr-tab<?php echo $active_tab === $kfr_tab ? ' kfr-tab--active' : ''; ?>"
 				href="<?php echo esc_url( add_query_arg( 'tab', $kfr_tab, $kfr_base ) ); ?>">
 				<?php echo esc_html( $kfr_tab_labels[ $kfr_tab ] ?? $kfr_tab ); ?>
 			</a>
@@ -134,7 +134,7 @@ $kfr_tab_labels = array(
 							$kfr_config = $kfr_hours[ $kfr_day ] ?? array();
 							$kfr_closed = ! empty( $kfr_config['closed'] );
 							?>
-							<div class="kfr-schedule__row<?php echo $kfr_closed ? ' is-off' : ''; ?>" data-day="<?php echo esc_attr( (string) $kfr_day ); ?>">
+							<div class="kfr-schedule__row<?php echo $kfr_closed ? ' kfr-schedule__row--off' : ''; ?>" data-day="<?php echo esc_attr( (string) $kfr_day ); ?>">
 								<label class="kfr-switch">
 									<input type="checkbox" name="hours[<?php echo esc_attr( (string) $kfr_day ); ?>][open_day]"
 										value="1" data-kfr-day-toggle <?php checked( ! $kfr_closed ); ?>>
@@ -239,7 +239,7 @@ $kfr_tab_labels = array(
 				</fieldset>
 			</div>
 
-			<div class="kfr-card__head" style="border-top:1px solid var(--kfr-border);border-bottom:none;justify-content:flex-end">
+			<div class="kfr-card__head kfr-card__head--footer">
 				<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-settings-save="business">
 					<?php esc_html_e( 'İşletme Bilgilerini Kaydet', 'kuafor-randevu' ); ?>
 				</button>
@@ -372,7 +372,7 @@ $kfr_tab_labels = array(
 				</div>
 			</div>
 
-			<div class="kfr-card__head" style="border-top:1px solid var(--kfr-border);border-bottom:none;justify-content:flex-end">
+			<div class="kfr-card__head kfr-card__head--footer">
 				<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-settings-save="booking">
 					<?php esc_html_e( 'Kuralları Kaydet', 'kuafor-randevu' ); ?>
 				</button>
@@ -486,7 +486,7 @@ $kfr_tab_labels = array(
 				</div>
 			</div>
 
-			<div class="kfr-card__head" style="border-top:1px solid var(--kfr-border);border-bottom:none;justify-content:flex-end">
+			<div class="kfr-card__head kfr-card__head--footer">
 				<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-settings-save="wizard">
 					<?php esc_html_e( 'Form Ayarlarını Kaydet', 'kuafor-randevu' ); ?>
 				</button>
@@ -590,7 +590,7 @@ $kfr_tab_labels = array(
 				</div>
 			</div>
 
-			<div class="kfr-card__head" style="border-top:1px solid var(--kfr-border);border-bottom:none;justify-content:flex-end">
+			<div class="kfr-card__head kfr-card__head--footer">
 				<button type="button" class="kfr-btn kfr-btn--primary" data-kfr-settings-save="notify">
 					<?php esc_html_e( 'Bildirim Ayarlarını Kaydet', 'kuafor-randevu' ); ?>
 				</button>

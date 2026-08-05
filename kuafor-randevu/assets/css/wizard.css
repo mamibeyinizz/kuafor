@@ -58,12 +58,18 @@
 	margin-bottom: var(--kfr-space-5);
 }
 
+/* Genişlik JS tarafından --kfr-progress ile atanır. */
 .kfr-progress__bar {
 	height: 100%;
-	width: 0;
+	width: var(--kfr-progress, 0%);
 	border-radius: var(--kfr-radius-pill);
 	background: linear-gradient(90deg, var(--kfr-primary), var(--kfr-accent));
 	transition: width var(--kfr-slow) var(--kfr-ease-out);
+}
+
+/* Yerini koruyarak gizler — geri butonu ilk adımda yer kaydırmasın. */
+.kfr-scope .kfr-invisible {
+	visibility: hidden;
 }
 
 /* ==========================================================================
